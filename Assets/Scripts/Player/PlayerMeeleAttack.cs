@@ -35,6 +35,7 @@ public class PlayerMeeleAttack : PlayerAttack
                 if (collider == gameObject)
                     return;
                 var stats = collider.GetComponent<CharacterStats>();
+                if (stats == null) return;
                 if (controller.TeamController.HasSameTeam(stats.gameObject)) return;
                 if (stats != null && !stats.IsDead)
                 {

@@ -62,6 +62,7 @@ public class BlockSpecial : AbstractSpecial
             }
         };
     }
+
     protected override void _OnSpecialFinish(PlayerController controller)
     {
         isBlocking = false; 

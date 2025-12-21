@@ -5,7 +5,7 @@ using UnityEngine.InputSystem.XR;
 using UnityEngine.SceneManagement;
 using static DescriptionCreator;
 
-public class OnHitDamageAndHealSpecial : AbstractSpecial
+public class OnHitDamageAndHealSpecial : AbstractResourceSpecial
 {
     [DescriptionVariable]
     public int ResourceDamage
@@ -88,7 +88,6 @@ public class OnHitDamageAndHealSpecial : AbstractSpecial
                     effectManager.AddEffect("frenzy", FrenzyDuration, FrenzyAmount, characterStats);
                 }
             }
-
         }
     }
 
@@ -98,6 +97,4 @@ public class OnHitDamageAndHealSpecial : AbstractSpecial
         Resource = 0;
         StartCooldown();
     }
-
-    protected override void _OnSpecialPress(PlayerController controller) { }
 }

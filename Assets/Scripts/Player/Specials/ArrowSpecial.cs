@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 
-public class ArrowSpecial : AbstractSpecial
+public class ArrowSpecial : AbstractResourceSpecial
 {
     [SerializeField] private NetworkObject arrowPrefab;
     [SerializeField] private float arrowSpeed = 5f;
@@ -35,6 +35,7 @@ public class ArrowSpecial : AbstractSpecial
 
     protected override void _OnSpecialPress(PlayerController controller)
     {
+        base._OnSpecialPress(controller);
         Use();
     }
 

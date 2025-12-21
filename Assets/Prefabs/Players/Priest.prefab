@@ -848,6 +848,7 @@ MonoBehaviour:
   activeTime: 0
   specialIcon: {fileID: 1082956763760468577}
   specialInUseIcon: {fileID: 7055204575020921467}
+  ResourceRegen: 2
   resourceBar: {fileID: 2750564191645990078}
   healFieldPrefab: {fileID: 7306826740333165070, guid: 9d4197140f9821f42b82f6d654e5e581, type: 3}
   healRange: 3

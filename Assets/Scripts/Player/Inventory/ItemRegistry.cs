@@ -609,58 +609,20 @@ public class ItemRegistry : Registry<Item>
                     item.StartCooldown();
                 }
             });
-        AddItemWithVariables("mantle_of_aura", new Dictionary<string, Variable>() { { "Amount", new Variable() { value = 5, color = "yellow" } }, { "HPAmount", new Variable() { value = 50, color = "green" } }, { "CurrentAura", new Variable() { value = 0 } } }, (item, stats, _) =>
+        AddItemWithVariables("mantle_of_aura", new Dictionary<string, Variable>() { { "Duration", new Variable() { value = 10, color = "white" } } }, (item, stats, _) =>
             {
-                AddToAction(item, () => stats.stats.speed.ChangeValueAdd, (value) => stats.stats.speed.ChangeValueAdd = value, (ref int value, int _) =>
+                var effectManager = stats.GetComponent<EffectManager>();
+                AddToAction(item, () => stats.OnServerTakeDamage, (value) => stats.OnServerTakeDamage = value, (ulong damager, ref int damage) =>
                 {
-                    if ((int)item.variables["CurrentAura"].value == 0)
-                        value += (int)item.variables["Amount"].value;
+                    if (!item.CanUse) return;
+                    if(stats.Health-damage <= 0)
+                    {
+                        damage = 0;
+                        stats.Heal(stats.stats.health.Value, stats);
+                        effectManager?.AddEffect("holy_spirit", (int)item.variables["Duration"].value, 1, stats);
+                        item.StartCooldown();
+                    }
                 });
-                AddToAction(item, () => stats.stats.attackSpeed.ChangeValueAdd, (value) => stats.stats.attackSpeed.ChangeValueAdd = value, (ref int value, int _) =>
-                {
-                    if ((int)item.variables["CurrentAura"].value == 0)
-                        value += (int)item.variables["Amount"].value;
-                });
-                AddToAction(item, () => stats.stats.damage.ChangeValueAdd, (value) => stats.stats.damage.ChangeValueAdd = value, (ref int value, int _) =>
-                {
-                    if ((int)item.variables["CurrentAura"].value == 1)
-                        value += (int)item.variables["Amount"].value;
-                });
-                AddToAction(item, () => stats.stats.specialDamage.ChangeValueAdd, (value) => stats.stats.specialDamage.ChangeValueAdd = value, (ref int value, int _) =>
-                {
-                    if ((int)item.variables["CurrentAura"].value == 1)
-                        value += (int)item.variables["Amount"].value;
-                });
-                AddToAction(item, () => stats.stats.health.ChangeValueAdd, (value) => stats.stats.health.ChangeValueAdd = value, (ref int value, int _) =>
-                {
-                    if ((int)item.variables["CurrentAura"].value == 2)
-                        value += (int)item.variables["HPAmount"].value;
-                });
-                AddToAction(item, () => stats.stats.damageReduction.ChangeValueAdd, (value) => stats.stats.damageReduction.ChangeValueAdd = value, (ref int value, int _) =>
-                {
-                    if ((int)item.variables["CurrentAura"].value == 2)
-                        value += (int)item.variables["Amount"].value;
-                });
-            }, (item, stats, _) =>
-            {
-                if (!item.CanUse) return;
-                item.variables["CurrentAura"].value = (((int)item.variables["CurrentAura"].value) + 1) % 3;
-                switch ((int)item.variables["CurrentAura"].value)
-                {
-                    case 0:
-                        item.variables["Amount"].color = "yellow";
-                        item.description = "On use swap between 3 different auras (Speed, Damage, Survivability). \nAura of Speed: Gain {Amount}% Attack Speed and Movement Speed.";
-                        break;
-                    case 1:
-                        item.variables["Amount"].color = "red";
-                        item.description = "On use swap between 3 different auras (Speed, Damage, Survivability). \nAura of Damage: Gain {Amount} Damage and Special Damage.";
-                        break;
-                    case 2:
-                        item.variables["Amount"].color = "grey";
-                        item.description = "On use swap between 3 different auras (Speed, Damage, Survivability). \nAura of Tank: Gain {HPAmount} Max HP and {Amount}% Damage Reduction";
-                        break;
-                }
-                item.StartCooldown();
             });
         AddItemWithVariables("magical_pouch", new Dictionary<string, Variable>() { { "Amount", new Variable() { value = 50, color = "blue" } } }, (item, stats, _) =>
             {

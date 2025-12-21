@@ -707,7 +707,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7744259726815766372, guid: d3cde68862fde5d4088cd1cacfbd278a, type: 3}
       propertyPath: stats.resource.baseValue
-      value: 0
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 8189507989608339147, guid: d3cde68862fde5d4088cd1cacfbd278a, type: 3}
       propertyPath: m_Controller
@@ -865,11 +865,13 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 842f9ace83132384585bbb8bb558fe9b, type: 3}
   hoverEvent: {fileID: 321380862266279876}
   description: Slam the ground, deal {Damage} damage to all enemies hit and push
-    them back. Hit players are slowed by {Amount}% for {Duration} seconds.
+    them back. Hit players are slowed by {Amount}% for {Duration} seconds. Gain Rage
+    on beeing hit. Using {Name} restores Health equal to stored Rage as precentage
+    of Maximum HP
   upgrades:
-  - name: Beast Skin
-    description: Gain Rage on beeing hit. Using {Name} restores Health equal to stored
-      Rage as precentage of Maximum HP
+  - name: Beast Strength
+    description: After using {Name} you can recast {Name} again for {ActiveTime}
+      seconds to pull all originally hit enemies back and slam the ground again
     hoverEvent: {fileID: 747255469709064226}
   - name: Unstable Mind
     description: Increase Rage gain by {RageGainIncrease}%
@@ -881,7 +883,7 @@ MonoBehaviour:
   damage: 35
   damageMultiplier: 1
   MaxCooldown: 25
-  activeTime: 0
+  activeTime: 5
   specialIcon: {fileID: 4105998394654681512}
   specialInUseIcon: {fileID: 6202898795264407986}
   resourceBar: {fileID: 1285768031754794871}

@@ -23,7 +23,7 @@ public class Effect
 
     public enum EffectType
     {
-        Buff, Debuff
+        Buff, Debuff, Special
     }
 
     public Effect(string name, EffectType type)

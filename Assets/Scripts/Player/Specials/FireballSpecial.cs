@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 
-public class FireballSpecial : AbstractSpecial
+public class FireballSpecial : AbstractResourceSpecial
 {
     [SerializeField] private NetworkObject fireballPrefab;
     [SerializeField] private NetworkObject combustionPrefab;
@@ -35,16 +35,6 @@ public class FireballSpecial : AbstractSpecial
         }
     }
 
-    protected override void _Start()
-    {
-        base._Start();
-        if (!IsLocalPlayer) return;
-        GetComponent<PlayerAttack>().OnAttack += (ulong _, ulong _, ref int damage) =>
-        {
-            Resource += 20;
-        };
-    }
-
     protected override void RemoveResource()
     {
         Resource -= ResourceNeeded;
@@ -59,6 +49,7 @@ public class FireballSpecial : AbstractSpecial
 
     protected override void _OnSpecialPress(PlayerController controller)
     {
+        base._OnSpecialPress(controller);
         Use();
         mouseWorldPos = Camera.main.ScreenToWorldPoint(InputManager.Instance.MousePosition);
     }
@@ -177,24 +168,5 @@ public class FireballSpecial : AbstractSpecial
     private void DespawnArrowServerRPC(ulong objectId)
     {
         Destroy(NetworkManager.Singleton.SpawnManager.SpawnedObjects[objectId].gameObject, 0.5f);
-    }
-
-    private float timer = 0f;
-
-    protected override void _Update()
-    {
-        if (IsLocalPlayer)
-        {
-            if (timer <= 0f)
-            {
-                if (Resource < characterStats.stats.resource.Value)
-                {
-                    Resource += 2;
-                }
-                timer = 1f;
-            }
-            else
-                timer -= Time.deltaTime;
-        }
     }
 }

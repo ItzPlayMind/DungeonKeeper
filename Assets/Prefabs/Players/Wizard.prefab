@@ -830,6 +830,7 @@ MonoBehaviour:
   activeTime: 5
   specialIcon: {fileID: 8346393580489717661}
   specialInUseIcon: {fileID: 2106040733795952519}
+  ResourceRegen: 2
   resourceBar: {fileID: 6555200651453524290}
   fireballPrefab: {fileID: 3740689326710820012, guid: f222e02973c1e05488afa94ceb05d015, type: 3}
   combustionPrefab: {fileID: 2761849785461895847, guid: c0d7dc688d3af174fbdf63a3c7f9b24a, type: 3}

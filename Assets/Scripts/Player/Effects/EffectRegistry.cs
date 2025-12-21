@@ -258,6 +258,19 @@ public class EffectRegistry : Registry<Effect>
                 stats.GetComponent<AbstractSpecial>().enabled = true;
             };
         });
+        AddEffect("Holy Spirit", "holy_spirit", Effect.EffectType.Special, (Effect effect, CharacterStats stats) =>
+        {
+            if (!stats.IsOwner) return;
+            effect.onEnd += (Effect effect, CharacterStats stats) => {
+                stats.TakeDamage(1000000, Vector2.zero, stats);
+            };
+        }, (Effect effect, CharacterStats stats) =>
+        {
+            if (!stats.IsOwner) return;
+            var special = stats.GetComponent<AbstractResourceSpecial>();
+            if (special)
+                special.Resource = stats.stats.resource.Value;
+        });
     }
 
     public Effect AddEffect(string name, string iconName, Effect.EffectType type, Effect.EffectFunction onStart = null, Effect.EffectFunction onUpdate = null)

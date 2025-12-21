@@ -96,8 +96,11 @@ public class CharacterStats : NetworkBehaviour
 
         var teamController = GetComponent<TeamController>();
 
-        teamController.OnTeamChanged += (team) => SetOutlineForTeam();
-        SetOutlineForTeam();
+        if (teamController != null)
+        {
+            teamController.OnTeamChanged += (team) => SetOutlineForTeam();
+            SetOutlineForTeam();
+        }
     }
 
     private void SetOutlineForTeam()

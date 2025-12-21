@@ -17,7 +17,10 @@ public class SyncedTeamController : TeamController
     {
         team.OnValueChanged += (Team previousValue, Team newValue) =>
         {
-            gameObject.layer = LayerMask.NameToLayer("Team " + newValue.ToString());
+            if (newValue != Team.Solo)
+                gameObject.layer = LayerMask.NameToLayer("Team " + newValue.ToString());
+            else
+                gameObject.layer = LayerMask.NameToLayer("Default");
             OnTeamChanged?.Invoke(newValue);
         };
     }
@@ -31,6 +34,7 @@ public class SyncedTeamController : TeamController
 
     public override bool HasSameTeam(GameObject gb)
     {
+        if (Team == Team.Solo) return false;
         if (gb == gameObject) return true;
         var teamController = gb.GetComponent<TeamController>();
         if (teamController == null) return false;

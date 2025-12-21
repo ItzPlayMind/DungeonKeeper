@@ -4,7 +4,7 @@ using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 using UnityEngine.InputSystem.XR;
 
-public class HealHitSpecial : AbstractSpecial
+public class HealHitSpecial : AbstractResourceSpecial
 {
     [SerializeField] CollisionSender hitbox;
     [SerializeField] private float healRadius = 5;
@@ -69,6 +69,7 @@ public class HealHitSpecial : AbstractSpecial
 
     protected override void _OnSpecialPress(PlayerController controller)
     {
+        base._OnSpecialPress(controller);
         Use();
     }
 }

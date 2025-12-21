@@ -4,7 +4,7 @@ using Unity.Netcode;
 using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 
-public class AbsorbStanceSpecial : AbstractSpecial
+public class AbsorbStanceSpecial : AbstractResourceSpecial
 {
     private bool isInStance = false;
 
@@ -64,11 +64,6 @@ public class AbsorbStanceSpecial : AbstractSpecial
     {
         ChangeStance();
         StartCooldown();
-    }
-
-    protected override void _OnSpecialPress(PlayerController controller)
-    {
-
     }
 
     private float timer = 0;

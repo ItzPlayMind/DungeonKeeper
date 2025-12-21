@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Data;
 using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class GroundSmashSpecial : KnockBackSpecial
 {
@@ -11,17 +13,13 @@ public class GroundSmashSpecial : KnockBackSpecial
     [DescriptionCreator.DescriptionVariable("white")] private int rageGainIncrease = 100;
 
     private Vector3 originalSize;
+    private List<CharacterStats> hits = new List<CharacterStats>();
 
     protected override void _Start()
     {
         base._Start();
         originalSize = transform.localScale;
         if (!IsLocalPlayer) return;
-        characterStats.stats.resource.ChangeValueAdd += (ref int value, int old) =>
-        {
-            if (HasUpgradeUnlocked(0))
-                value += 100;
-        };
         characterStats.stats.attackSpeed.ChangeValueAdd += (ref int value, int old) =>
         {
             if (HasUpgradeUnlocked(2) && Resource >= characterStats.stats.resource.Value)
@@ -43,13 +41,6 @@ public class GroundSmashSpecial : KnockBackSpecial
         };
     }
 
-    protected override void OnUpgradeUnlocked(int index)
-    {
-        base.OnUpgradeUnlocked(index);
-        if(index == 0)
-            UpdateResourceBar();
-    }
-
     protected override void _Update()
     {
         base._Update();
@@ -63,12 +54,40 @@ public class GroundSmashSpecial : KnockBackSpecial
         }
     }
 
+    protected override void OnActiveOver()
+    {
+        StartCooldown();
+    }
+
+    protected override void OnSpecialHit(CharacterStats enemyStats)
+    {
+        base.OnSpecialHit(enemyStats);
+        hits.Add(enemyStats);
+    }
+
+    protected override void _OnSpecialPress(PlayerController controller)
+    {
+        base._OnSpecialPress(controller);
+        if(IsActive && HasUpgradeUnlocked(0))
+        {
+            foreach (var hit in hits)
+            {
+                hit.TakeDamage(0, hit.GenerateKnockBack(transform, hit.transform, Vector2.Distance(transform.position, hit.transform.position)*knockBackForce), characterStats);
+            }
+        }
+    }
+
     protected override void _OnSpecialFinish(PlayerController controller)
     {
-        base._OnSpecialFinish(controller);
-        if (HasUpgradeUnlocked(0)) {
-            characterStats.Heal((int)((Resource/100f)*characterStats.stats.health.Value),characterStats);
-            Resource = 0;
+        Finish();
+        if (HasUpgradeUnlocked(0) && !IsActive)
+            StartActive();
+        else
+        {
+            base._OnSpecialFinish(controller);
+            hits.Clear();
         }
+        characterStats.Heal((int)((Resource / 100f) * characterStats.stats.health.Value), characterStats);
+        Resource = 0;
     }
 }

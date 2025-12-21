@@ -975,7 +975,8 @@ MonoBehaviour:
     enemies and push them back.
   upgrades:
   - name: Riding Skills
-    description: Reduces Cooldown of {Name} by {CDReduce} seconds
+    description: Reduces Cooldown of {Name} by {CDReduce} seconds for every target
+      hit during {Name}
     hoverEvent: {fileID: 5436846633136942040}
   - name: Steady Horse
     description: Increase Damage Reduction by {DRIncrease}% of speed
@@ -985,7 +986,7 @@ MonoBehaviour:
     hoverEvent: {fileID: 5751726680934172823}
   damage: 10
   damageMultiplier: 1
-  MaxCooldown: 35
+  MaxCooldown: 25
   activeTime: 0
   specialIcon: {fileID: 8779248641101101650}
   specialInUseIcon: {fileID: 1673184301848521288}
@@ -993,7 +994,7 @@ MonoBehaviour:
   movementSpeedMultiplier: {x: 0.01, y: 0.01}
   chargeSpeed: 15
   knockBackForce: 15
-  cDReduce: 10
+  cDReduce: 3
   dRIncrease: 10
   healAmount: 5
 --- !u!70 &9109581861135770620
