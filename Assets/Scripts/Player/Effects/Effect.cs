@@ -21,6 +21,8 @@ public class Effect
 
     private float remainingTime;
 
+    public float RemainingTime { get => remainingTime; }
+
     public enum EffectType
     {
         Buff, Debuff, Special

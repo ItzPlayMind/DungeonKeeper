@@ -11,7 +11,7 @@
         "damageReduction": 0,
         "resource": 0
     },
-    "description": "While not using the special, gain {StackPerSecond} Stacks per second, up to {MaxStacks}. The next Special hit deals an additional damage equal to the amount of stacks",
+    "description": "While not using the special, gain {StackPerSecond} Stacks per second, up to {MaxStacks}. The next special hit deals an additional damage up to {MaxStacks}% of the specials damage",
     "cost": 2200,
     "cooldown": 3.0
 }

@@ -65,7 +65,7 @@ public class PlayerRangeAttack : PlayerAttack
             {
                 var damage = (int)(this.stats.stats.damage.Value);
                 OnAttack?.Invoke(stats.NetworkObjectId, this.stats.NetworkObjectId, ref damage);
-                stats.TakeDamage(damage, stats.GenerateKnockBack(stats.transform, transform, knockBackForce), this.stats, stagger);
+                stats.TakeDamage(damage, stats.GenerateKnockBack(stats.transform, transform, knockBackForce), this.stats, CharacterStats.DamageType.Attack, stagger);
             }
             OnAttackHit(obj,collider);
         };

@@ -85,7 +85,7 @@ public abstract class AbstractSpecial : NetworkBehaviour
         var user = dealer ?? characterStats;
         int damageAmount = amount;
         OnTargetHit?.Invoke(target.NetworkObjectId, user.NetworkObjectId, ref damageAmount);
-        target.TakeDamage(damageAmount, knockback,user);
+        target.TakeDamage(damageAmount, knockback,user, CharacterStats.DamageType.Special);
     }
 
     public virtual bool CanMoveWhileUsing() => false;

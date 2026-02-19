@@ -782,7 +782,7 @@ MonoBehaviour:
   hoverEvent: {fileID: 4820008261824138004}
   description: Slash with a sword of flames, dealing {Damage} damage to all targets
     hit and knocking them back. Applies Flames for {Duration} seconds. Flames deal
-    {Amount} damage each second. Hitting a target with Flames resets the duration
+    {FlameDamage} damage each second. Hitting a target with Flames resets the duration
     of Flames to {Duration} seconds.
   upgrades:
   - name: Fast Hands
@@ -800,6 +800,7 @@ MonoBehaviour:
   activeTime: 0
   specialIcon: {fileID: 9109288918258492792}
   specialInUseIcon: {fileID: 1190289902024701282}
+  ResourceRegen: 0
   resourceBar: {fileID: 6288761197609647015}
   knockBackForce: 55
   hitbox: {fileID: 7717774927863003301}

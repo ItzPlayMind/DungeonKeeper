@@ -31,7 +31,7 @@ public class EffectManager : NetworkBehaviour
     {
         if(activeEffects.ContainsKey(effect.ID))
         {
-            if (activeEffects[effect.ID].amount <= effect.amount)
+            if (activeEffects[effect.ID].amount <= effect.amount || activeEffects[effect.ID].RemainingTime <= effect.duration)
             {
                 activeEffects[effect.ID].End(stats); 
                 activeEffects.Remove(effect.ID);

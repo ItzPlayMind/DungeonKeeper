@@ -2,10 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Interactions;
+using UnityEngine.InputSystem.Utilities;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
@@ -27,12 +29,14 @@ public class InputManager : MonoBehaviour
     }
 
     [SerializeField] private float bufferTime;
+    [SerializeField] private Transform ControllerCursor;
     private Dictionary<InputAction, float> buffer = new Dictionary<InputAction, float>();
 
 
     private static Stack<EscapeClosableWindow> windows = new Stack<EscapeClosableWindow>();
 
     private PlayerInput playerControls;
+    private bool usingController;
 
     public PlayerInput PlayerControls { get => playerControls; }
 
@@ -121,6 +125,27 @@ public class InputManager : MonoBehaviour
     //public bool PlayerAbility2 { get => GetValueOrDefault(playerControls.Abilities.Ability2, -1) > 0; }
     //public bool PlayerUltimate { get => GetValueOrDefault(playerControls.Abilities.Ultimate, -1) > 0; }
 
+    private InputDevice lastDevice = null;
+    void OnAnyInput(InputControl control)
+    {
+        var current = control.device;
+
+        if (current is Gamepad)
+            usingController = true;
+        else if (current is Keyboard || current is Mouse)
+            usingController = false;
+        if(current != lastDevice)
+            ChangeDevice();
+    }
+
+    private void ChangeDevice()
+    {
+        return;
+        ControllerCursor.gameObject.SetActive(usingController);
+        UnityEngine.Cursor.lockState = usingController ? CursorLockMode.Locked : CursorLockMode.None;
+        UnityEngine.Cursor.visible = !usingController;
+    }
+
     private void Awake()
     {
         fullscreen = Screen.fullScreenMode == FullScreenMode.ExclusiveFullScreen;
@@ -133,7 +158,7 @@ public class InputManager : MonoBehaviour
             instance = this;
         DontDestroyOnLoad(gameObject);
         playerControls = new PlayerInput();
-
+        InputSystem.onAnyButtonPress.Call(OnAnyInput);
         playerControls.Combat.Attack.started += (state) => PlayerAttackHold = true;
         playerControls.Combat.Attack.canceled += (state) => PlayerAttackHold = false;
         playerControls.UI.Details.started += (state) => playerDetailsHold = true;
@@ -157,6 +182,8 @@ public class InputManager : MonoBehaviour
         SceneManager.sceneLoaded += SceneManager_sceneLoaded;
         //AddToSave(this);
     }
+
+
 
     private void SceneManager_sceneLoaded(Scene scene, LoadSceneMode arg1)
     {

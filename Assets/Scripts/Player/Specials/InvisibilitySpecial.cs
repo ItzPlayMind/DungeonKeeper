@@ -17,9 +17,11 @@ public class InvisibilitySpecial : AbstractSpecial
     private SpriteRenderer gfx;
     private PlayerMeeleAttack attack;
     private PlayerController playerController;
+    private EffectManager effectManager;
     protected override void _Start()
     {
         gfx = transform.Find("GFX").GetComponent<SpriteRenderer>();
+        effectManager = GetComponent<EffectManager>();
         attack = controller.Attack as PlayerMeeleAttack;
         if (!IsLocalPlayer) return;
         playerController = GetComponent<PlayerController>();
@@ -33,7 +35,7 @@ public class InvisibilitySpecial : AbstractSpecial
             if (IsActive)
                 Visible();
         };
-        characterStats.OnClientTakeDamage += (ulong damager, int damage) =>
+        characterStats.OnClientTakeDamage += (ulong damager, int damage, CharacterStats.DamageType type) =>
         {
             if (IsActive)
                 Visible();
@@ -99,6 +101,7 @@ public class InvisibilitySpecial : AbstractSpecial
 
     protected override void _UpdateAll()
     {
+        if (effectManager.HasEffect("invisible")) return;
         if(gfx.color.a != alpha)
         {
             var color = gfx.color;

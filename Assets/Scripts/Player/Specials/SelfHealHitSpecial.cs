@@ -46,8 +46,11 @@ public class SelfHealHitSpecial : AbstractSpecial
         };
         characterStats.stats.health.OnChangeValue += () =>
         {
-            var bonusHealth = characterStats.stats.health.Value - characterStats.stats.health.BaseValue;
-            transform.localScale = baseScale * (1 + (bonusHealth / 3000f));
+            if (HasUpgradeUnlocked(0))
+            {
+                var bonusHealth = characterStats.stats.health.Value - characterStats.stats.health.BaseValue;
+                transform.localScale = baseScale * (1 + (bonusHealth / 3000f));
+            }
         };
         characterStats.stats.health.ChangeValueAdd += (ref int value, int old) =>
         {
@@ -64,7 +67,6 @@ public class SelfHealHitSpecial : AbstractSpecial
 
     protected override void _OnSpecialFinish(PlayerController controller)
     {
-        Debug.Log(stacksPerHit);
         stacks += stacksPerHit;
         stacksPerHit = 0;
     }
@@ -78,7 +80,7 @@ public class SelfHealHitSpecial : AbstractSpecial
 
     protected override void OnUpgradeUnlocked(int index)
     {
-        if(index == 1)
+        if(index == 0)
             characterStats.stats.health.OnChangeValue?.Invoke();
     }
 }

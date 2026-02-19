@@ -12,6 +12,6 @@
         "resource": 0
     },
     "description": "On buy unlocks the second upgrade of the special",
-    "cost": 4000,
+    "cost": 1250,
     "cooldown": 0.0
 }

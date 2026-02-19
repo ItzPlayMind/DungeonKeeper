@@ -30,7 +30,7 @@ public class GroundSmashSpecial : KnockBackSpecial
             if (HasUpgradeUnlocked(2) && Resource >= characterStats.stats.resource.Value)
                 value += valueIncrease;
         };
-        characterStats.OnClientTakeDamage += (ulong damager, int damage) =>
+        characterStats.OnClientTakeDamage += (ulong damager, int damage, CharacterStats.DamageType type) =>
         {
             if (HasUpgradeUnlocked(0)) {
                 float increase = (damage / (float)characterStats.stats.health.Value) * 100 * 2;

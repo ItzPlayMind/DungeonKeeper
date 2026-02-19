@@ -37,7 +37,6 @@ public class HealHitSpecial : AbstractResourceSpecial
             if (target.gameObject == gameObject) return;
             if (controller.TeamController.HasSameTeam(target.gameObject))
             {
-                Debug.Log("SAME TEAM");
                 controller.Heal(target, HealAmount);
                 if (HasUpgradeUnlocked(2))
                     target.GetComponent<EffectManager>()?.AddEffect("slimy", slimyDuration, slimyAmount, characterStats);

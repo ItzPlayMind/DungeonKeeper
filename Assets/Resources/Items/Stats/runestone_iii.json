@@ -12,6 +12,6 @@
         "resource": 0
     },
     "description": "On buy unlocks the third upgrade of the special",
-    "cost": 5000,
+    "cost": 1500,
     "cooldown": 0.0
 }

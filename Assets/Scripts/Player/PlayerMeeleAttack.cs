@@ -5,6 +5,13 @@ using UnityEngine.InputSystem.XR;
 
 public class PlayerMeeleAttack : PlayerAttack
 {
+    public static float PLAYER_HEAVY_TIME = 0.5f;
+
+    private enum PlayerAttackType
+    {
+        Light = 0,
+        Heavy = 1,
+    }
     [System.Serializable]
     private class AttackSetting
     {
@@ -17,11 +24,13 @@ public class PlayerMeeleAttack : PlayerAttack
     [SerializeField] private AttackSetting[] attackSettings = new AttackSetting[2];
     [SerializeField] private Transform hitboxes;
     [SerializeField] private float attackComboTime = 0.2f;
+    [SerializeField]
+    private UIBar attackHoldBar;
 
-    private float attackComboTimer = 0;
-    private int currentAttack = 0;
-
+    private PlayerAttackType currentAttack = 0;
     private bool currentAttackFixed = false;
+
+    public override bool CanHoldAttack => attackSettings.Length > 1;
 
     public override void OnNetworkSpawn()
     {
@@ -39,9 +48,9 @@ public class PlayerMeeleAttack : PlayerAttack
                 if (controller.TeamController.HasSameTeam(stats.gameObject)) return;
                 if (stats != null && !stats.IsDead)
                 {
-                    var damage = (int)(this.stats.stats.damage.Value * attackSettings[currentAttack].damageMultiplier);
+                    var damage = (int)(this.stats.stats.damage.Value * attackSettings[(int)currentAttack].damageMultiplier);
                     OnAttack?.Invoke(stats.NetworkObjectId, this.stats.NetworkObjectId, ref damage);
-                    stats.TakeDamage(damage, stats.GenerateKnockBack(stats.transform, transform, attackSettings[currentAttack].knockBack), this.stats, attackSettings[currentAttack].stagger);
+                    stats.TakeDamage(damage, stats.GenerateKnockBack(stats.transform, transform, attackSettings[(int)currentAttack].knockBack), this.stats, CharacterStats.DamageType.Attack, attackSettings[(int)currentAttack].stagger);
                 }
             };
         }
@@ -53,14 +62,21 @@ public class PlayerMeeleAttack : PlayerAttack
 
     public void SetCurrentAttackIndex(int index)
     {
-        currentAttack = index;
+        currentAttack = (PlayerAttackType)(index%attackSettings.Length);
         currentAttackFixed = true;
     }
 
     protected override void OnAttackEnd()
     {
-        attackComboTimer = attackComboTime;
-        currentAttack = (currentAttack + 1) % attackSettings.Length;
+
+    }
+
+    protected override void OnAttackHeldTimerChange()
+    {
+        const float attackHoldTimerShow = 0.15f;
+        if (!attackHoldBar.gameObject.activeSelf && attackHoldTimer > attackHoldTimerShow)
+            attackHoldBar.gameObject.SetActive(true);
+        attackHoldBar.UpdateBar(Mathf.Clamp01((attackHoldTimer - attackHoldTimerShow) / (PLAYER_HEAVY_TIME - attackHoldTimerShow)));
     }
 
     public override void OnTeamAssigned()
@@ -71,23 +87,23 @@ public class PlayerMeeleAttack : PlayerAttack
 
     protected override void OnSelfKnockback()
     {
-        rb.AddForce((controller.isFlipped.Value ? transform.right : -transform.right) * attackSettings[currentAttack].selfKnockBack, ForceMode2D.Impulse);
+        var mousePosition = Camera.main.ScreenToWorldPoint(InputManager.Instance.MousePosition);
+        var direction = (mousePosition - transform.position).normalized;
+        rb.AddForce(-direction * 2f * attackSettings[(int)currentAttack].selfKnockBack, ForceMode2D.Impulse);
     }
 
     protected override void OnAttackTriggered()
     {
+        attackHoldBar.gameObject.SetActive(false);
+        if (!currentAttackFixed)
+            currentAttack = attackHoldTimer >= PLAYER_HEAVY_TIME ? PlayerAttackType.Heavy : PlayerAttackType.Light;
+        animator.SetInteger("attack", (int)currentAttack);
         currentAttackFixed = false;
-        animator.SetInteger("attack", currentAttack);
+        attackHoldTimer = 0;
     }
 
     protected override void _Update()
     {
-        if (!currentAttackFixed)
-        {
-            if (attackComboTimer > 0)
-                attackComboTimer -= Time.deltaTime;
-            else if (currentAttack != 0)
-                currentAttack = 0;
-        }
+
     }
 }

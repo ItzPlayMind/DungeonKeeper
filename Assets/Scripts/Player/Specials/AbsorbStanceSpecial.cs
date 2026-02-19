@@ -42,7 +42,7 @@ public class AbsorbStanceSpecial : AbstractResourceSpecial
     {
         animator = GetComponentInChildren<Animator>();
         attack = GetComponent<PlayerAttack>();
-        characterStats.OnServerTakeDamage += (ulong damagerID, ref int damage) =>
+        characterStats.OnServerTakeDamage += (ulong damagerID, ref int damage, CharacterStats.DamageType type) =>
         {
             if (HasUpgradeUnlocked(2) && isInStance)
             {

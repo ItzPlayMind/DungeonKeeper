@@ -1,7 +1,7 @@
 {
     "name": "Knights Sandles",
     "id": "knights_sandles",
-    "type": 1,
+    "type": 3,
     "stats": {
         "damage": 15,
         "specialDamage": 0,

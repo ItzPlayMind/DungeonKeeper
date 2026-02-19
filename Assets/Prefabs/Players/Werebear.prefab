@@ -391,7 +391,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3107465351032906959, guid: d3cde68862fde5d4088cd1cacfbd278a, type: 3}
       propertyPath: attackSettings.Array.data[0].selfKnockBack
-      value: -2
+      value: -8
       objectReference: {fileID: 0}
     - target: {fileID: 3107465351032906959, guid: d3cde68862fde5d4088cd1cacfbd278a, type: 3}
       propertyPath: attackSettings.Array.data[0].damageMultiplier
@@ -886,6 +886,7 @@ MonoBehaviour:
   activeTime: 5
   specialIcon: {fileID: 4105998394654681512}
   specialInUseIcon: {fileID: 6202898795264407986}
+  ResourceRegen: 0
   resourceBar: {fileID: 1285768031754794871}
   knockBackForce: 15
   hitbox: {fileID: 7405058435747487577}

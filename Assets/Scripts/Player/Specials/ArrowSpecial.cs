@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using Unity.Netcode;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ArrowSpecial : AbstractResourceSpecial
@@ -10,6 +11,8 @@ public class ArrowSpecial : AbstractResourceSpecial
     [DescriptionCreator.DescriptionVariable("white")]
     [SerializeField] private int maxStackCount = 3;
 
+    [DescriptionCreator.DescriptionVariable("white")]
+    [SerializeField] private int resourceRechargeRate = 7;
     [DescriptionCreator.DescriptionVariable]
     private int DamageStacks { get => Damage + DamagePerStack * stacks; }
     [DescriptionCreator.DescriptionVariable]
@@ -17,11 +20,6 @@ public class ArrowSpecial : AbstractResourceSpecial
 
     private int stacks = 0;
     Vector2 mouseWorldPos;
-
-    public override bool canUse()
-    {
-        return HasResource();
-    }
 
     protected override bool HasResource()
     {
@@ -43,6 +41,7 @@ public class ArrowSpecial : AbstractResourceSpecial
     {
         base._Start();
         if (!IsLocalPlayer) return;
+        resourceTimer = resourceRechargeRate;
         characterStats.stats.resource.ChangeValueAdd += (ref int value, int old) =>
         {
             if (HasUpgradeUnlocked(0)) value += 2;
@@ -52,7 +51,7 @@ public class ArrowSpecial : AbstractResourceSpecial
     protected override void _OnSpecialFinish(PlayerController controller)
     {
         StartCoroutine(SpawnArrows());
-        Finish();
+        StartCooldown();
     }
 
     private IEnumerator SpawnArrows()
@@ -62,18 +61,20 @@ public class ArrowSpecial : AbstractResourceSpecial
         if(HasUpgradeUnlocked(2)) SpawnArrowServerRPC(OwnerClientId, gameObject.layer);
     }
 
-    protected override void FinishedCooldown()
-    {
-        Resource++;
-        if (Resource < characterStats.stats.resource.Value)
-            StartCooldown();
-    }
-
+    float resourceTimer;
     protected override void _Update()
     {
-        if(Resource < characterStats.stats.resource.Value && !OnCooldown)
+        base._Update();
+        if(Resource < MaxResource)
         {
-            StartCooldown();
+            if (resourceTimer > 0)
+                resourceTimer -= Time.deltaTime;
+            else
+            {
+                Resource++;
+                UpdateResourceBar();
+                resourceTimer = resourceRechargeRate;
+            }
         }
     }
 

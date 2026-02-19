@@ -22,7 +22,7 @@ public class AttackDummy : NetworkBehaviour
         animator = GetComponentInChildren<Animator>();
         sender.OnAnimationEvent += OnAnimationEvent;
         stats = GetComponent<CharacterStats>();
-        stats.OnServerTakeDamage += (ulong damager, ref int damage) =>
+        stats.OnServerTakeDamage += (ulong damager, ref int damage, CharacterStats.DamageType type) =>
         {
             var networkObject = NetworkManager.Singleton.SpawnManager.SpawnedObjects[damager];
             if(networkObject != null)

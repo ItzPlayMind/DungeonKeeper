@@ -69,11 +69,12 @@ public class ItemRegistry : Registry<Item>
 
         AddItemWithVariables("knights_chestplate", new Dictionary<string, Variable>() { { "BaseDamage", new Variable() { value = 10 } }, { "MaxHealthPerc", new Variable() { value = 2 } }, { "Damage", new Variable() { value = 10, color = "green" } } }, (Item item, CharacterStats stats, int slot) =>
         {
-            AddToAction(item, () => stats.OnClientTakeDamage, (value) => stats.OnClientTakeDamage = value, (ulong damager, int damage) =>
+            AddToAction(item, () => stats.OnClientTakeDamage, (value) => stats.OnClientTakeDamage = value, (ulong damager, int damage, CharacterStats.DamageType type) =>
             {
+                if (type != CharacterStats.DamageType.Attack && type != CharacterStats.DamageType.Special) return;
                 if (item.CanUse)
                 {
-                    NetworkManager.Singleton.SpawnManager.SpawnedObjects[damager].GetComponent<CharacterStats>().TakeDamage((int)item.variables["Damage"].value, Vector2.zero, stats);
+                    NetworkManager.Singleton.SpawnManager.SpawnedObjects[damager].GetComponent<CharacterStats>().TakeDamage((int)item.variables["Damage"].value, Vector2.zero, stats, CharacterStats.DamageType.Item);
                     item.StartCooldown();
                 }
             });
@@ -84,7 +85,7 @@ public class ItemRegistry : Registry<Item>
 
         AddItemWithVariables("void_chestplate", new Dictionary<string, Variable>() { { "HPThreshold", new Variable() { value = 2f } } }, (Item item, CharacterStats stats, int slot) =>
             {
-                AddToAction(item, () => stats.OnServerTakeDamage, (value) => stats.OnServerTakeDamage = value, (ulong damager, ref int damage) =>
+                AddToAction(item, () => stats.OnServerTakeDamage, (value) => stats.OnServerTakeDamage = value, (ulong damager, ref int damage, CharacterStats.DamageType type) =>
                 {
                     if (damage <= stats.stats.health.Value * ((float)item.variables["HPThreshold"].value / 100f))
                     {
@@ -95,7 +96,7 @@ public class ItemRegistry : Registry<Item>
 
         AddItemWithVariables("lifeline", new Dictionary<string, Variable>() { { "Timer", new Variable() { value = 1f } }, { "HealAmount", new Variable() { value = 2.5f, color = "green" } }, { "Time", new Variable() { value = 2f } } }, (item, stats, _) =>
         {
-            AddToAction(item, () => stats.OnClientTakeDamage, (value) => stats.OnClientTakeDamage = value, (_, _) =>
+            AddToAction(item, () => stats.OnClientTakeDamage, (value) => stats.OnClientTakeDamage = value, (_, _, _) =>
             {
                 item.StartCooldown();
             });
@@ -161,7 +162,7 @@ public class ItemRegistry : Registry<Item>
 
         AddItemWithVariables("last_stand", new Dictionary<string, Variable>() { { "HealthPerc", new Variable() { value = 15f, color = "green" } }, { "FallOfTimer", new Variable() { value = 10f } }, { "DamageTaken", new Variable() { value = 0 } }, { "Timer", new Variable() { value = 0f } } }, (item, stats, _) =>
         {
-            AddToAction(item, () => stats.OnClientTakeDamage, (value) => stats.OnClientTakeDamage = value, (ulong damager, int damage) =>
+            AddToAction(item, () => stats.OnClientTakeDamage, (value) => stats.OnClientTakeDamage = value, (ulong damager, int damage, CharacterStats.DamageType type) =>
             {
                 item.variables["DamageTaken"].value = (int)((int)item.variables["DamageTaken"].value + damage * ((float)item.variables["HealthPerc"].value / 100f));
                 item.UpdateText(item.variables["DamageTaken"].value.ToString());
@@ -288,7 +289,7 @@ public class ItemRegistry : Registry<Item>
                var controller = stats.GetComponent<PlayerController>();
                var targetStats = controller.HoveredStats;
                if (targetStats == null) return;
-               if (controller.TeamController.HasSameTeam(stats.gameObject)) return;
+               if (controller.TeamController.HasSameTeam(targetStats.gameObject)) return;
                targetStats.GetComponent<EffectManager>()?.AddEffect("wanted", (int)item.variables["WantedDuration"].value, (int)item.variables["DamagePercent"].value, stats);
                item.StartCooldown();
            });
@@ -331,7 +332,7 @@ public class ItemRegistry : Registry<Item>
                 {
                     if (item.CanUse) value += (int)item.variables["AttackSpeed"].value;
                 });
-                AddToAction(item, () => stats.OnClientTakeDamage, (value) => stats.OnClientTakeDamage = value, (_, _) =>
+                AddToAction(item, () => stats.OnClientTakeDamage, (value) => stats.OnClientTakeDamage = value, (_, _, _) =>
                 {
                     if (item.CanUse)
                         item.StartCooldown();
@@ -421,13 +422,13 @@ public class ItemRegistry : Registry<Item>
                });
            });
 
-        AddItemWithVariables("void_wand", new Dictionary<string, Variable>() { { "StackPerSecond", new Variable() { value = 2, color = "white" } }, { "MaxStacks", new Variable() { value = 200, color = "white" } }, { "Stacks", new Variable() { value = 0, color = "white" } }, { "Timer", new Variable() { value = 0f } } }, (item, stats, _) =>
+        AddItemWithVariables("void_wand", new Dictionary<string, Variable>() { { "StackPerSecond", new Variable() { value = 5, color = "white" } }, { "MaxStacks", new Variable() { value = 100, color = "white" } }, { "Stacks", new Variable() { value = 0, color = "white" } }, { "Timer", new Variable() { value = 0f } } }, (item, stats, _) =>
            {
                var controller = stats.GetComponent<AbstractSpecial>();
 
                AddToAction(item, () => controller.OnTargetHit, (value) => controller.OnTargetHit = value, (ulong target, ulong user, ref int amount) =>
                {
-                   amount += (int)item.variables["Stacks"].value;
+                   amount += (int)(amount * ((int)item.variables["Stacks"].value/100f));
                    item.variables["Stacks"].value = 0;
                    item.UpdateText(item.variables["Stacks"].value.ToString());
                    item.StartCooldown();
@@ -455,12 +456,12 @@ public class ItemRegistry : Registry<Item>
                if (!controller.TeamController.HasSameTeam(targetStats.gameObject)) return;
                int amount = (int)(stats.Health * ((float)item.variables["Sacrifice"].value / 100f));
                if (stats.stats.health.Value - amount <= 0) return;
-               stats.TakeDamage(amount, Vector2.zero, stats);
+               stats.TakeDamage(amount, Vector2.zero, stats, CharacterStats.DamageType.Item);
                controller.Heal(targetStats, amount);
                item.StartCooldown();
            });
 
-        AddItemWithVariables("magic_blade", new Dictionary<string, Variable>() { { "BaseDamage", new Variable() { value = 50 } }, { "Damage", new Variable() { value = 50, color = "red" } }, { "DamageScaling", new Variable() { value = 20f, color = "red" } }, { "Triggered", new Variable() { value = false } } }, (item, stats, _) =>
+        AddItemWithVariables("magic_blade", new Dictionary<string, Variable>() { { "BaseDamage", new Variable() { value = 50 } }, { "Damage", new Variable() { value = 50, color = "red" } }, { "DamageScaling", new Variable() { value = 50f, color = "red" } }, { "Triggered", new Variable() { value = false } } }, (item, stats, _) =>
            {
                AbstractSpecial special = stats.GetComponent<AbstractSpecial>();
                PlayerAttack controller = stats.GetComponent<PlayerAttack>();
@@ -482,7 +483,7 @@ public class ItemRegistry : Registry<Item>
                });
            }, null, (item, stats, _) =>
            {
-               item.variables["Damage"].value = (int)((int)item.variables["BaseDamage"].value + stats.stats.damage.Value * ((float)item.variables["DamageScaling"].value / 100f));
+               item.variables["Damage"].value = (int)((int)item.variables["BaseDamage"].value + stats.stats.specialDamage.Value * ((float)item.variables["DamageScaling"].value / 100f));
            });
         AddItemWithVariables("undying_helmet", new Dictionary<string, Variable>() { { "Timer", new Variable() { value = 0f } },
                { "Time", new Variable() { value = 0.2f } },
@@ -517,7 +518,7 @@ public class ItemRegistry : Registry<Item>
         AddItemWithVariables("first_strike_dagger", new Dictionary<string, Variable>() { { "MaxHP", new Variable() { value = 5f, color = "green" } } }, (item, stats, _) =>
            {
                PlayerAttack controller = stats.GetComponent<PlayerAttack>();
-               AddToAction(item, () => stats.OnClientTakeDamage, (value) => stats.OnClientTakeDamage = value, (_, _) =>
+               AddToAction(item, () => stats.OnClientTakeDamage, (value) => stats.OnClientTakeDamage = value, (_, _, _) =>
                {
                    item.StartCooldown();
                });
@@ -528,7 +529,7 @@ public class ItemRegistry : Registry<Item>
                        var targetStats = NetworkManager.Singleton.SpawnManager.SpawnedObjects[target].GetComponent<CharacterStats>();
                        if (targetStats != null && !targetStats.IsDead)
                        {
-                           targetStats.TakeDamage((int)(targetStats.stats.health.Value * ((float)item.variables["MaxHP"].value / 100f)), Vector2.zero, stats);
+                           targetStats.TakeDamage((int)(targetStats.stats.health.Value * ((float)item.variables["MaxHP"].value / 100f)), Vector2.zero, stats, CharacterStats.DamageType.Item);
                            item.StartCooldown();
                        }
                    }
@@ -579,7 +580,7 @@ public class ItemRegistry : Registry<Item>
 
         AddItemWithVariables("cursed_shield", new Dictionary<string, Variable>() { { "Duration", new Variable() { value = 3 } }, { "Amount", new Variable() { value = 30, color = "purple" } } }, (item, stats, _) =>
             {
-                AddToAction(item, () => stats.OnClientTakeDamage, (value) => stats.OnClientTakeDamage = value, (ulong damagerId, int damage) =>
+                AddToAction(item, () => stats.OnClientTakeDamage, (value) => stats.OnClientTakeDamage = value, (ulong damagerId, int damage, CharacterStats.DamageType type) =>
                 {
                     var targetStats = NetworkManager.Singleton.SpawnManager.SpawnedObjects[damagerId].GetComponent<PlayerStats>();
                     if (targetStats != null)
@@ -612,7 +613,7 @@ public class ItemRegistry : Registry<Item>
         AddItemWithVariables("mantle_of_aura", new Dictionary<string, Variable>() { { "Duration", new Variable() { value = 10, color = "white" } } }, (item, stats, _) =>
             {
                 var effectManager = stats.GetComponent<EffectManager>();
-                AddToAction(item, () => stats.OnServerTakeDamage, (value) => stats.OnServerTakeDamage = value, (ulong damager, ref int damage) =>
+                AddToAction(item, () => stats.OnServerTakeDamage, (value) => stats.OnServerTakeDamage = value, (ulong damager, ref int damage, CharacterStats.DamageType type) =>
                 {
                     if (!item.CanUse) return;
                     if(stats.Health-damage <= 0)
@@ -651,7 +652,7 @@ public class ItemRegistry : Registry<Item>
                 {
                     if (!item.CanUse) return;
                     var targetObject = NetworkManager.Singleton.SpawnManager.SpawnedObjects[target];
-                    var playerStats = targetObject?.GetComponent<CharacterStats>();
+                    var playerStats = targetObject?.GetComponent<PlayerStats>();
                     if (playerStats != null)
                     {
                         item.variables["Stacks"].value = (int)item.variables["Stacks"].value + 1;
@@ -673,7 +674,7 @@ public class ItemRegistry : Registry<Item>
                         drValue = (int)item.variables["DamageReduction"].value;
                     value += (int)item.variables["Stacks"].value * drValue;
                 });
-                AddToAction(item, () => stats.OnClientTakeDamage, (value) => stats.OnClientTakeDamage = value, (ulong damager, int damage) =>
+                AddToAction(item, () => stats.OnClientTakeDamage, (value) => stats.OnClientTakeDamage = value, (ulong damager, int damage, CharacterStats.DamageType type) =>
                 {
                     if ((int)item.variables["Stacks"].value < (int)item.variables["StackAmount"].value)
                     {
@@ -699,6 +700,26 @@ public class ItemRegistry : Registry<Item>
                     stats.GetComponent<EffectManager>().AddEffect("ethereal", (int)item.variables["Duration"].value, 1, stats);
                     item.StartCooldown();
                 }
+            });
+        AddItemWithVariables("spiked_club", new Dictionary<string, Variable>() { { "Amount", new Variable() { value = 5 } }, { "MaxAmount", new Variable() { value = 30 } }, { "Duration", new Variable() { value = 5 } } },
+            (item, stats, _) =>
+            {
+                PlayerAttack controller = stats.GetComponent<PlayerAttack>();
+                AddToAction(item, () => controller.OnAttack, (value) => controller.OnAttack = value, (ulong target, ulong _, ref int damage) =>
+                {
+                    var targetObject = NetworkManager.Singleton.SpawnManager.SpawnedObjects[target];
+                    var effectManager = targetObject?.GetComponent<EffectManager>();
+                    if (effectManager != null)
+                    {
+                        float duration = 0;
+                        float amount = 0;
+                        effectManager.GetEffectStats("broken_armor", out duration, out amount);
+                        int newAmount = (int)item.variables["Amount"].value;
+                        if(amount > 0)
+                            newAmount = (int)Math.Min(amount + (int)item.variables["Amount"].value, (int)item.variables["MaxAmount"].value);
+                        effectManager.AddEffect("broken_armor", (int)item.variables["Duration"].value, newAmount, stats);
+                    }
+                });
             });
     }
 

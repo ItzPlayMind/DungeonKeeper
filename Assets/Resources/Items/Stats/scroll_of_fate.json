@@ -12,6 +12,6 @@
         "resource": 0
     },
     "description": "On buy gain 3 random Fates, 1 can be chosen",
-    "cost": 2000,
+    "cost": 750,
     "cooldown": 0.0
 }

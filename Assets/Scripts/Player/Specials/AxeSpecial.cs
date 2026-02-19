@@ -6,7 +6,6 @@ using static DescriptionCreator;
 
 public class AxeSpecial : AbstractSpecial
 {
-    [DescriptionVariable]
     [SerializeField] private int returnDamage = 5;
     [SerializeField] private float returnDamageMultiplier = 0.5f;
     [SerializeField] private NetworkObject axePrefab;
@@ -14,7 +13,9 @@ public class AxeSpecial : AbstractSpecial
     [SerializeField] private float axeReturnSpeed = 50;
     [SerializeField] private float axeDistance = 5;
     [DescriptionCreator.DescriptionVariable("white")]
-    [SerializeField] private int damageIncrease = 10;
+    private int slowDuration = 2;
+    [DescriptionCreator.DescriptionVariable("white")]
+    private int slowAmount = 25;
     [DescriptionCreator.DescriptionVariable("white")]
     [SerializeField] private int cDReduce = 2;
     Vector2 mouseWorldPos;
@@ -23,6 +24,7 @@ public class AxeSpecial : AbstractSpecial
     bool returning = false;
     private int targetsHit = 0;
 
+    [DescriptionVariable]
     private int ReturnDamage { get => returnDamage + (int)(characterStats.stats.specialDamage.Value * returnDamageMultiplier); }
 
     //public override bool CanMoveWhileUsing() => true;
@@ -30,19 +32,6 @@ public class AxeSpecial : AbstractSpecial
     protected override void _OnSpecialFinish(PlayerController controller)
     {
         SpawnAxeServerRPC(OwnerClientId, gameObject.layer);
-    }
-
-    protected override void _Start()
-    {
-        base._Start();
-        if (!IsLocalPlayer) return;
-        characterStats.stats.damage.ChangeValueAdd += (ref int value, int old) =>
-        {
-            if (HasUpgradeUnlocked(0))
-            {
-                value += damageIncrease;
-            }
-        };
     }
 
     [ServerRpc]
@@ -78,11 +67,28 @@ public class AxeSpecial : AbstractSpecial
                 else
                     DealDamage(stats, ReturnDamage, axe.velocity.normalized * 3);
                 targetsHit++;
-                if (!HasUpgradeUnlocked(1))
+                if (!HasUpgradeUnlocked(0))
                 {
                     if (!returning)
                         axe.velocity = Vector2.zero;
                     returning = true;
+                    projectile.ResetHits();
+                }
+                if (HasUpgradeUnlocked(1))
+                {
+                    var effectManager = stats.GetComponent<EffectManager>();
+                    if(effectManager != null)
+                    {
+                        if (effectManager.HasEffect("slow"))
+                        {
+                            effectManager.EndEffect("slow");
+                            effectManager.AddEffect("stunned", slowDuration, slowAmount, characterStats);
+                        }
+                        else
+                        {
+                            effectManager.AddEffect("slow", slowDuration, slowAmount, characterStats);
+                        }
+                    }
                 }
             }
             else
@@ -90,6 +96,7 @@ public class AxeSpecial : AbstractSpecial
                 if (!returning)
                     axe.velocity = Vector2.zero;
                 returning = true;
+                projectile.ResetHits();
             }
         };
         axe.AddForce(dir * axeSpeed, ForceMode2D.Impulse);
@@ -104,6 +111,7 @@ public class AxeSpecial : AbstractSpecial
         if (Vector2.Distance(axe.transform.position, originalPos) > axeDistance)
         {
             returning = true;
+            axe.GetComponent<Projectile>().ResetHits();
             axe.velocity = Vector2.zero;
         }
         if (returning)
@@ -115,7 +123,6 @@ public class AxeSpecial : AbstractSpecial
                 StartCooldown();
                 if (HasUpgradeUnlocked(2))
                 {
-                    Debug.Log(targetsHit * cDReduce);
                     ReduceCooldown(targetsHit * cDReduce);
                 }
                 targetsHit = 0;
