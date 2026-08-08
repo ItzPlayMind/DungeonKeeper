@@ -71,8 +71,8 @@ public class GameManager : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
-        StartGame();
         shopPanel.SetInstanceToThis();
+        StartGame();
         InputManager.Instance.PlayerControls.UI.Close.performed += CloseShopOrExit;
     }
 
@@ -115,6 +115,7 @@ public class GameManager : NetworkBehaviour
 
     public void StartGame()
     {
+        if (IsServer) return;
         var virtualCamera = GameObject.FindGameObjectWithTag("PlayerCamera").GetComponent<Cinemachine.CinemachineVirtualCamera>();
         Transform followTarget = null;
         if (Lobby.Instance.CurrentTeam == Lobby.Team.Red)
@@ -122,7 +123,7 @@ public class GameManager : NetworkBehaviour
         if (Lobby.Instance.CurrentTeam == Lobby.Team.Blue)
             followTarget = blueTeamSpawns[0];
         virtualCamera.Follow = followTarget;
-        SetReadyForSpawnServerRPC(Lobby.Instance.CharacterIndex, NetworkManager.Singleton.LocalClientId);
+            SetReadyForSpawnServerRPC(Lobby.Instance.CharacterIndex, NetworkManager.Singleton.LocalClientId);
     }
 
     private Dictionary<ulong,int> readyCharacterSpawnPlayers = new Dictionary<ulong, int>();  
@@ -135,14 +136,14 @@ public class GameManager : NetworkBehaviour
         {
             foreach (var playerCharacter in readyCharacterSpawnPlayers)
             {
-                SpawnCharacterServerRPC(playerCharacter.Value, playerCharacter.Key);
+                SpawnCharacter(playerCharacter.Value, playerCharacter.Key);
             }
         }
     }
 
-    [ServerRpc(RequireOwnership = false)]
-    private void SpawnCharacterServerRPC(int index, ulong id)
+    private void SpawnCharacter(int index, ulong id)
     {
+        if (!IsServer) return;
         var spawnIndex = clientSetupCount / 2;
         var spawn = redTeamSpawns[spawnIndex];
         Lobby.Team team = Lobby.Team.None;
@@ -172,6 +173,7 @@ public class GameManager : NetworkBehaviour
                 ids.Add(clients[item].PlayerObject.NetworkObjectId);
             }
             AllClientsSetupClientRPC(ids.ToArray());
+            OnSetupFinished();
             lights.AddRange(FindObjectsOfType<Light2D>());
         }
     }

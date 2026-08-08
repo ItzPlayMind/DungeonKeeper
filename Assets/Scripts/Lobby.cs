@@ -57,6 +57,12 @@ public class Lobby : NetworkBehaviour
             Destroy(gameObject);
         PlayerStatistic = GetComponent<PlayerStatisticsSystem>();
         SceneManager.sceneLoaded += SceneManager_sceneLoaded;
+
+#if UNITY_SERVER 
+        Debug.Log("SERVER");
+#else
+        Debug.Log("STANDALONE");
+#endif
     }
 
     private void SceneManager_sceneLoaded(Scene scene, LoadSceneMode arg1)
@@ -278,6 +284,13 @@ public class Lobby : NetworkBehaviour
             ChangeLockStateClientRpc(characterIndex, false);
         }
         UpdatePlayerCountServerRpc(playerCount);
+#if UNITY_SERVER
+        if (playerCount <= 0)
+        {
+            Debug.Log("[Server] Shutting down. 0 Players connected");
+            Shutdown();
+        }
+#endif
     }
 
     public void ChangeDisplayedCharacter(int characterIndex)
@@ -340,6 +353,9 @@ public class Lobby : NetworkBehaviour
             }
         }
         LobbyPanel.Instance.StartButton.interactable = true;
+#if UNITY_SERVER
+        StartGame();
+#endif
     }
 
     [ClientRpc]
@@ -371,6 +387,8 @@ public class Lobby : NetworkBehaviour
         return characterPortraits[index].character;
     }
 
+
+
     public void StartGame()
     {
         isStarted = true;
@@ -382,7 +400,11 @@ public class Lobby : NetworkBehaviour
     {
         StartStandsAttackServerRPC();
         yield return new WaitForSeconds(1);
-        StartGameServerRPC();
+        Debug.Log("[Game] Stand animation finished");
+        if(IsServer)
+            StartGameClientRPC();
+        else
+            StartGameServerRPC();
     }
 
     [ServerRpc]
@@ -406,6 +428,7 @@ public class Lobby : NetworkBehaviour
     [ClientRpc]
     private void StartGameClientRPC()
     {
+        Debug.Log("[Game] Start");
         SceneManager.LoadScene(CurrentGameMode.gameModeSceneIndex);
         InputManager.Instance.PlayerControls.UI.Close.performed -= ShutdownOnEscape;
     }

@@ -32,20 +32,21 @@ public class CharacterStats : NetworkBehaviour
     public DeathDelegate OnServerDeath; 
     public HealDelegate OnClientHeal;
     public System.Action OnServerRespawn;
-    Rigidbody2D rb;
+    protected PlayerMovement movement;
     public bool IsDead { get => dead.Value; }
 
     private NetworkVariable<bool> dead = new NetworkVariable<bool>();
 
     protected NetworkVariable<float> respawnTimer = new NetworkVariable<float>(0);
 
+    private TeamController teamController;
+
     public UIBar Healthbar { get => healthBar; }
 
     // Start is called before the first frame update
     protected virtual void Start()
     {
-        rb = GetComponent<Rigidbody2D>();
-        
+        movement = GetComponent<PlayerMovement>();
         healthBar?.gameObject.SetActive(alwayShowHealthbar);
         OnHealthChange += (int _, int value) =>
         {
@@ -81,6 +82,7 @@ public class CharacterStats : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
+        teamController = GetComponent<TeamController>();
         if (IsServer)
         {
             currentHealth.Value = stats.health.Value;
@@ -94,7 +96,6 @@ public class CharacterStats : NetworkBehaviour
             gfx.material = outlineMaterial;
         }
 
-        var teamController = GetComponent<TeamController>();
 
         teamController.OnTeamChanged += (team) => SetOutlineForTeam();
         SetOutlineForTeam();
@@ -103,7 +104,6 @@ public class CharacterStats : NetworkBehaviour
     private void SetOutlineForTeam()
     {
         if (PlayerController.LocalPlayer == null) return;
-        var teamController = GetComponent<TeamController>();
         if (teamController.HasSameTeam(PlayerController.LocalPlayer.gameObject))
         {
             outlineMaterial.SetColor("_OutlineColor", Color.green);
@@ -115,6 +115,11 @@ public class CharacterStats : NetworkBehaviour
         if (!enabled) return;
         if (IsDead)
             return;
+        if(IsServer)
+        {
+            TakeDamageServer(damage, knockback, damager == null ? ulong.MaxValue : damager.NetworkObjectId, stagger);
+            return;
+        }
         if(damager != null)
             if (damager.NetworkObjectId == PlayerController.LocalPlayer.NetworkObjectId)
             {
@@ -123,14 +128,19 @@ public class CharacterStats : NetworkBehaviour
         TakeDamageServerRPC(damage, knockback, damager == null ? ulong.MaxValue : damager.NetworkObjectId, stagger);
     }
 
-    [ServerRpc(RequireOwnership = false)]
-    protected virtual void TakeDamageServerRPC(int damage, Vector2 knockback, ulong damagerID, float stagger)
+    private void TakeDamageServer(int damage, Vector2 knockback, ulong damagerID, float stagger)
     {
         OnServerTakeDamage?.Invoke(damagerID, ref damage);
         currentHealth.Value -= Mathf.Max((int)(damage * (1 - (stats.damageReduction.Value / 100f))), 0);
         TakeDamageClientRPC(damage, knockback, damagerID, stagger);
         if (currentHealth.Value <= 0)
             Die(damagerID);
+    }
+
+    [ServerRpc(RequireOwnership = false)]
+    protected virtual void TakeDamageServerRPC(int damage, Vector2 knockback, ulong damagerID, float stagger)
+    {
+        TakeDamageServer(damage, knockback, damagerID, stagger);
     }
 
     [ClientRpc]
@@ -140,10 +150,10 @@ public class CharacterStats : NetworkBehaviour
             GameManager.instance.PrefabSystem.SpawnDamageNumber(transform.position,damage,Color.red);
         if (IsOwner)
         {
-            if (rb != null)
+            if (movement != null)
             {
-                rb.velocity = Vector2.zero;
-                rb.AddForce(knockback, ForceMode2D.Impulse);
+                movement.Stop();
+                movement.AddExternalForce(knockback);
             }
             OnClientTakeDamage?.Invoke(damagerID, damage);
         }

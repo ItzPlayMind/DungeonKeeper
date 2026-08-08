@@ -213,11 +213,12 @@ public class ItemRegistry : Registry<Item>
                 });
             }, (item, stats, _) =>
             {
+                var movement = stats.GetComponent<PlayerMovement>();
                 var mouseWorldPos = Camera.main.ScreenToWorldPoint(InputManager.Instance.MousePosition);
                 var dir = (mouseWorldPos - stats.transform.position).normalized;
                 var rb = stats.GetComponent<Rigidbody2D>();
                 rb.velocity = Vector2.zero;
-                rb.AddForce(dir * 250, ForceMode2D.Impulse);
+                movement.AddExternalForce(dir * 250);
                 item.StartCooldown();
             }, (item, stats, _) =>
             {

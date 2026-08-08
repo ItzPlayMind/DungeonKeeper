@@ -23,7 +23,6 @@ public class PlayerStats : CharacterStats
     [SerializeField] private TMPro.TextMeshProUGUI damageReductionText;
 
     public System.Action OnClientRespawn;
-    private PlayerMovement movement;
 
     private Animator animator;
 
@@ -31,7 +30,6 @@ public class PlayerStats : CharacterStats
     {
         base.OnNetworkSpawn();
         CanRevive = GameManager.instance.RESPAWN_TIME != -1;
-        movement = GetComponent<PlayerMovement>();
     }
 
 
@@ -78,6 +76,7 @@ public class PlayerStats : CharacterStats
     protected override void TakeDamageServerRPC(int damage, Vector2 knockback, ulong damagerID, float stagger)
     {
         healthTimer = GameManager.OUT_OF_COMBAT_TIME;
+        movement.Stagger(stagger);
         base.TakeDamageServerRPC(damage, knockback, damagerID,stagger);
     }
 
@@ -85,10 +84,7 @@ public class PlayerStats : CharacterStats
     protected override void TakeDamageClientRPC(int damage, Vector2 knockback, ulong damagerID, float stagger)
     {
         if (IsLocalPlayer)
-        {
             CinemachineShake.Instance.Shake(0.5f, 0.1f);
-            movement.Stagger(stagger);
-        }
         base.TakeDamageClientRPC(damage, knockback, damagerID, stagger);
     }
 

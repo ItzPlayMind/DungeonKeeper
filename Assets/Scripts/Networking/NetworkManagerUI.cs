@@ -6,7 +6,9 @@ using System.Threading.Tasks;
 using Unity.Netcode;
 using Unity.Netcode.Transports.UTP;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using static Cinemachine.DocumentationSortingAttribute;
 
 public class NetworkManagerUI : MonoBehaviour
 {
@@ -34,6 +36,20 @@ public class NetworkManagerUI : MonoBehaviour
         transport = networkManager.GetComponent<UnityTransport>();
         nameInput.text = Lobby.Instance.PlayerStatistic.Name;
     }
+
+#if UNITY_SERVER
+    private void Awake()
+    {
+        SceneManager.sceneLoaded += SceneManager_sceneLoaded;
+    }
+
+    private void SceneManager_sceneLoaded(Scene scene, LoadSceneMode _)
+    {
+        Debug.Log("[Server] Loaded Level" + scene.buildIndex);
+        if (scene.buildIndex == 0)
+            StartServer();
+    }
+#endif
 
     private void OnEnable()
     {
@@ -178,6 +194,56 @@ public class NetworkManagerUI : MonoBehaviour
             statusText.text = e.Message;
             isFetching = false;
         }
+    }
+
+    public async void StartServer()
+    {
+        if (isFetching) return;
+        Debug.Log("[Server]: Creating Lobby");
+        isFetching = true;
+        int gameMode = GetArgInt("-gameMode", 0);
+        try
+        {
+            Lobby.Instance.SetGameModeIndex(gameMode);
+            var lobbyCode = await Lobby.Instance.Matchmaking.CreateMatch(false);
+            Debug.Log("[Game]: " + lobbyCode + " [Gamemode] " + gameMode);
+            Lobby.Instance.SetLobbyCode(lobbyCode);
+            if (networkManager.StartServer())
+            {
+                isFetching = false;
+                gameObject.SetActive(false);
+            }
+            else
+            {
+                isFetching = false;
+                Lobby.Instance.Matchmaking.RemoveMatch(Lobby.Instance.LobbyCode);
+                Lobby.Instance.SetLobbyCode("");
+            }
+        }
+        catch (Matchmaking.MatchmakingException e)
+        {
+            isFetching = false;
+            Debug.Log("[Server]: Creating Lobby Failed. Retry");
+            StartServer();
+        }
+    }
+
+    int GetArgInt(string argName, int defaultVal)
+    {
+        string[] args = System.Environment.GetCommandLineArgs();
+        for (int i = 0; i < args.Length - 1; i++)
+            if (args[i] == argName && int.TryParse(args[i + 1], out int val))
+                return val;
+        return defaultVal;
+    }
+
+    string GetArgString(string argName, string defaultVal)
+    {
+        string[] args = System.Environment.GetCommandLineArgs();
+        for (int i = 0; i < args.Length - 1; i++)
+            if (args[i] == argName)
+                return args[i + 1];
+        return defaultVal;
     }
 
     private void OnApplicationQuit()

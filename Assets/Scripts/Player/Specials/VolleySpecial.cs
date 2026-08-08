@@ -86,7 +86,7 @@ public class VolleySpecial : AbstractSpecial
             return;
         mouseWorldPos = Camera.main.ScreenToWorldPoint(InputManager.Instance.MousePosition);
         Vector2 dir = (mouseWorldPos - (Vector2)transform.position).normalized;
-        rb.AddForce(-dir * dashForce, ForceMode2D.Impulse);
+        controller.Movement.AddExternalForce(-dir * dashForce);
         int arrowCount = networkObjectId.Length;
         float angleStep = 10f; // angle between each arrow
         int middleIndex = arrowCount / 2;

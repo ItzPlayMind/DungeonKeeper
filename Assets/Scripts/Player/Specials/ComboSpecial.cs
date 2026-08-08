@@ -83,7 +83,7 @@ public class ComboSpecial : AbstractSpecial
             rb.velocity = Vector2.zero;
             var dir = (mouseWorldPos - (Vector2)transform.position).normalized;
             dir.y = 0;
-            rb.AddForce(dir * hitboxes[currentComboIndex].dashForce, ForceMode2D.Impulse);
+            controller.Movement.AddExternalForce(dir * hitboxes[currentComboIndex].dashForce);
             currentComboIndex = (currentComboIndex + 1) % hitboxes.Length;
             if (((hitboxes[currentComboIndex].needHit && hit) || !hitboxes[currentComboIndex].needHit) && currentComboIndex != 0)
             {

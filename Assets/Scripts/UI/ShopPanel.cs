@@ -9,7 +9,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.Experimental.AI;
 using UnityEngine.UI;
 
-public class ShopPanel : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class ShopPanel : NetworkBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField] private UIButton iconButtonPrefab;
     [SerializeField] private RectTransform itemSelectionPanel;
@@ -114,6 +114,8 @@ public class ShopPanel : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     private void Start()
     {
         panel = transform.GetChild(0).gameObject;
+        if (IsServer) return;
+        var allItems = ItemRegistry.Instance.GetAll();
         foreach (var item in filters)
         {
             item.onValueChanged += (value) =>
@@ -122,7 +124,6 @@ public class ShopPanel : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
             };
         }
         //inventory = GetComponentInParent<Inventory>();
-        var allItems = ItemRegistry.Instance.GetAll();
         SetSizeForAllCategories(allItems);
         foreach (var item in allItems)
         {

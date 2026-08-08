@@ -53,7 +53,7 @@ public class ChargeSpecial : AbstractSpecial
         {
             mouseWorldPos = Camera.main.ScreenToWorldPoint(InputManager.Instance.MousePosition);
             var dir = (mouseWorldPos-(Vector2)transform.position).normalized;
-            rb.AddForce(dir * chargeSpeed * (characterStats.stats.speed.Value* movementSpeedMultiplier) * 500 * Time.deltaTime, ForceMode2D.Force);
+            controller.Movement.AddExternalForce(dir * chargeSpeed * (characterStats.stats.speed.Value* movementSpeedMultiplier) * 500 * Time.deltaTime);
         }
     }
 

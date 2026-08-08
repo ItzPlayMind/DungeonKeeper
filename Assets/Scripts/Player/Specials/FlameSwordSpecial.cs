@@ -37,7 +37,7 @@ public class FlameSwordSpecial : KnockBackSpecial
         rb.velocity = Vector2.zero;
         var dir = (mouseWorldPos - (Vector2)transform.position).normalized;
         dir.y = 0;
-        rb.AddForce(dir * dashForce, ForceMode2D.Impulse);
+        controller.Movement.AddExternalForce(dir * dashForce);
     }
 
     protected override void OnSpecialHit(CharacterStats enemyStats)

@@ -84,7 +84,6 @@ public class PlayerController : NetworkBehaviour
             return;
         }
         attack.OnTeamAssigned();
-        movement.OnTeamAssigned();
     }
 
     private void AnimationEventCallaback(AnimationEventSender.AnimationEvent animationEvent)
@@ -172,7 +171,7 @@ public class PlayerController : NetworkBehaviour
 
     private void FixedUpdate()
     {
-        if (!IsLocalPlayer) return;
+        if (!IsOwner) return;
         if (stats.IsDead) return;
         if (DebugConsole.Active)
             return;

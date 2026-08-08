@@ -70,7 +70,7 @@ public class PlayerMeeleAttack : PlayerAttack
 
     protected override void OnSelfKnockback()
     {
-        rb.AddForce((controller.isFlipped.Value ? transform.right : -transform.right) * attackSettings[currentAttack].selfKnockBack, ForceMode2D.Impulse);
+        controller.Movement.AddExternalForce((controller.isFlipped.Value ? transform.right : -transform.right) * attackSettings[currentAttack].selfKnockBack);
     }
 
     protected override void OnAttackTriggered()
