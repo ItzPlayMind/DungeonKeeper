@@ -401,8 +401,11 @@ public class Lobby : NetworkBehaviour
         StartStandsAttackServerRPC();
         yield return new WaitForSeconds(1);
         Debug.Log("[Game] Stand animation finished");
-        if(IsServer)
+        if (IsServer)
+        {
+            ChangeToScene();
             StartGameClientRPC();
+        }
         else
             StartGameServerRPC();
     }
@@ -423,10 +426,16 @@ public class Lobby : NetworkBehaviour
     private void StartGameServerRPC()
     {
         StartGameClientRPC();
+        ChangeToScene();
     }
 
     [ClientRpc]
     private void StartGameClientRPC()
+    {
+        ChangeToScene();
+    }
+
+    private void ChangeToScene()
     {
         Debug.Log("[Game] Start");
         SceneManager.LoadScene(CurrentGameMode.gameModeSceneIndex);

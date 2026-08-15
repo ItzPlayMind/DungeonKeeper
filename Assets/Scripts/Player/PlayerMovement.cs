@@ -35,6 +35,10 @@ public class PlayerMovement : NetworkBehaviour
     [Tooltip("How quickly remote clients interpolate toward the latest server state.")]
     [SerializeField] private float remoteInterpSpeed = 15f;
 
+    [Header("External Force")]
+    [Tooltip("How quickly external/knockback velocity decays back to zero (units/s). Lower = force carries you further before fading.")]
+    [SerializeField] private float externalForceDecay = 6f;
+
     // -------------------------------------------------------------------------
     // Component references
     // -------------------------------------------------------------------------
@@ -59,13 +63,18 @@ public class PlayerMovement : NetworkBehaviour
     // -------------------------------------------------------------------------
     private Vector2 pendingExternalForce = Vector2.zero;
 
+    // Tracks the portion of rb.velocity that came from external forces, so it can decay
+    // on its own timeline instead of being instantly overwritten by movement accel/decel.
+    private Vector2 externalVelocity = Vector2.zero;
+
     /// <summary>
     /// Call this from any external system (knockback, explosions, abilities) instead of rb.AddForce.
     /// Forces are consumed on the next tick and sent to the server deterministically.
+    /// Accumulates so multiple forces landing before the next tick aren't lost.
     /// </summary>
     public void AddExternalForce(Vector2 force)
     {
-        pendingExternalForce = force;
+        pendingExternalForce += force;
     }
 
     // -------------------------------------------------------------------------
@@ -148,8 +157,15 @@ public class PlayerMovement : NetworkBehaviour
 
     // Remote client: target state for interpolation.
     private Vector2 remoteTargetPosition;
-    private bool remoteInitialized = false; 
+    private bool remoteInitialized = false;
     private Vector2 remoteVelocity;
+
+    // Server: input is applied to rb.velocity as soon as the RPC arrives, but rb.position/rb.velocity
+    // aren't collision-resolved until Unity's physics step runs later this frame. Broadcasting immediately
+    // would send the pre-collision, "walked through the wall" values, so we defer the broadcast to the
+    // start of the next FixedUpdate, after physics has actually caught up.
+    private uint pendingBroadcastTick;
+    private bool hasPendingBroadcast = false;
 
     // -------------------------------------------------------------------------
     // Unity lifecycle
@@ -183,15 +199,29 @@ public class PlayerMovement : NetworkBehaviour
 
     private void FixedUpdate()
     {
+        // Broadcast this tick's server state only after the physics engine has resolved
+        // collisions from the previous FixedUpdate's input — so Position/Velocity reflect
+        // what actually happened (e.g. stopped at a wall), not the pre-collision intent.
+        if (IsServer && hasPendingBroadcast)
+        {
+            var state = new StateSnapshot
+            {
+                LastProcessedTick = pendingBroadcastTick,
+                Position = rb.position,
+                Velocity = rb.velocity,
+            };
+            ReceiveStateClientRpc(state);
+            BroadcastStateClientRpc(rb.position, rb.velocity);
+            hasPendingBroadcast = false;
+        }
+
         if (IsOwner)
             OwnerFixedUpdate();
 
-        // Remote clients interpolate toward the server-broadcast target.
         if (!IsServer && !IsOwner && remoteInitialized)
         {
             remoteTargetPosition += remoteVelocity * Time.deltaTime;
 
-            // ...then just smooth out small error instead of racing to catch up.
             transform.position = Vector2.Lerp(
                 transform.position,
                 remoteTargetPosition,
@@ -216,7 +246,6 @@ public class PlayerMovement : NetworkBehaviour
             Vector2 newOffset = Vector2.MoveTowards(
                 reconcileOffset, Vector2.zero, reconcileLerpSpeed * Time.fixedDeltaTime);
 
-            // Remove only the portion of the offset we're bleeding off this frame.
             rb.position += newOffset - reconcileOffset; // negative — pulls position back toward true state
             reconcileOffset = newOffset;
         }
@@ -241,7 +270,7 @@ public class PlayerMovement : NetworkBehaviour
             IsAttacking = attack != null && attack.isAttacking,
             IsUsingSpecial = special != null && special.isUsing,
             CanMove = canMove,
-            Speed = stats.stats.speed.Value,                 
+            Speed = stats.stats.speed.Value,
             SpeedAfterDamage = speedAfterDamage,
             ExternalForce = externalForce,
         };
@@ -275,19 +304,11 @@ public class PlayerMovement : NetworkBehaviour
     {
         ApplyInput(frame);
 
-        // Broadcast authoritative state back to the owning client.
-        var state = new StateSnapshot
-        {
-            LastProcessedTick = frame.Tick,
-            Position = rb.position,
-            Velocity = rb.velocity,
-        };
-        if(state.Velocity != Vector2.zero)
-            Debug.Log("SERVER: " + state);
-        ReceiveStateClientRpc(state);
-
-        // Broadcast position to all other clients for remote interpolation.
-        BroadcastStateClientRpc(rb.position, rb.velocity);
+        // Don't read/broadcast rb.position or rb.velocity here — Unity's physics step hasn't
+        // run yet this frame, so they still hold the pre-collision intent rather than the
+        // actual, wall-resolved result. Defer to FixedUpdate, after physics has caught up.
+        pendingBroadcastTick = frame.Tick;
+        hasPendingBroadcast = true;
     }
 
     // -------------------------------------------------------------------------
@@ -330,6 +351,7 @@ public class PlayerMovement : NetworkBehaviour
         // Rewind to the server-confirmed state.
         rb.position = lastServerState.Position;
         rb.velocity = lastServerState.Velocity;
+        externalVelocity = Vector2.zero;
 
         // Replay all inputs that the server has not yet processed.
         foreach (var frame in pendingInputs)
@@ -363,7 +385,6 @@ public class PlayerMovement : NetworkBehaviour
 
     private void ApplyInput(InputFrame frame)
     {
-        Vector2 velocity = rb.velocity;
         Vector2 targetVelocity = Vector2.zero;
 
         var speed = new Vector2(frame.Speed, Mathf.Max(frame.Speed - 10f, 0f));
@@ -371,17 +392,27 @@ public class PlayerMovement : NetworkBehaviour
             speed *= attackingSpeedMultiplier;
 
         if (frame.CanMove && frame.MoveInput != Vector2.zero)
-            targetVelocity = frame.MoveInput * frame.SpeedAfterDamage * (speed / 50) * rb.mass;
+            targetVelocity = frame.MoveInput * frame.SpeedAfterDamage * (speed / 45) * rb.mass;
+
+        // rb.velocity is always (movement + external). Strip off the external part we're
+        // separately tracking so the accel/decel lerp below only ever acts on movement —
+        // it can no longer eat knockback in the same breath it stops the player's own input.
+        Vector2 movementVelocity = rb.velocity - externalVelocity;
 
         // Accelerate faster toward input, decelerate faster to a stop — no engine drag involved.
         float rate = (targetVelocity == Vector2.zero) ? decelerationRate : accelerationRate;
         float t = 1f - Mathf.Exp(-rate * Time.fixedDeltaTime);
-        velocity = Vector2.Lerp(velocity, targetVelocity, t);
+        movementVelocity = Vector2.Lerp(movementVelocity, targetVelocity, t);
 
+        // External/knockback velocity: gets its own impulse and its own decay curve,
+        // so it fades out naturally over externalForceDecay instead of vanishing in one tick.
         if (frame.ExternalForce != Vector2.zero)
-            velocity += (frame.ExternalForce / rb.mass) * Time.fixedDeltaTime;
+            externalVelocity += (frame.ExternalForce / rb.mass) * Time.fixedDeltaTime;
 
-        rb.velocity = velocity;
+        float extT = 1f - Mathf.Exp(-externalForceDecay * Time.fixedDeltaTime);
+        externalVelocity = Vector2.Lerp(externalVelocity, Vector2.zero, extT);
+
+        rb.velocity = movementVelocity + externalVelocity*2;
     }
 
     // -------------------------------------------------------------------------

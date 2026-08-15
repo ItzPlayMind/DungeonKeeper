@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using Unity.Collections.LowLevel.Unsafe;
+using Unity.Networking.Transport.Utilities;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -29,6 +30,8 @@ public class DescriptionCreator
 
     public static string Generate(string description, Dictionary<string, Variable> variables, bool detailed = false)
     {
+        if (description.Length <= 0 || String.IsNullOrEmpty(description))
+            return "";
         var des = description;
         var words = des.Split(" ");
         string text = "";
@@ -41,7 +44,8 @@ public class DescriptionCreator
                 var variableName = word.Substring(indexOfBegin + 1, indexOfEnd - indexOfBegin - 1).ToLower();
                 if (variables.ContainsKey(variableName))
                 {
-                    text += $"<color={variables[variableName].color}>" + variables[variableName].value + word.Substring(indexOfEnd + 1) + "</color>";
+                    var variable = variables[variableName];
+                    text += $"<color={variable.color}>{(detailed && !String.IsNullOrEmpty(variable.detail) ? "("+Generate(variable.detail, variables, true)+")" : variable.value)}{word.Substring(indexOfEnd + 1)}</color>";
                 }
                 else
                     text += word;
@@ -51,34 +55,6 @@ public class DescriptionCreator
             text += " ";
         }
         return text.Trim();
-    }
-
-    private static string GetDescriptionWithDetails(string description, Dictionary<string, Variable> variables)
-    {
-        var words = description.Split(" ");
-        string newDescription = "";
-        foreach (var word in words)
-        {
-            if (word.IndexOf("{") < word.IndexOf("}"))
-            {
-                int indexOfBegin = word.IndexOf("{");
-                int indexOfEnd = word.IndexOf("}");
-                var variableName = word.Substring(indexOfBegin + 1, indexOfEnd - indexOfBegin - 1);
-                if (variables.ContainsKey(variableName))
-                {
-                    if (!String.IsNullOrEmpty(variables[variableName].detail))
-                        newDescription += variables[variableName].detail;
-                    else
-                        newDescription += word;
-                }
-                else
-                    newDescription += word;
-            }
-            else
-                newDescription += word;
-            newDescription += " ";
-        }
-        return newDescription;
     }
 
     public static string FirstLetterToUpperCase(string s)

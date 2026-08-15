@@ -46,11 +46,11 @@ public abstract class AbstractSpecial : NetworkBehaviour
     public string Name;
     [SerializeField] private Sprite icon;
     [SerializeField] private HoverEvent hoverEvent;
-    [Multiline][SerializeField] private string description;
+    [Multiline(10)][SerializeField] private string description;
     [SerializeField] private Upgrade[] upgrades = new Upgrade[0];
     [SerializeField] private int damage = 5;
     [DescriptionVariable]
-    [SerializeField] private float damageMultiplier = 1;
+    [SerializeField] protected float damageMultiplier = 1;
     [SerializeField] private float MaxCooldown;
     [SerializeField] private float activeTime;
     [SerializeField] private UIBar specialIcon;
@@ -69,8 +69,10 @@ public abstract class AbstractSpecial : NetworkBehaviour
     protected PlayerController controller;
     [DescriptionVariable("white")]
     public virtual float Cooldown { get => MaxCooldown; }
-    [DescriptionVariable]
+    [DescriptionVariable(detail = "{BaseDamage} + Special Damage * {damageMultiplier}")]
     public virtual int Damage { get => (int)(damage + characterStats.stats.specialDamage.Value * damageMultiplier); }
+    [DescriptionVariable]
+    public int BaseDamage { get => damage; }
 
     private bool used = false;
     private float cooldown;

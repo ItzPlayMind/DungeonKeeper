@@ -33,10 +33,13 @@ public class Inventory : NetworkBehaviour
 
     public void AddCash(int cash)
     {
-        AddCashServerRPC(cash);
+        if (IsServer)
+            this.cash.Value += cash;
+        else
+            AddCashServerRPC(cash);
     }
 
-    [ServerRpc(RequireOwnership = false)]
+    [ServerRpc]
     private void AddCashServerRPC(int cash)
     {
         this.cash.Value += cash;
@@ -44,10 +47,13 @@ public class Inventory : NetworkBehaviour
 
     public void RemoveCash(int cash)
     {
-        RemoveCashServerRPC(cash);
+        if(!IsServer)
+            RemoveCashServerRPC(cash);
+        else
+            this.cash.Value -= cash;
     }
 
-    [ServerRpc(RequireOwnership = false)]
+    [ServerRpc]
     private void RemoveCashServerRPC(int cash)
     {
         this.cash.Value -= cash;
@@ -95,10 +101,13 @@ public class Inventory : NetworkBehaviour
 
     public void RemoveItem(int slot)
     {
-        RemoveItemServerRPC(slot);
+        if(IsServer)
+            RemoveItemClientRPC(slot);
+        else
+            RemoveItemServerRPC(slot);
     }
 
-    [ServerRpc(RequireOwnership = false)]
+    [ServerRpc]
     private void RemoveItemServerRPC(int slot)
     {
         RemoveItemClientRPC(slot);
@@ -133,7 +142,7 @@ public class Inventory : NetworkBehaviour
         AddConsumableServerRPC(item.ID);
     }
 
-    [ServerRpc(RequireOwnership = false)]
+    [ServerRpc]
     private void AddConsumableServerRPC(string itemID)
     {
         AddConsumableClientRPC(itemID);
@@ -158,7 +167,7 @@ public class Inventory : NetworkBehaviour
         AddItemServerRPC(item.ID, index);
     }
 
-    [ServerRpc(RequireOwnership = false)]
+    [ServerRpc]
     private void AddItemServerRPC(string itemID, int slot)
     {
         AddItemClientRPC(itemID,slot);
@@ -182,7 +191,7 @@ public class Inventory : NetworkBehaviour
     private float goldTimer = 1f;
     private void Update()
     {
-        if (!IsOwner) return;
+        if (!IsServer) return;
         goldTimer -= Time.deltaTime;
         if (goldTimer < 0f)
         {
@@ -207,7 +216,7 @@ public class Inventory : NetworkBehaviour
         SwapItemsServerRPC(src, dest);
     }
 
-    [ServerRpc(RequireOwnership = false)]
+    [ServerRpc]
     private void SwapItemsServerRPC(int src, int dest)
     {
         SwapItemsClientRPC(src, dest);

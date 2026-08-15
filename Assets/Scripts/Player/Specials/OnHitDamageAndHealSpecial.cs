@@ -7,7 +7,7 @@ using static DescriptionCreator;
 
 public class OnHitDamageAndHealSpecial : AbstractSpecial
 {
-    [DescriptionVariable]
+    [DescriptionVariable (detail = "{Damage} * % of Max Resource")]
     public int ResourceDamage
     {
         get
@@ -17,7 +17,7 @@ public class OnHitDamageAndHealSpecial : AbstractSpecial
             return (int)(Damage * (Resource / (float)characterStats.stats.resource.BaseValue));
         }
     }
-    [DescriptionVariable]
+    [DescriptionVariable(detail = "% of Missing Health * 0.1 + {ResourceDamage} * 2")]
     public int HealAmount { get => (int)((characterStats.stats.health.Value - characterStats.Health) * 0.1f) + ResourceDamage * 2; }
     [DescriptionVariable("white")]
     public int RageOverTime = 5;

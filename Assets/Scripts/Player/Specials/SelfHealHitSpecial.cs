@@ -23,6 +23,7 @@ public class SelfHealHitSpecial : AbstractSpecial
     private int stacksPerHit = 0;
     private Vector3 baseScale;
 
+    [DescriptionCreator.DescriptionVariable(detail = "{BaseDamage} + Special Damage * {damageMultiplier} + 5% of Bonus Health")]
     public override int Damage => base.Damage + (int)((characterStats.stats.health.Value - characterStats.stats.health.BaseValue)*0.05f);
 
     protected override void _Start()

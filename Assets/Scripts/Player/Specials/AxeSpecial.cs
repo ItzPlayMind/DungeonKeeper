@@ -6,7 +6,6 @@ using static DescriptionCreator;
 
 public class AxeSpecial : AbstractSpecial
 {
-    [DescriptionVariable]
     [SerializeField] private int returnDamage = 5;
     [SerializeField] private float returnDamageMultiplier = 0.5f;
     [SerializeField] private NetworkObject axePrefab;
@@ -23,8 +22,11 @@ public class AxeSpecial : AbstractSpecial
     bool returning = false;
     private int targetsHit = 0;
 
+    [DescriptionVariable(detail = "{BaseReturnDamage} + Special Damage * {returnDamageMultiplier}")]
     private int ReturnDamage { get => returnDamage + (int)(characterStats.stats.specialDamage.Value * returnDamageMultiplier); }
 
+    [DescriptionVariable]
+    private int BaseReturnDamage { get => returnDamage; }
     //public override bool CanMoveWhileUsing() => true;
 
     protected override void _OnSpecialFinish(PlayerController controller)

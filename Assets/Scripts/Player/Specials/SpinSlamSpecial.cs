@@ -16,6 +16,7 @@ public class SpinSlamSpecial : ComboSpecial
 
     private int stack;
 
+    [DescriptionVariable(detail = "{BaseDamage} + Special Damage * {damageMultiplier} + Stacks * {damageIncrease}")]
     public override int Damage => base.Damage+(stack*damageIncrease);
 
     protected override void OnAttackHit(int index, int damage, CharacterStats target)

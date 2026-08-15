@@ -10,9 +10,9 @@ public class ArrowSpecial : AbstractSpecial
     [DescriptionCreator.DescriptionVariable("white")]
     [SerializeField] private int maxStackCount = 3;
 
-    [DescriptionCreator.DescriptionVariable]
+    [DescriptionCreator.DescriptionVariable(detail = "{Damage} + {DamagePerStack} * Stacks")]
     private int DamageStacks { get => Damage + DamagePerStack * stacks; }
-    [DescriptionCreator.DescriptionVariable]
+    [DescriptionCreator.DescriptionVariable(detail = "{Damage} / {maxStackCount}")]
     private int DamagePerStack { get => Damage / maxStackCount; }
 
     private int stacks = 0;

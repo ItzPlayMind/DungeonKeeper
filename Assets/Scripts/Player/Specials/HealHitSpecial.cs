@@ -8,7 +8,7 @@ public class HealHitSpecial : AbstractSpecial
 {
     [SerializeField] CollisionSender hitbox;
     [SerializeField] private float healRadius = 5;
-    [DescriptionCreator.DescriptionVariable]
+    [DescriptionCreator.DescriptionVariable (detail = "{Damage} * 2")]
     private int HealAmount { get => Damage * 2; }
     [DescriptionCreator.DescriptionVariable("green")] [SerializeField] private int conversionRate = 1;
     [DescriptionCreator.DescriptionVariable] [SerializeField] private int slowDuration = 3;

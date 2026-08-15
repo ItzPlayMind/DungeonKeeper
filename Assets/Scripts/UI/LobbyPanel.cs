@@ -199,7 +199,8 @@ public class LobbyPanel : MonoBehaviour
         if (state != null)
         {
             clientReadyStates.Remove(state);
-            Destroy(state.readyStateObject.gameObject);
+            if(state.readyStateObject != null)
+                Destroy(state.readyStateObject.gameObject);
         }
     }
 

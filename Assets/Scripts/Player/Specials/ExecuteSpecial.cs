@@ -4,17 +4,22 @@ using UnityEngine;
 
 public class ExecuteSpecial : AbstractSpecial
 {
+    [DescriptionCreator.DescriptionVariable]
     [SerializeField] private int baseExecuteThreshold = 10;
-    [DescriptionCreator.DescriptionVariable("green")]
+    [DescriptionCreator.DescriptionVariable("green", detail = "{baseExecuteThreshold} + {maxHealthScaling}% Max Health")]
     private int executeThreshold
     {
-        get => baseExecuteThreshold + (int)(characterStats.stats.health.Value * (5f / 1000f));
+        get => baseExecuteThreshold + (int)(characterStats.stats.health.Value * maxHealthScaling/100f);
     }
     [SerializeField] private CollisionSender hitbox;
+    [DescriptionCreator.DescriptionVariable]
     [SerializeField] private int baseBleedAmount = 5;
 
-    [DescriptionCreator.DescriptionVariable("green")]
-    [SerializeField] private int bleedAmount { get => baseBleedAmount + (int)(characterStats.stats.health.Value * (5f / 1000f)); }
+    [DescriptionCreator.DescriptionVariable]
+    private float maxHealthScaling = (5f / 10f);
+
+    [DescriptionCreator.DescriptionVariable("green", detail = "{baseBleedAmount} + {maxHealthScaling}% Max Health")]
+    [SerializeField] private int bleedAmount { get => baseBleedAmount + (int)(characterStats.stats.health.Value * maxHealthScaling/100f); }
     [DescriptionCreator.DescriptionVariable("white")]
     [SerializeField] private int bleedDuration = 5;
     [DescriptionCreator.DescriptionVariable("white")]

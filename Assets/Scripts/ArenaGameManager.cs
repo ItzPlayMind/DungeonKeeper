@@ -317,22 +317,24 @@ public class ArenaGameManager : GameManager
     }
 
     private void SpawnAllPlayersInArena()
-    {
-        SpawnPlayersFromTeamAtPointClientRpc(redTeamArenaSpawn.position, new ClientRpcParams() { Send = new ClientRpcSendParams() { TargetClientIds = Lobby.Instance.GetTeam(Lobby.Team.Red).ToArray() } });
-        SpawnPlayersFromTeamAtPointClientRpc(blueTeamArenaSpawn.position, new ClientRpcParams() { Send = new ClientRpcSendParams() { TargetClientIds = Lobby.Instance.GetTeam(Lobby.Team.Blue).ToArray() } });
+    {   
+        SpawnPlayersFromTeamAtPoint(redTeamArenaSpawn.position, Team.Red);
+        SpawnPlayersFromTeamAtPoint(blueTeamArenaSpawn.position, Team.Blue);
     }
 
-    [ClientRpc]
-    private void SpawnPlayersFromTeamAtPointClientRpc(Vector3 pos, ClientRpcParams param)
+    private void SpawnPlayersFromTeamAtPoint(Vector3 pos, Team team)
     {
-        var player = NetworkManager.Singleton.LocalClient.PlayerObject;
-        player.transform.position = pos;
+        foreach (var playerId in Lobby.Instance.GetTeam(team))
+        {
+            var player = NetworkManager.Singleton.ConnectedClients[playerId].PlayerObject;
+            player.transform.position = pos;
+        }
     }
 
     private void SetAllPlayersToSpawn()
     {
-        SpawnPlayersFromTeamAtPointClientRpc(redTeamSpawns[0].position, new ClientRpcParams() { Send=new ClientRpcSendParams() { TargetClientIds= Lobby.Instance.GetTeam(Lobby.Team.Red).ToArray()} });
-        SpawnPlayersFromTeamAtPointClientRpc(blueTeamSpawns[0].position, new ClientRpcParams() { Send=new ClientRpcSendParams() { TargetClientIds= Lobby.Instance.GetTeam(Lobby.Team.Blue).ToArray()} });
+        SpawnPlayersFromTeamAtPoint(redTeamSpawns[0].position, Team.Red);
+        SpawnPlayersFromTeamAtPoint(blueTeamSpawns[0].position, Team.Blue);
         HealAllPlayers();
     }
 

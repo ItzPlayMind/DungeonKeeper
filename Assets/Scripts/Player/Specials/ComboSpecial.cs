@@ -35,7 +35,7 @@ public class ComboSpecial : AbstractSpecial
     {
         var variables = base.GetVariablesForDescription();
         for (int i = 0; i < hitboxes.Length; i++)
-            variables.Add("damage" + (i + 1), new Variable() { value = (int)(Damage * hitboxes[i].damageMultiplier), color = "blue"});
+            variables.Add("damage" + (i + 1), new Variable() { value = (int)(Damage * hitboxes[i].damageMultiplier), color = "blue", detail = "{Damage} * " + hitboxes[i].damageMultiplier });
         return variables;
     }
 

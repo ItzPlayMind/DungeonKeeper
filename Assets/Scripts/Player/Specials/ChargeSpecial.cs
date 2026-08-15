@@ -18,7 +18,7 @@ public class ChargeSpecial : AbstractSpecial
 
     [DescriptionCreator.DescriptionVariable("green")]
     public int BonusHPScaling { get => 5; }
-    [DescriptionCreator.DescriptionVariable("green", "{Damage} + {BonusHPScaling}% Bonus HP")]
+    [DescriptionCreator.DescriptionVariable("green", "{Damage} + {BonusHPScaling}% of Bonus Health")]
     public int ChargeDamage { get => Damage + (int)((characterStats.stats.health.Value - characterStats.stats.health.BaseValue) * (BonusHPScaling/100f)); }
     Vector2 mouseWorldPos;
     bool isCharging = false;
@@ -53,7 +53,7 @@ public class ChargeSpecial : AbstractSpecial
         {
             mouseWorldPos = Camera.main.ScreenToWorldPoint(InputManager.Instance.MousePosition);
             var dir = (mouseWorldPos-(Vector2)transform.position).normalized;
-            controller.Movement.AddExternalForce(dir * chargeSpeed * (characterStats.stats.speed.Value* movementSpeedMultiplier) * 500 * Time.deltaTime);
+            controller.Movement.AddExternalForce(dir * chargeSpeed * (characterStats.stats.speed.Value* movementSpeedMultiplier) * 30 * Time.deltaTime);
         }
     }
 

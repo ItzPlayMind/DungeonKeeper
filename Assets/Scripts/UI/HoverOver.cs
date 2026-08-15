@@ -4,6 +4,7 @@ using Unity.Netcode;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using static UnityEngine.Rendering.DebugUI;
 
 public abstract class HoverOver<T> : MonoBehaviour
 {
@@ -14,6 +15,8 @@ public abstract class HoverOver<T> : MonoBehaviour
     private RectTransform rectTransform;
     private RectTransform canvasRectTransform;
     private Camera canvasCamera;
+
+    private static T lastItem;
 
     private void Awake()
     {
@@ -41,6 +44,7 @@ public abstract class HoverOver<T> : MonoBehaviour
 
     public static void Show(T item)
     {
+        lastItem = item;
         Instance.gfx.SetActive(true);
         Instance.gfx.transform.position = InputManager.Instance.MousePosition;
         Instance._Show(item);
@@ -52,7 +56,7 @@ public abstract class HoverOver<T> : MonoBehaviour
     }
 
     protected abstract void _Show(T item);
-
+    bool detailsShown = false;
 
     private void Update()
     {
@@ -74,5 +78,11 @@ public abstract class HoverOver<T> : MonoBehaviour
         localPoint.y = Mathf.Min(localPoint.y, -uiSize.y);
 
         rectTransform.anchoredPosition = localPoint;
+
+        if (InputManager.Instance.PlayerDetailsHold != detailsShown)
+        {
+            _Show(lastItem);
+        }
+        detailsShown = InputManager.Instance.PlayerDetailsHold;
     }
 }
