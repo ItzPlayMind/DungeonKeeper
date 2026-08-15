@@ -27,12 +27,12 @@ public abstract class PlayerAttack : NetworkBehaviour
     public override void OnNetworkSpawn()
     {
         animator = GetComponentInChildren<Animator>();
-        if (!IsLocalPlayer)
-            return;
+        stats = GetComponent<PlayerStats>();
         controller = GetComponent<PlayerController>();
         rb = GetComponent<Rigidbody2D>();
         animatorEvent = animator.GetComponent<AnimationEventSender>();
-        stats = GetComponent<PlayerStats>();
+        if (!IsLocalPlayer)
+            return;
         stats.OnClientRespawn += () =>
         {
             isAttacking = false;

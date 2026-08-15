@@ -362,7 +362,7 @@ public class PlayerMovement : NetworkBehaviour
 
         // Only correct if there is a meaningful error.
         float error = Vector2.Distance(rb.position, currentPosition);
-        if (error < 0.001f)
+        if (error < 0.02f)
         {
             // Prediction was good enough — restore and skip correction.
             rb.position = currentPosition;
