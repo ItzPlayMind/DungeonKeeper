@@ -1852,7 +1852,7 @@ MonoBehaviour:
   attackingSpeedMultiplier: 0.05
   accelerationRate: 12
   decelerationRate: 18
-  reconcileSnapThreshold: 1
+  reconcileSnapThreshold: 2
   reconcileLerpSpeed: 25
   remoteInterpSpeed: 12
   externalForceDecay: 6

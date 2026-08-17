@@ -21,6 +21,7 @@ public class AxeSpecial : AbstractSpecial
     [SerializeField] Rigidbody2D axe;
     bool returning = false;
     private int targetsHit = 0;
+    private bool isDestroyed = false;
 
     [DescriptionVariable(detail = "{BaseReturnDamage} + Special Damage * {returnDamageMultiplier}")]
     private int ReturnDamage { get => returnDamage + (int)(characterStats.stats.specialDamage.Value * returnDamageMultiplier); }
@@ -31,6 +32,7 @@ public class AxeSpecial : AbstractSpecial
 
     protected override void _OnSpecialFinish(PlayerController controller)
     {
+        isDestroyed = false;
         SpawnAxeServerRPC(OwnerClientId, gameObject.layer);
     }
 
@@ -108,7 +110,7 @@ public class AxeSpecial : AbstractSpecial
             returning = true;
             axe.velocity = Vector2.zero;
         }
-        if (returning)
+        if (returning && !isDestroyed)
         {
             var dir = (transform.position - axe.transform.position).normalized;
             axe.velocity = dir * axeReturnSpeed;
@@ -121,6 +123,7 @@ public class AxeSpecial : AbstractSpecial
                     ReduceCooldown(targetsHit * cDReduce);
                 }
                 targetsHit = 0;
+                isDestroyed = true;
                 DespawnAxeServerRPC(axe.GetComponent<NetworkObject>().NetworkObjectId);
             }
         }

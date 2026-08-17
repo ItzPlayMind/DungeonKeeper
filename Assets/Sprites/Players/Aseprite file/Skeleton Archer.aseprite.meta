@@ -126,7 +126,7 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 152
+      x: 184
       y: 63
       width: 21
       height: 22
@@ -138,7 +138,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 152, y: 63}
+    uvTransform: {x: 184, y: 63}
   - name: Skeleton Archer_Frame_14
     originalName: 
     pivot: {x: 0.4210527, y: -1.8181819}
@@ -146,7 +146,7 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 4
+      x: 33
       y: 124
       width: 19
       height: 22
@@ -158,7 +158,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 124}
+    uvTransform: {x: 33, y: 124}
   - name: Skeleton Archer_Frame_15
     originalName: 
     pivot: {x: 0.4210527, y: -1.8181819}
@@ -166,7 +166,7 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 31
+      x: 60
       y: 124
       width: 19
       height: 22
@@ -178,7 +178,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 31, y: 124}
+    uvTransform: {x: 60, y: 124}
   - name: Skeleton Archer_Frame_16
     originalName: 
     pivot: {x: 0.4210527, y: -1.8181819}
@@ -186,7 +186,7 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 58
+      x: 87
       y: 124
       width: 19
       height: 22
@@ -198,7 +198,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 58, y: 124}
+    uvTransform: {x: 87, y: 124}
   - name: Skeleton Archer_Frame_17
     originalName: 
     pivot: {x: 0.30769235, y: -1.8181819}
@@ -246,7 +246,7 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 181
+      x: 213
       y: 63
       width: 22
       height: 21
@@ -258,7 +258,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 181, y: 63}
+    uvTransform: {x: 213, y: 63}
   - name: Skeleton Archer_Frame_20
     originalName: 
     pivot: {x: 0.22857147, y: -1.9047619}
@@ -306,7 +306,7 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 85
+      x: 114
       y: 124
       width: 19
       height: 22
@@ -318,18 +318,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 85, y: 124}
+    uvTransform: {x: 114, y: 124}
   - name: Skeleton Archer_Frame_24
     originalName: 
-    pivot: {x: 0.42857143, y: -1.8181819}
+    pivot: {x: 0.31818178, y: -2.5}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 211
-      y: 63
-      width: 21
-      height: 22
+      x: 141
+      y: 124
+      width: 22
+      height: 16
     spriteID: e14bdf58523a0694baffa52dad04504e
     spriteBone: []
     spriteOutline: []
@@ -338,18 +338,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 211, y: 63}
+    uvTransform: {x: 141, y: 124}
   - name: Skeleton Archer_Frame_25
     originalName: 
-    pivot: {x: 0.42857143, y: -1.8181819}
+    pivot: {x: 0.31818178, y: -2.5}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 99
-      y: 33
-      width: 21
-      height: 22
+      x: 171
+      y: 124
+      width: 22
+      height: 16
     spriteID: 48763d4a65f54de46b11533b4fad0d4b
     spriteBone: []
     spriteOutline: []
@@ -358,18 +358,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 99, y: 33}
+    uvTransform: {x: 171, y: 124}
   - name: Skeleton Archer_Frame_26
     originalName: 
-    pivot: {x: 0.42857143, y: -1.8181819}
+    pivot: {x: 0.29166663, y: -2}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 128
-      y: 33
-      width: 21
-      height: 22
+      x: 120
+      y: 63
+      width: 24
+      height: 20
     spriteID: 7ac59eaaf53d453459adbb80d6d998c9
     spriteBone: []
     spriteOutline: []
@@ -378,7 +378,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 128, y: 33}
+    uvTransform: {x: 120, y: 63}
   - name: Skeleton Archer_Frame_27
     originalName: 
     pivot: {x: 0.38095245, y: -1.8181819}
@@ -386,7 +386,7 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 157
+      x: 99
       y: 33
       width: 21
       height: 22
@@ -398,18 +398,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 157, y: 33}
+    uvTransform: {x: 99, y: 33}
   - name: Skeleton Archer_Frame_28
     originalName: 
-    pivot: {x: 0.29166663, y: -2}
+    pivot: {x: 0.38095245, y: -1.8181819}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 120
-      y: 63
-      width: 24
-      height: 20
+      x: 128
+      y: 33
+      width: 21
+      height: 22
     spriteID: 7f0e647853bbfc14ca3ed96d989f2b11
     spriteBone: []
     spriteOutline: []
@@ -418,18 +418,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 120, y: 63}
+    uvTransform: {x: 128, y: 33}
   - name: Skeleton Archer_Frame_29
     originalName: 
-    pivot: {x: 0.31818178, y: -2.5}
+    pivot: {x: 0.42857143, y: -1.8181819}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 112
-      y: 124
-      width: 22
-      height: 16
+      x: 157
+      y: 33
+      width: 21
+      height: 22
     spriteID: 0b247f9275b7cf542b6275255618dfe4
     spriteBone: []
     spriteOutline: []
@@ -438,18 +438,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 112, y: 124}
+    uvTransform: {x: 157, y: 33}
   - name: Skeleton Archer_Frame_30
     originalName: 
-    pivot: {x: 0.31818178, y: -2.5}
+    pivot: {x: 0.42857143, y: -1.8181819}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 142
-      y: 124
-      width: 22
-      height: 16
+      x: 186
+      y: 33
+      width: 21
+      height: 22
     spriteID: ae0d62cb16d8bf74d865d2effe967a6a
     spriteBone: []
     spriteOutline: []
@@ -458,15 +458,15 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 142, y: 124}
+    uvTransform: {x: 186, y: 33}
   - name: Skeleton Archer_Frame_1
     originalName: 
-    pivot: {x: 0.38095245, y: -1.8181819}
+    pivot: {x: 0.42857143, y: -1.8181819}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 186
+      x: 215
       y: 33
       width: 21
       height: 22
@@ -478,68 +478,8 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 186, y: 33}
-  - name: Skeleton Archer_Frame_2
-    originalName: 
-    pivot: {x: 0.38095245, y: -1.7391304}
-    alignment: 9
-    border: {x: 0, y: 0, z: 0, w: 0}
-    rect:
-      serializedVersion: 2
-      x: 4
-      y: 63
-      width: 21
-      height: 23
-    spriteID: 5ade5a7ebdaf77d45bed9aff8410bce3
-    spriteBone: []
-    spriteOutline: []
-    vertices: []
-    spritePhysicsOutline: []
-    indices: 
-    edges: []
-    tessellationDetail: 0
-    uvTransform: {x: 4, y: 63}
-  - name: Skeleton Archer_Frame_3
-    originalName: 
-    pivot: {x: 0.38095245, y: -1.7391304}
-    alignment: 9
-    border: {x: 0, y: 0, z: 0, w: 0}
-    rect:
-      serializedVersion: 2
-      x: 33
-      y: 63
-      width: 21
-      height: 23
-    spriteID: 848b1054b6449a442a813c7d8efce920
-    spriteBone: []
-    spriteOutline: []
-    vertices: []
-    spritePhysicsOutline: []
-    indices: 
-    edges: []
-    tessellationDetail: 0
-    uvTransform: {x: 33, y: 63}
-  - name: Skeleton Archer_Frame_4
-    originalName: 
-    pivot: {x: 0.38095245, y: -1.8181819}
-    alignment: 9
-    border: {x: 0, y: 0, z: 0, w: 0}
-    rect:
-      serializedVersion: 2
-      x: 215
-      y: 33
-      width: 21
-      height: 22
-    spriteID: 91e06d05e03225c4cbf7f9a015caa686
-    spriteBone: []
-    spriteOutline: []
-    vertices: []
-    spritePhysicsOutline: []
-    indices: 
-    edges: []
-    tessellationDetail: 0
     uvTransform: {x: 215, y: 33}
-  - name: Skeleton Archer_Frame_5
+  - name: Skeleton Archer_Frame_2
     originalName: 
     pivot: {x: 0.38095245, y: -1.8181819}
     alignment: 9
@@ -550,7 +490,7 @@ ScriptedImporter:
       y: 94
       width: 21
       height: 22
-    spriteID: c2196937e34c62b4280ced6b00f3edb5
+    spriteID: 5ade5a7ebdaf77d45bed9aff8410bce3
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -559,6 +499,66 @@ ScriptedImporter:
     edges: []
     tessellationDetail: 0
     uvTransform: {x: 4, y: 94}
+  - name: Skeleton Archer_Frame_3
+    originalName: 
+    pivot: {x: 0.29166663, y: -2}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 152
+      y: 63
+      width: 24
+      height: 20
+    spriteID: 848b1054b6449a442a813c7d8efce920
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 152, y: 63}
+  - name: Skeleton Archer_Frame_4
+    originalName: 
+    pivot: {x: 0.31818178, y: -2.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 201
+      y: 124
+      width: 22
+      height: 16
+    spriteID: 91e06d05e03225c4cbf7f9a015caa686
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 201, y: 124}
+  - name: Skeleton Archer_Frame_5
+    originalName: 
+    pivot: {x: 0.31818178, y: -2.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 105
+      y: 4
+      width: 22
+      height: 16
+    spriteID: c2196937e34c62b4280ced6b00f3edb5
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 105, y: 4}
   - name: Skeleton Archer_Frame_6
     originalName: 
     pivot: {x: 0.38095245, y: -1.8181819}
@@ -586,7 +586,7 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 62
+      x: 4
       y: 63
       width: 21
       height: 23
@@ -598,8 +598,28 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 62, y: 63}
+    uvTransform: {x: 4, y: 63}
   - name: Skeleton Archer_Frame_8
+    originalName: 
+    pivot: {x: 0.38095245, y: -1.7391304}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 33
+      y: 63
+      width: 21
+      height: 23
+    spriteID: 27cf0ccb7bd919c4e95d3e34ee9e7777
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 33, y: 63}
+  - name: Skeleton Archer_Frame_9
     originalName: 
     pivot: {x: 0.38095245, y: -1.8181819}
     alignment: 9
@@ -610,26 +630,6 @@ ScriptedImporter:
       y: 94
       width: 21
       height: 22
-    spriteID: 27cf0ccb7bd919c4e95d3e34ee9e7777
-    spriteBone: []
-    spriteOutline: []
-    vertices: []
-    spritePhysicsOutline: []
-    indices: 
-    edges: []
-    tessellationDetail: 0
-    uvTransform: {x: 62, y: 94}
-  - name: Skeleton Archer_Frame_9
-    originalName: 
-    pivot: {x: 0.38095245, y: -1.9047619}
-    alignment: 9
-    border: {x: 0, y: 0, z: 0, w: 0}
-    rect:
-      serializedVersion: 2
-      x: 178
-      y: 94
-      width: 21
-      height: 21
     spriteID: 5363419998e7e92418365192088725a7
     spriteBone: []
     spriteOutline: []
@@ -638,7 +638,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 178, y: 94}
+    uvTransform: {x: 62, y: 94}
   - name: Skeleton Archer_Frame_10
     originalName: 
     pivot: {x: 0.38095245, y: -1.8181819}
@@ -661,6 +661,106 @@ ScriptedImporter:
     uvTransform: {x: 91, y: 94}
   - name: Skeleton Archer_Frame_11
     originalName: 
+    pivot: {x: 0.38095245, y: -1.8181819}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 120
+      y: 94
+      width: 21
+      height: 22
+    spriteID: cb499c69644aae64ca8710711a92a5a7
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 120, y: 94}
+  - name: Skeleton Archer_Frame_12
+    originalName: 
+    pivot: {x: 0.38095245, y: -1.7391304}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 62
+      y: 63
+      width: 21
+      height: 23
+    spriteID: b09c5f284ebe0ce4cb27d883c0cc42ed
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 62, y: 63}
+  - name: Skeleton Archer_Frame_13
+    originalName: 
+    pivot: {x: 0.38095245, y: -1.8181819}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 149
+      y: 94
+      width: 21
+      height: 22
+    spriteID: 3583590282a2114459d77f0097829783
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 149, y: 94}
+  - name: Skeleton Archer_Frame_23
+    originalName: 
+    pivot: {x: 0.38095245, y: -1.9047619}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 47
+      y: 4
+      width: 21
+      height: 21
+    spriteID: 161c2021b1992194d9c28d108ba0ca16
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 47, y: 4}
+  - name: Skeleton Archer_Frame_10
+    originalName: 
+    pivot: {x: 0.38095245, y: -1.8181819}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 178
+      y: 94
+      width: 21
+      height: 22
+    spriteID: c958e859b533e2a4f8f486446e4f2016
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 178, y: 94}
+  - name: Skeleton Archer_Frame_11
+    originalName: 
     pivot: {x: 0.38095245, y: -1.7391304}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
@@ -670,7 +770,7 @@ ScriptedImporter:
       y: 63
       width: 21
       height: 23
-    spriteID: cb499c69644aae64ca8710711a92a5a7
+    spriteID: d6333290606ba0d46acd23c3d84a7874
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -686,31 +786,11 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 120
-      y: 94
-      width: 21
-      height: 22
-    spriteID: b09c5f284ebe0ce4cb27d883c0cc42ed
-    spriteBone: []
-    spriteOutline: []
-    vertices: []
-    spritePhysicsOutline: []
-    indices: 
-    edges: []
-    tessellationDetail: 0
-    uvTransform: {x: 120, y: 94}
-  - name: Skeleton Archer_Frame_13
-    originalName: 
-    pivot: {x: 0.38095245, y: -1.9047619}
-    alignment: 9
-    border: {x: 0, y: 0, z: 0, w: 0}
-    rect:
-      serializedVersion: 2
       x: 207
       y: 94
       width: 21
-      height: 21
-    spriteID: 3583590282a2114459d77f0097829783
+      height: 22
+    spriteID: 29696b1301c018047ae78ef3a7cf4017
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -719,18 +799,18 @@ ScriptedImporter:
     edges: []
     tessellationDetail: 0
     uvTransform: {x: 207, y: 94}
-  - name: Skeleton Archer_Frame_23
+  - name: Skeleton Archer_Frame_13
     originalName: 
-    pivot: {x: 0.42857143, y: -1.8181819}
+    pivot: {x: 0.38095245, y: -1.9047619}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 149
-      y: 94
+      x: 76
+      y: 4
       width: 21
-      height: 22
-    spriteID: 161c2021b1992194d9c28d108ba0ca16
+      height: 21
+    spriteID: 49f3dc685b8233b448db9aef4da0ad29
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -738,7 +818,27 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 149, y: 94}
+    uvTransform: {x: 76, y: 4}
+  - name: Skeleton Archer_Frame_28
+    originalName: 
+    pivot: {x: 0.42857143, y: -1.8181819}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 124
+      width: 21
+      height: 22
+    spriteID: 98cd7b8c52e2dab47b138043578734cb
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 124}
   spriteSheetImportData: []
   asepriteLayers:
   - layerIndex: 0
@@ -828,30 +928,38 @@ ScriptedImporter:
         width: 19
         height: 22
       spriteId: 3fbf3d270f3b0b14dad56abb7d48505a
+    - name: Skeleton Archer_Frame_23
+      frameIndex: 23
+      cellRect:
+        x: 43
+        y: 40
+        width: 22
+        height: 16
+      spriteId: e14bdf58523a0694baffa52dad04504e
     - name: Skeleton Archer_Frame_24
       frameIndex: 24
       cellRect:
-        x: 41
+        x: 43
         y: 40
-        width: 21
-        height: 22
-      spriteId: e14bdf58523a0694baffa52dad04504e
+        width: 22
+        height: 16
+      spriteId: 48763d4a65f54de46b11533b4fad0d4b
     - name: Skeleton Archer_Frame_25
       frameIndex: 25
       cellRect:
-        x: 41
+        x: 43
         y: 40
-        width: 21
-        height: 22
-      spriteId: 48763d4a65f54de46b11533b4fad0d4b
+        width: 24
+        height: 20
+      spriteId: 7ac59eaaf53d453459adbb80d6d998c9
     - name: Skeleton Archer_Frame_26
       frameIndex: 26
       cellRect:
-        x: 41
+        x: 42
         y: 40
         width: 21
         height: 22
-      spriteId: 7ac59eaaf53d453459adbb80d6d998c9
+      spriteId: df902f5048f913943ad797c61bcbd072
     - name: Skeleton Archer_Frame_27
       frameIndex: 27
       cellRect:
@@ -859,31 +967,63 @@ ScriptedImporter:
         y: 40
         width: 21
         height: 22
-      spriteId: df902f5048f913943ad797c61bcbd072
-    - name: Skeleton Archer_Frame_28
-      frameIndex: 28
+      spriteId: 7f0e647853bbfc14ca3ed96d989f2b11
+    - name: Skeleton Archer_Frame_29
+      frameIndex: 29
+      cellRect:
+        x: 41
+        y: 40
+        width: 21
+        height: 22
+      spriteId: 0b247f9275b7cf542b6275255618dfe4
+    - name: Skeleton Archer_Frame_30
+      frameIndex: 30
+      cellRect:
+        x: 41
+        y: 40
+        width: 21
+        height: 22
+      spriteId: ae0d62cb16d8bf74d865d2effe967a6a
+    - name: Skeleton Archer_Frame_31
+      frameIndex: 31
+      cellRect:
+        x: 41
+        y: 40
+        width: 21
+        height: 22
+      spriteId: 446fe2288be2b24418ef1b160a6ae062
+    - name: Skeleton Archer_Frame_32
+      frameIndex: 32
+      cellRect:
+        x: 42
+        y: 40
+        width: 21
+        height: 22
+      spriteId: 5ade5a7ebdaf77d45bed9aff8410bce3
+    - name: Skeleton Archer_Frame_33
+      frameIndex: 33
       cellRect:
         x: 43
         y: 40
         width: 24
         height: 20
-      spriteId: 7f0e647853bbfc14ca3ed96d989f2b11
-    - name: Skeleton Archer_Frame_29
-      frameIndex: 29
+      spriteId: 848b1054b6449a442a813c7d8efce920
+    - name: Skeleton Archer_Frame_34
+      frameIndex: 34
       cellRect:
         x: 43
         y: 40
         width: 22
         height: 16
-      spriteId: 0b247f9275b7cf542b6275255618dfe4
-    - name: Skeleton Archer_Frame_30
-      frameIndex: 30
+      spriteId: 91e06d05e03225c4cbf7f9a015caa686
+    - name: Skeleton Archer_Frame_35
+      frameIndex: 35
       cellRect:
         x: 43
         y: 40
         width: 22
         height: 16
-      spriteId: ae0d62cb16d8bf74d865d2effe967a6a
+      spriteId: c2196937e34c62b4280ced6b00f3edb5
     - name: Skeleton Archer_Frame_1
       frameIndex: 1
       cellRect:
@@ -891,7 +1031,7 @@ ScriptedImporter:
         y: 40
         width: 21
         height: 22
-      spriteId: 446fe2288be2b24418ef1b160a6ae062
+      spriteId: 9ebd5be851cf09444ae9ce8184bb644a
     - name: Skeleton Archer_Frame_2
       frameIndex: 2
       cellRect:
@@ -899,7 +1039,7 @@ ScriptedImporter:
         y: 40
         width: 21
         height: 23
-      spriteId: 5ade5a7ebdaf77d45bed9aff8410bce3
+      spriteId: 80d933ba7c5e1ad44a3aa56c83b4c379
     - name: Skeleton Archer_Frame_3
       frameIndex: 3
       cellRect:
@@ -907,7 +1047,7 @@ ScriptedImporter:
         y: 40
         width: 21
         height: 23
-      spriteId: 848b1054b6449a442a813c7d8efce920
+      spriteId: 27cf0ccb7bd919c4e95d3e34ee9e7777
     - name: Skeleton Archer_Frame_4
       frameIndex: 4
       cellRect:
@@ -915,7 +1055,7 @@ ScriptedImporter:
         y: 40
         width: 21
         height: 22
-      spriteId: 91e06d05e03225c4cbf7f9a015caa686
+      spriteId: 5363419998e7e92418365192088725a7
     - name: Skeleton Archer_Frame_5
       frameIndex: 5
       cellRect:
@@ -923,7 +1063,7 @@ ScriptedImporter:
         y: 40
         width: 21
         height: 22
-      spriteId: c2196937e34c62b4280ced6b00f3edb5
+      spriteId: 8e162f1591f5fb94f8d06eb8d6c60111
     - name: Skeleton Archer_Frame_6
       frameIndex: 6
       cellRect:
@@ -931,7 +1071,7 @@ ScriptedImporter:
         y: 40
         width: 21
         height: 22
-      spriteId: 9ebd5be851cf09444ae9ce8184bb644a
+      spriteId: cb499c69644aae64ca8710711a92a5a7
     - name: Skeleton Archer_Frame_7
       frameIndex: 7
       cellRect:
@@ -939,7 +1079,7 @@ ScriptedImporter:
         y: 40
         width: 21
         height: 23
-      spriteId: 80d933ba7c5e1ad44a3aa56c83b4c379
+      spriteId: b09c5f284ebe0ce4cb27d883c0cc42ed
     - name: Skeleton Archer_Frame_8
       frameIndex: 8
       cellRect:
@@ -947,7 +1087,7 @@ ScriptedImporter:
         y: 40
         width: 21
         height: 22
-      spriteId: 27cf0ccb7bd919c4e95d3e34ee9e7777
+      spriteId: 3583590282a2114459d77f0097829783
     - name: Skeleton Archer_Frame_9
       frameIndex: 9
       cellRect:
@@ -955,7 +1095,7 @@ ScriptedImporter:
         y: 40
         width: 21
         height: 21
-      spriteId: 5363419998e7e92418365192088725a7
+      spriteId: 161c2021b1992194d9c28d108ba0ca16
     - name: Skeleton Archer_Frame_10
       frameIndex: 10
       cellRect:
@@ -963,7 +1103,7 @@ ScriptedImporter:
         y: 40
         width: 21
         height: 22
-      spriteId: 8e162f1591f5fb94f8d06eb8d6c60111
+      spriteId: c958e859b533e2a4f8f486446e4f2016
     - name: Skeleton Archer_Frame_11
       frameIndex: 11
       cellRect:
@@ -971,7 +1111,7 @@ ScriptedImporter:
         y: 40
         width: 21
         height: 23
-      spriteId: cb499c69644aae64ca8710711a92a5a7
+      spriteId: d6333290606ba0d46acd23c3d84a7874
     - name: Skeleton Archer_Frame_12
       frameIndex: 12
       cellRect:
@@ -979,7 +1119,7 @@ ScriptedImporter:
         y: 40
         width: 21
         height: 22
-      spriteId: b09c5f284ebe0ce4cb27d883c0cc42ed
+      spriteId: 29696b1301c018047ae78ef3a7cf4017
     - name: Skeleton Archer_Frame_13
       frameIndex: 13
       cellRect:
@@ -987,15 +1127,15 @@ ScriptedImporter:
         y: 40
         width: 21
         height: 21
-      spriteId: 3583590282a2114459d77f0097829783
-    - name: Skeleton Archer_Frame_23
-      frameIndex: 23
+      spriteId: 49f3dc685b8233b448db9aef4da0ad29
+    - name: Skeleton Archer_Frame_28
+      frameIndex: 28
       cellRect:
         x: 41
         y: 40
         width: 21
         height: 22
-      spriteId: 161c2021b1992194d9c28d108ba0ca16
+      spriteId: 98cd7b8c52e2dab47b138043578734cb
     linkedCells: []
     parentIndex: -1
   platformSettings: []

@@ -287,7 +287,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 121
-      y: 184
+      y: 244
       width: 30
       height: 22
     spriteID: bf96c863a4cdbd64a92fb3f0a5fbee68
@@ -298,7 +298,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 121, y: 184}
+    uvTransform: {x: 121, y: 244}
   - name: Greatsword Skeleton_Frame_13
     originalName: 
     pivot: {x: 0.7096774, y: -1.8181819}
@@ -387,7 +387,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 121
-      y: 214
+      y: 274
       width: 31
       height: 21
     spriteID: df5c418201417c0498cc3c7df97f535d
@@ -398,7 +398,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 121, y: 214}
+    uvTransform: {x: 121, y: 274}
   - name: Greatsword Skeleton_Frame_18
     originalName: 
     pivot: {x: 0.6, y: -1.0333333}
@@ -507,7 +507,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 160
-      y: 32
+      y: 60
       width: 32
       height: 21
     spriteID: 8cb3712d4890be84ebf6b5bebd05b4eb
@@ -518,7 +518,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 160, y: 32}
+    uvTransform: {x: 160, y: 60}
   - name: Greatsword Skeleton_Frame_24
     originalName: 
     pivot: {x: 0.7096774, y: -1.8181819}
@@ -607,7 +607,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 121
-      y: 243
+      y: 303
       width: 19
       height: 31
     spriteID: 3c3154d6ee5b4bc43ad3545ef65e1622
@@ -618,7 +618,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 121, y: 243}
+    uvTransform: {x: 121, y: 303}
   - name: Greatsword Skeleton_Frame_29
     originalName: 
     pivot: {x: 0.41176465, y: -1.25}
@@ -626,8 +626,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 121
-      y: 429
+      x: 160
+      y: 89
       width: 17
       height: 32
     spriteID: 433b6fde69cbeb84c95b860efa1832f3
@@ -638,7 +638,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 121, y: 429}
+    uvTransform: {x: 160, y: 89}
   - name: Greatsword Skeleton_Frame_30
     originalName: 
     pivot: {x: 0.14583331, y: -1.0526316}
@@ -747,7 +747,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 121
-      y: 371
+      y: 431
       width: 26
       height: 21
     spriteID: 8cce2db2cab9e0a4889cb68ccd8fde98
@@ -758,7 +758,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 121, y: 371}
+    uvTransform: {x: 121, y: 431}
   - name: Greatsword Skeleton_Frame_36
     originalName: 
     pivot: {x: 0.27999997, y: -1.8181819}
@@ -767,7 +767,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 121
-      y: 311
+      y: 371
       width: 25
       height: 22
     spriteID: f29020de3abc13540a1a133fb1689175
@@ -778,7 +778,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 121, y: 311}
+    uvTransform: {x: 121, y: 371}
   - name: Greatsword Skeleton_Frame_37
     originalName: 
     pivot: {x: 0.25925922, y: -1.9047619}
@@ -787,7 +787,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 121
-      y: 282
+      y: 342
       width: 27
       height: 21
     spriteID: c63e369fd21ae8f4f8b789c730779510
@@ -798,7 +798,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 121, y: 282}
+    uvTransform: {x: 121, y: 342}
   - name: Greatsword Skeleton_Frame_38
     originalName: 
     pivot: {x: 0.26923072, y: -1.9047619}
@@ -807,7 +807,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 121
-      y: 400
+      y: 460
       width: 26
       height: 21
     spriteID: ed4b3175e99d4a74cb630e043c852a06
@@ -818,7 +818,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 121, y: 400}
+    uvTransform: {x: 121, y: 460}
   - name: Greatsword Skeleton_Frame_39
     originalName: 
     pivot: {x: 0.29166663, y: -1.9047619}
@@ -826,8 +826,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 121
-      y: 469
+      x: 160
+      y: 129
       width: 24
       height: 21
     spriteID: 540153ae477d4e842af2590fda4bf1bb
@@ -838,7 +838,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 121, y: 469}
+    uvTransform: {x: 160, y: 129}
   - name: Greatsword Skeleton_Frame_40
     originalName: 
     pivot: {x: 0.15909089, y: -1.9047619}
@@ -907,7 +907,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 121
-      y: 341
+      y: 401
       width: 25
       height: 22
     spriteID: a0a5a789493156a4297e727bd29f518c
@@ -918,18 +918,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 121, y: 341}
+    uvTransform: {x: 121, y: 401}
   - name: Greatsword Skeleton_Frame_44
     originalName: 
-    pivot: {x: 0.75, y: -1.8181819}
+    pivot: {x: 0.31818178, y: -2.5}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 60
-      y: 466
-      width: 32
-      height: 22
+      x: 121
+      y: 489
+      width: 22
+      height: 16
     spriteID: fb5253c71c7a2694483715651f9b6e90
     spriteBone: []
     spriteOutline: []
@@ -938,18 +938,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 60, y: 466}
+    uvTransform: {x: 121, y: 489}
   - name: Greatsword Skeleton_Frame_46
     originalName: 
-    pivot: {x: 0.75, y: -1.8181819}
+    pivot: {x: 0.31818178, y: -2.5}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 4
-      y: 87
-      width: 32
-      height: 22
+      x: 160
+      y: 158
+      width: 22
+      height: 16
     spriteID: 4915382af3f6ad4449132fff3413f699
     spriteBone: []
     spriteOutline: []
@@ -958,18 +958,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 87}
+    uvTransform: {x: 160, y: 158}
   - name: Greatsword Skeleton_Frame_47
     originalName: 
-    pivot: {x: 0.75, y: -1.8181819}
+    pivot: {x: 0.7058824, y: -2}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 4
-      y: 117
-      width: 32
-      height: 22
+      x: 160
+      y: 4
+      width: 34
+      height: 20
     spriteID: a6789abe265ca4d4f89d86f0fdfeaf6c
     spriteBone: []
     spriteOutline: []
@@ -978,7 +978,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 117}
+    uvTransform: {x: 160, y: 4}
   - name: Greatsword Skeleton_Frame_48
     originalName: 
     pivot: {x: 0.7096774, y: -1.8181819}
@@ -1001,15 +1001,15 @@ ScriptedImporter:
     uvTransform: {x: 121, y: 94}
   - name: Greatsword Skeleton_Frame_49
     originalName: 
-    pivot: {x: 0.7058824, y: -2}
+    pivot: {x: 0.7096774, y: -1.8181819}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 160
-      y: 4
-      width: 34
-      height: 20
+      x: 121
+      y: 124
+      width: 31
+      height: 22
     spriteID: d2f1ddd9517ff824c82accfd43fd924a
     spriteBone: []
     spriteOutline: []
@@ -1018,8 +1018,108 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 160, y: 4}
+    uvTransform: {x: 121, y: 124}
   - name: Greatsword Skeleton_Frame_50
+    originalName: 
+    pivot: {x: 0.75, y: -1.8181819}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 60
+      y: 466
+      width: 32
+      height: 22
+    spriteID: 2263f2e4b801e134fa71d5baee446121
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 60, y: 466}
+  - name: Greatsword Skeleton_Frame_51
+    originalName: 
+    pivot: {x: 0.75, y: -1.8181819}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 87
+      width: 32
+      height: 22
+    spriteID: c0e6eedd1d1f1054a8927d1a9e4f071b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 87}
+  - name: Greatsword Skeleton_Frame_1
+    originalName: 
+    pivot: {x: 0.75, y: -1.8181819}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 117
+      width: 32
+      height: 22
+    spriteID: dae62b7a0b8393140a9d4c9eed149cf5
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 117}
+  - name: Greatsword Skeleton_Frame_2
+    originalName: 
+    pivot: {x: 0.7096774, y: -1.8181819}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 121
+      y: 154
+      width: 31
+      height: 22
+    spriteID: c74b8b0ea3c1b6441a301c5fd7524810
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 121, y: 154}
+  - name: Greatsword Skeleton_Frame_3
+    originalName: 
+    pivot: {x: 0.7058824, y: -2}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 160
+      y: 32
+      width: 34
+      height: 20
+    spriteID: 323ffc23c81585c4594008ad5d65f20c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 160, y: 32}
+  - name: Greatsword Skeleton_Frame_4
     originalName: 
     pivot: {x: 0.61538464, y: -2.5}
     alignment: 9
@@ -1030,7 +1130,7 @@ ScriptedImporter:
       y: 4
       width: 39
       height: 16
-    spriteID: 2263f2e4b801e134fa71d5baee446121
+    spriteID: 922440cd83f5cd54d96f2a457d503c40
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -1039,7 +1139,7 @@ ScriptedImporter:
     edges: []
     tessellationDetail: 0
     uvTransform: {x: 202, y: 4}
-  - name: Greatsword Skeleton_Frame_51
+  - name: Greatsword Skeleton_Frame_45
     originalName: 
     pivot: {x: 0.61538464, y: -2.5}
     alignment: 9
@@ -1050,7 +1150,7 @@ ScriptedImporter:
       y: 28
       width: 39
       height: 16
-    spriteID: c0e6eedd1d1f1054a8927d1a9e4f071b
+    spriteID: bb0cef7ee812a6f48a900010f8a236d4
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -1067,10 +1167,10 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 121
-      y: 124
+      y: 184
       width: 31
       height: 22
-    spriteID: dae62b7a0b8393140a9d4c9eed149cf5
+    spriteID: d8feb0fb0c8732b45a0afa0a15c56a37
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -1078,7 +1178,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 121, y: 124}
+    uvTransform: {x: 121, y: 184}
   - name: Greatsword Skeleton_Frame_2
     originalName: 
     pivot: {x: 0.7096774, y: -1.7391304}
@@ -1090,7 +1190,7 @@ ScriptedImporter:
       y: 374
       width: 31
       height: 23
-    spriteID: c74b8b0ea3c1b6441a301c5fd7524810
+    spriteID: 136f3db8fae19394b99f563c9d1549c0
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -1110,7 +1210,7 @@ ScriptedImporter:
       y: 405
       width: 31
       height: 23
-    spriteID: 323ffc23c81585c4594008ad5d65f20c
+    spriteID: fc3c36b78ba1fea439149ef2fb064592
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -1127,10 +1227,10 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 121
-      y: 154
+      y: 214
       width: 31
       height: 22
-    spriteID: 922440cd83f5cd54d96f2a457d503c40
+    spriteID: 8fc4ffc599f641a4ab3d752904f7798f
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -1138,8 +1238,8 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 121, y: 154}
-  - name: Greatsword Skeleton_Frame_45
+    uvTransform: {x: 121, y: 214}
+  - name: Greatsword Skeleton_Frame_50
     originalName: 
     pivot: {x: 0.75, y: -1.8181819}
     alignment: 9
@@ -1150,7 +1250,7 @@ ScriptedImporter:
       y: 147
       width: 32
       height: 22
-    spriteID: bb0cef7ee812a6f48a900010f8a236d4
+    spriteID: 321730d1e774f9040a614ef68f65e45e
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -1491,27 +1591,35 @@ ScriptedImporter:
     - name: Greatsword Skeleton_Frame_44
       frameIndex: 44
       cellRect:
-        x: 26
+        x: 43
         y: 40
-        width: 32
-        height: 22
+        width: 22
+        height: 16
       spriteId: fb5253c71c7a2694483715651f9b6e90
+    - name: Greatsword Skeleton_Frame_45
+      frameIndex: 45
+      cellRect:
+        x: 43
+        y: 40
+        width: 22
+        height: 16
+      spriteId: 4915382af3f6ad4449132fff3413f699
     - name: Greatsword Skeleton_Frame_46
       frameIndex: 46
       cellRect:
         x: 26
         y: 40
-        width: 32
-        height: 22
-      spriteId: 4915382af3f6ad4449132fff3413f699
+        width: 34
+        height: 20
+      spriteId: a6789abe265ca4d4f89d86f0fdfeaf6c
     - name: Greatsword Skeleton_Frame_47
       frameIndex: 47
       cellRect:
-        x: 26
+        x: 28
         y: 40
-        width: 32
+        width: 31
         height: 22
-      spriteId: a6789abe265ca4d4f89d86f0fdfeaf6c
+      spriteId: b82caba5b78404a42b370df5e1690402
     - name: Greatsword Skeleton_Frame_48
       frameIndex: 48
       cellRect:
@@ -1519,31 +1627,63 @@ ScriptedImporter:
         y: 40
         width: 31
         height: 22
-      spriteId: b82caba5b78404a42b370df5e1690402
+      spriteId: d2f1ddd9517ff824c82accfd43fd924a
     - name: Greatsword Skeleton_Frame_49
       frameIndex: 49
       cellRect:
         x: 26
         y: 40
-        width: 34
-        height: 20
-      spriteId: d2f1ddd9517ff824c82accfd43fd924a
-    - name: Greatsword Skeleton_Frame_50
-      frameIndex: 50
-      cellRect:
-        x: 26
-        y: 40
-        width: 39
-        height: 16
+        width: 32
+        height: 22
       spriteId: 2263f2e4b801e134fa71d5baee446121
     - name: Greatsword Skeleton_Frame_51
       frameIndex: 51
       cellRect:
         x: 26
         y: 40
+        width: 32
+        height: 22
+      spriteId: c0e6eedd1d1f1054a8927d1a9e4f071b
+    - name: Greatsword Skeleton_Frame_52
+      frameIndex: 52
+      cellRect:
+        x: 26
+        y: 40
+        width: 32
+        height: 22
+      spriteId: dae62b7a0b8393140a9d4c9eed149cf5
+    - name: Greatsword Skeleton_Frame_53
+      frameIndex: 53
+      cellRect:
+        x: 28
+        y: 40
+        width: 31
+        height: 22
+      spriteId: c74b8b0ea3c1b6441a301c5fd7524810
+    - name: Greatsword Skeleton_Frame_54
+      frameIndex: 54
+      cellRect:
+        x: 26
+        y: 40
+        width: 34
+        height: 20
+      spriteId: 323ffc23c81585c4594008ad5d65f20c
+    - name: Greatsword Skeleton_Frame_55
+      frameIndex: 55
+      cellRect:
+        x: 26
+        y: 40
         width: 39
         height: 16
-      spriteId: c0e6eedd1d1f1054a8927d1a9e4f071b
+      spriteId: 922440cd83f5cd54d96f2a457d503c40
+    - name: Greatsword Skeleton_Frame_56
+      frameIndex: 56
+      cellRect:
+        x: 26
+        y: 40
+        width: 39
+        height: 16
+      spriteId: bb0cef7ee812a6f48a900010f8a236d4
     - name: Greatsword Skeleton_Frame_1
       frameIndex: 1
       cellRect:
@@ -1551,7 +1691,7 @@ ScriptedImporter:
         y: 40
         width: 31
         height: 22
-      spriteId: dae62b7a0b8393140a9d4c9eed149cf5
+      spriteId: d8feb0fb0c8732b45a0afa0a15c56a37
     - name: Greatsword Skeleton_Frame_2
       frameIndex: 2
       cellRect:
@@ -1559,7 +1699,7 @@ ScriptedImporter:
         y: 40
         width: 31
         height: 23
-      spriteId: c74b8b0ea3c1b6441a301c5fd7524810
+      spriteId: 136f3db8fae19394b99f563c9d1549c0
     - name: Greatsword Skeleton_Frame_3
       frameIndex: 3
       cellRect:
@@ -1567,7 +1707,7 @@ ScriptedImporter:
         y: 40
         width: 31
         height: 23
-      spriteId: 323ffc23c81585c4594008ad5d65f20c
+      spriteId: fc3c36b78ba1fea439149ef2fb064592
     - name: Greatsword Skeleton_Frame_4
       frameIndex: 4
       cellRect:
@@ -1575,15 +1715,15 @@ ScriptedImporter:
         y: 40
         width: 31
         height: 22
-      spriteId: 922440cd83f5cd54d96f2a457d503c40
-    - name: Greatsword Skeleton_Frame_45
-      frameIndex: 45
+      spriteId: 8fc4ffc599f641a4ab3d752904f7798f
+    - name: Greatsword Skeleton_Frame_50
+      frameIndex: 50
       cellRect:
         x: 26
         y: 40
         width: 32
         height: 22
-      spriteId: bb0cef7ee812a6f48a900010f8a236d4
+      spriteId: 321730d1e774f9040a614ef68f65e45e
     linkedCells: []
     parentIndex: -1
   platformSettings: []

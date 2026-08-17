@@ -126,8 +126,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 186
-      y: 135
+      x: 395
+      y: 202
       width: 17
       height: 21
     spriteID: f0de8522042976c419aa4f1cbcad0e01
@@ -138,7 +138,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 186, y: 135}
+    uvTransform: {x: 395, y: 202}
   - name: Wizard_Frame_1
     originalName: 
     pivot: {x: 0.41176465, y: -1.9047619}
@@ -146,8 +146,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 186
-      y: 164
+      x: 420
+      y: 202
       width: 17
       height: 21
     spriteID: 84407cf611c343644b8e282f983f8658
@@ -158,7 +158,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 186, y: 164}
+    uvTransform: {x: 420, y: 202}
   - name: Wizard_Frame_2
     originalName: 
     pivot: {x: 0.41176465, y: -1.8181819}
@@ -166,8 +166,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 126
-      y: 435
+      x: 295
+      y: 202
       width: 17
       height: 22
     spriteID: e26de8fbf6956cf46a85bc019d80abab
@@ -178,7 +178,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 126, y: 435}
+    uvTransform: {x: 295, y: 202}
   - name: Wizard_Frame_3
     originalName: 
     pivot: {x: 0.41176465, y: -1.8181819}
@@ -186,8 +186,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 126
-      y: 465
+      x: 320
+      y: 202
       width: 17
       height: 22
     spriteID: feb1c82f2bce2d947bc705b870652159
@@ -198,7 +198,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 126, y: 465}
+    uvTransform: {x: 320, y: 202}
   - name: Wizard_Frame_4
     originalName: 
     pivot: {x: 0.41176465, y: -1.9047619}
@@ -206,8 +206,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 186
-      y: 193
+      x: 445
+      y: 202
       width: 17
       height: 21
     spriteID: ce9a7ae20d0cef14588a4390f9a3baa8
@@ -218,7 +218,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 186, y: 193}
+    uvTransform: {x: 445, y: 202}
   - name: Wizard_Frame_5
     originalName: 
     pivot: {x: 0.41176465, y: -1.9047619}
@@ -226,8 +226,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 186
-      y: 222
+      x: 470
+      y: 202
       width: 17
       height: 21
     spriteID: 72f799f4817d73441afb858fe8745ed7
@@ -238,7 +238,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 186, y: 222}
+    uvTransform: {x: 470, y: 202}
   - name: Wizard_Frame_14
     originalName: 
     pivot: {x: 0.41176465, y: -1.9047619}
@@ -246,8 +246,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 186
-      y: 251
+      x: 395
+      y: 231
       width: 17
       height: 21
     spriteID: d1e1704d04e4f43498a28f0696b353b2
@@ -258,7 +258,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 186, y: 251}
+    uvTransform: {x: 395, y: 231}
   - name: Wizard_Frame_15
     originalName: 
     pivot: {x: 0.38888884, y: -1.8181819}
@@ -266,8 +266,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 154
-      y: 457
+      x: 141
+      y: 202
       width: 18
       height: 22
     spriteID: e2f768f7122e674459e78eb301c4cc50
@@ -278,7 +278,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 154, y: 457}
+    uvTransform: {x: 141, y: 202}
   - name: Wizard_Frame_16
     originalName: 
     pivot: {x: 0.36842102, y: -1.8181819}
@@ -286,8 +286,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 154
-      y: 367
+      x: 60
+      y: 202
       width: 19
       height: 22
     spriteID: 309765946a07b4040acf6580c2021e17
@@ -298,7 +298,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 154, y: 367}
+    uvTransform: {x: 60, y: 202}
   - name: Wizard_Frame_17
     originalName: 
     pivot: {x: 0.34999996, y: -1.7391304}
@@ -306,8 +306,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 154
-      y: 305
+      x: 4
+      y: 202
       width: 20
       height: 23
     spriteID: c95f68d147e022c44b6a23147eef7290
@@ -318,7 +318,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 154, y: 305}
+    uvTransform: {x: 4, y: 202}
   - name: Wizard_Frame_18
     originalName: 
     pivot: {x: 0.33333328, y: -1.6666666}
@@ -326,8 +326,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 154
-      y: 211
+      x: 444
+      y: 125
       width: 21
       height: 24
     spriteID: 99b21ce0e6f62a74398c2164fddaeab3
@@ -338,7 +338,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 154, y: 211}
+    uvTransform: {x: 444, y: 125}
   - name: Wizard_Frame_19
     originalName: 
     pivot: {x: 0.122807, y: -0.17808218}
@@ -346,8 +346,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 4
-      y: 85
+      x: 73
+      y: 4
       width: 57
       height: 73
     spriteID: 77dd93c2e3da652408bfd30d1e15a095
@@ -358,7 +358,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 85}
+    uvTransform: {x: 73, y: 4}
   - name: Wizard_Frame_20
     originalName: 
     pivot: {x: 0.12962961, y: -0.5652174}
@@ -366,8 +366,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 4
-      y: 166
+      x: 138
+      y: 4
       width: 54
       height: 46
     spriteID: c731cfd3dc5116643801f5e7cd0b4c48
@@ -378,7 +378,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 166}
+    uvTransform: {x: 138, y: 4}
   - name: Wizard_Frame_21
     originalName: 
     pivot: {x: 0.15555555, y: -1.0625}
@@ -386,8 +386,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 4
-      y: 447
+      x: 460
+      y: 4
       width: 45
       height: 32
     spriteID: 9a7597864a32f1741993685c4310b0c5
@@ -398,7 +398,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 447}
+    uvTransform: {x: 460, y: 4}
   - name: Wizard_Frame_22
     originalName: 
     pivot: {x: 0.15555555, y: -1.03125}
@@ -406,8 +406,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 73
-      y: 4
+      x: 405
+      y: 44
       width: 45
       height: 32
     spriteID: 4920bec5539a87f409fd81c638cc834b
@@ -418,7 +418,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 73, y: 4}
+    uvTransform: {x: 405, y: 44}
   - name: Wizard_Frame_23
     originalName: 
     pivot: {x: 0.15909089, y: -1.0625}
@@ -426,8 +426,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 73
-      y: 84
+      x: 4
+      y: 85
       width: 44
       height: 32
     spriteID: 62f1fc52ddf7a674b9dfe491f938c7d2
@@ -438,7 +438,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 73, y: 84}
+    uvTransform: {x: 4, y: 85}
   - name: Wizard_Frame_24
     originalName: 
     pivot: {x: 0.14893615, y: -1.03125}
@@ -446,8 +446,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 4
-      y: 407
+      x: 405
+      y: 4
       width: 47
       height: 32
     spriteID: 2ae8ad7a8cb529146a2498f72b6ad6f8
@@ -458,7 +458,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 407}
+    uvTransform: {x: 405, y: 4}
   - name: Wizard_Frame_25
     originalName: 
     pivot: {x: 0.15555555, y: -1.0625}
@@ -466,7 +466,7 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 73
+      x: 458
       y: 44
       width: 45
       height: 32
@@ -478,7 +478,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 73, y: 44}
+    uvTransform: {x: 458, y: 44}
   - name: Wizard_Frame_26
     originalName: 
     pivot: {x: 0.15909089, y: -1}
@@ -486,8 +486,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 4
-      y: 321
+      x: 301
+      y: 4
       width: 44
       height: 35
     spriteID: 793efe97df1805d4dab18679c71dd56e
@@ -498,7 +498,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 321}
+    uvTransform: {x: 301, y: 4}
   - name: Wizard_Frame_27
     originalName: 
     pivot: {x: 0.15909089, y: -1}
@@ -506,8 +506,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 4
-      y: 364
+      x: 353
+      y: 4
       width: 44
       height: 35
     spriteID: 6c7e54ac83522a04ebb085a702758f23
@@ -518,7 +518,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 364}
+    uvTransform: {x: 353, y: 4}
   - name: Wizard_Frame_28
     originalName: 
     pivot: {x: 0.15555555, y: -0.8461539}
@@ -526,8 +526,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 4
-      y: 274
+      x: 248
+      y: 4
       width: 45
       height: 39
     spriteID: 6dc29ba3fd3fba446aa707089c451ee0
@@ -538,7 +538,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 274}
+    uvTransform: {x: 248, y: 4}
   - name: Wizard_Frame_29
     originalName: 
     pivot: {x: 0.41176465, y: -1.9047619}
@@ -546,8 +546,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 186
-      y: 280
+      x: 420
+      y: 231
       width: 17
       height: 21
     spriteID: 0ef076ea70fe7324ca9e5fee2e27aa12
@@ -558,7 +558,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 186, y: 280}
+    uvTransform: {x: 420, y: 231}
   - name: Wizard_Frame_30
     originalName: 
     pivot: {x: 0.38888884, y: -1.8181819}
@@ -566,8 +566,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 126
-      y: 283
+      x: 167
+      y: 202
       width: 18
       height: 22
     spriteID: 37809d871dccdca45b81673c69c5883d
@@ -578,7 +578,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 126, y: 283}
+    uvTransform: {x: 167, y: 202}
   - name: Wizard_Frame_31
     originalName: 
     pivot: {x: 0.36842102, y: -1.8181819}
@@ -586,8 +586,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 154
-      y: 397
+      x: 87
+      y: 202
       width: 19
       height: 22
     spriteID: f7f7f1f341d7a2c49bd1a34f09bd7e68
@@ -598,7 +598,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 154, y: 397}
+    uvTransform: {x: 87, y: 202}
   - name: Wizard_Frame_32
     originalName: 
     pivot: {x: 0.34999996, y: -1.7391304}
@@ -606,8 +606,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 154
-      y: 336
+      x: 32
+      y: 202
       width: 20
       height: 23
     spriteID: 578460382d4c8224c9616805180eb919
@@ -618,7 +618,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 154, y: 336}
+    uvTransform: {x: 32, y: 202}
   - name: Wizard_Frame_33
     originalName: 
     pivot: {x: 0.33333328, y: -1.6666666}
@@ -626,8 +626,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 154
-      y: 243
+      x: 473
+      y: 125
       width: 21
       height: 24
     spriteID: afe32ebd387e0bb4ab43b7dfdb3c8530
@@ -638,7 +638,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 154, y: 243}
+    uvTransform: {x: 473, y: 125}
   - name: Wizard_Frame_34
     originalName: 
     pivot: {x: 0.36842102, y: -1.8181819}
@@ -646,8 +646,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 154
-      y: 427
+      x: 114
+      y: 202
       width: 19
       height: 22
     spriteID: 1b63240021c798a4c8663bb48d744822
@@ -658,7 +658,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 154, y: 427}
+    uvTransform: {x: 114, y: 202}
   - name: Wizard_Frame_45
     originalName: 
     pivot: {x: 0.41176465, y: -1.9047619}
@@ -666,8 +666,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 186
-      y: 309
+      x: 445
+      y: 231
       width: 17
       height: 21
     spriteID: c5d8b4b07d47fd143b6fc4f989799e1f
@@ -678,7 +678,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 186, y: 309}
+    uvTransform: {x: 445, y: 231}
   - name: Wizard_Frame_46
     originalName: 
     pivot: {x: 0.38888884, y: -1.8181819}
@@ -686,8 +686,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 126
-      y: 313
+      x: 193
+      y: 202
       width: 18
       height: 22
     spriteID: d13b29c701dbdd64a81baecd06dd3372
@@ -698,7 +698,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 126, y: 313}
+    uvTransform: {x: 193, y: 202}
   - name: Wizard_Frame_47
     originalName: 
     pivot: {x: 0.41176465, y: -1.7391304}
@@ -706,8 +706,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 126
-      y: 373
+      x: 245
+      y: 202
       width: 17
       height: 23
     spriteID: 0a1ab2c925c3f3f4f87f8ff72794b623
@@ -718,7 +718,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 126, y: 373}
+    uvTransform: {x: 245, y: 202}
   - name: Wizard_Frame_48
     originalName: 
     pivot: {x: 0.6, y: -1.4285715}
@@ -726,8 +726,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 126
-      y: 211
+      x: 483
+      y: 85
       width: 20
       height: 28
     spriteID: d1d81422dfd9bdc4abc9f3fe549e6fad
@@ -738,17 +738,17 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 126, y: 211}
+    uvTransform: {x: 483, y: 85}
   - name: Wizard_Frame_49
     originalName: 
-    pivot: {x: 0.24137928, y: -1.9047619}
+    pivot: {x: 0.22580643, y: -1.9047619}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 126
-      y: 124
-      width: 29
+      x: 264
+      y: 125
+      width: 31
       height: 21
     spriteID: 1c309072e2dc7d64aa1c1635725c96b0
     spriteBone: []
@@ -758,17 +758,17 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 126, y: 124}
+    uvTransform: {x: 264, y: 125}
   - name: Wizard_Frame_50
     originalName: 
-    pivot: {x: 0.1707317, y: -1.9047619}
+    pivot: {x: 0.21212119, y: -1.9047619}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 73
-      y: 366
-      width: 41
+      x: 182
+      y: 125
+      width: 33
       height: 21
     spriteID: f97cec194cafb7845a41195ca0d61b23
     spriteBone: []
@@ -778,17 +778,17 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 73, y: 366}
+    uvTransform: {x: 182, y: 125}
   - name: Wizard_Frame_51
     originalName: 
-    pivot: {x: 0.15555555, y: -1.9047619}
+    pivot: {x: 0.20588233, y: -1.9047619}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 73
-      y: 171
-      width: 45
+      x: 353
+      y: 47
+      width: 34
       height: 21
     spriteID: c9d212aab743c6248ad0fd4c5439b042
     spriteBone: []
@@ -798,17 +798,17 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 73, y: 171}
+    uvTransform: {x: 353, y: 47}
   - name: Wizard_Frame_52
     originalName: 
-    pivot: {x: 0.14893615, y: -1.9047619}
+    pivot: {x: 0.1707317, y: -1.9047619}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 126
-      y: 95
-      width: 47
+      x: 301
+      y: 47
+      width: 41
       height: 21
     spriteID: 935d8042f05fd4043992ef75d6fa2b83
     spriteBone: []
@@ -818,17 +818,17 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 126, y: 95}
+    uvTransform: {x: 301, y: 47}
   - name: Wizard_Frame_53
     originalName: 
-    pivot: {x: 0.14285713, y: -1.9047619}
+    pivot: {x: 0.15555555, y: -1.9047619}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 4
-      y: 487
-      width: 49
+      x: 248
+      y: 51
+      width: 45
       height: 21
     spriteID: 3008a54ed56a7974b96354ee5306a0fd
     spriteBone: []
@@ -838,17 +838,17 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 487}
+    uvTransform: {x: 248, y: 51}
   - name: Wizard_Frame_54
     originalName: 
-    pivot: {x: 0.14285713, y: -1.9047619}
+    pivot: {x: 0.14893615, y: -1.9047619}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 126
-      y: 66
-      width: 49
+      x: 289
+      y: 85
+      width: 47
       height: 21
     spriteID: 668503e58bfacde4aaba2cd1f7617d93
     spriteBone: []
@@ -858,18 +858,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 126, y: 66}
+    uvTransform: {x: 289, y: 85}
   - name: Wizard_Frame_55
     originalName: 
-    pivot: {x: 0.1372549, y: -1.7727271}
+    pivot: {x: 0.14285713, y: -1.9047619}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 126
-      y: 36
-      width: 51
-      height: 22
+      x: 175
+      y: 85
+      width: 49
+      height: 21
     spriteID: 35d4fa5d21368274e96f9df09fa5dc3a
     spriteBone: []
     spriteOutline: []
@@ -878,18 +878,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 126, y: 36}
+    uvTransform: {x: 175, y: 85}
   - name: Wizard_Frame_56
     originalName: 
-    pivot: {x: 0.13461536, y: -1.5416666}
+    pivot: {x: 0.14285713, y: -1.9047619}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 126
-      y: 4
-      width: 52
-      height: 24
+      x: 232
+      y: 85
+      width: 49
+      height: 21
     spriteID: 40174b5bdfaafb64cad04de09c83f797
     spriteBone: []
     spriteOutline: []
@@ -898,18 +898,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 126, y: 4}
+    uvTransform: {x: 232, y: 85}
   - name: Wizard_Frame_57
     originalName: 
-    pivot: {x: 0.41176465, y: -1.9047619}
+    pivot: {x: 0.1372549, y: -1.7727271}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 186
-      y: 338
-      width: 17
-      height: 21
+      x: 116
+      y: 85
+      width: 51
+      height: 22
     spriteID: 3c1aea0c97c90f84cab6ec21ca602065
     spriteBone: []
     spriteOutline: []
@@ -918,18 +918,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 186, y: 338}
+    uvTransform: {x: 116, y: 85}
   - name: Wizard_Frame_58
     originalName: 
-    pivot: {x: 0.38888884, y: -1.8181819}
+    pivot: {x: 0.13461536, y: -1.5416666}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 126
-      y: 343
-      width: 18
-      height: 22
+      x: 56
+      y: 85
+      width: 52
+      height: 24
     spriteID: 09dc46f8ba0e822489d0bcad4d73f427
     spriteBone: []
     spriteOutline: []
@@ -938,18 +938,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 126, y: 343}
+    uvTransform: {x: 56, y: 85}
   - name: Wizard_Frame_59
     originalName: 
-    pivot: {x: 0.41176465, y: -1.7391304}
+    pivot: {x: 0.41176465, y: -1.9047619}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 126
-      y: 404
+      x: 470
+      y: 231
       width: 17
-      height: 23
+      height: 21
     spriteID: ce4fdad01cff7524ebea682a43a8f054
     spriteBone: []
     spriteOutline: []
@@ -958,18 +958,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 126, y: 404}
+    uvTransform: {x: 470, y: 231}
   - name: Wizard_Frame_60
     originalName: 
-    pivot: {x: 0.6, y: -1.4285715}
+    pivot: {x: 0.38888884, y: -1.8181819}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 126
-      y: 247
-      width: 20
-      height: 28
+      x: 219
+      y: 202
+      width: 18
+      height: 22
     spriteID: 1e7cf963adcb6ca40bb218df8c0f224b
     spriteBone: []
     spriteOutline: []
@@ -978,18 +978,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 126, y: 247}
+    uvTransform: {x: 219, y: 202}
   - name: Wizard_Frame_61
     originalName: 
-    pivot: {x: 0.24137928, y: -1.9047619}
+    pivot: {x: 0.41176465, y: -1.7391304}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 126
-      y: 153
-      width: 29
-      height: 21
+      x: 270
+      y: 202
+      width: 17
+      height: 23
     spriteID: bed31764a7bfa6e4397f2dd1c68d90be
     spriteBone: []
     spriteOutline: []
@@ -998,18 +998,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 126, y: 153}
+    uvTransform: {x: 270, y: 202}
   - name: Wizard_Frame_62
     originalName: 
-    pivot: {x: 0.24137928, y: -1.9047619}
+    pivot: {x: 0.6, y: -1.4285715}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 126
-      y: 182
-      width: 29
-      height: 21
+      x: 416
+      y: 125
+      width: 20
+      height: 28
     spriteID: c0e923e38350a764094b641edfabbf5a
     spriteBone: []
     spriteOutline: []
@@ -1018,17 +1018,17 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 126, y: 182}
+    uvTransform: {x: 416, y: 125}
   - name: Wizard_Frame_70
     originalName: 
-    pivot: {x: 0.4705883, y: -1.9047619}
+    pivot: {x: 0.24137928, y: -1.9047619}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 186
-      y: 367
-      width: 17
+      x: 342
+      y: 125
+      width: 29
       height: 21
     spriteID: 397d8ae07bac1a2498600c3eb4d03cc4
     spriteBone: []
@@ -1038,17 +1038,17 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 186, y: 367}
+    uvTransform: {x: 342, y: 125}
   - name: Wizard_Frame_71
     originalName: 
-    pivot: {x: 0.4705883, y: -1.9047619}
+    pivot: {x: 0.22580643, y: -1.9047619}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 186
-      y: 396
-      width: 17
+      x: 303
+      y: 125
+      width: 31
       height: 21
     spriteID: 2be5208d2a6b95949a783cdbd4c4d902
     spriteBone: []
@@ -1058,17 +1058,17 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 186, y: 396}
+    uvTransform: {x: 303, y: 125}
   - name: Wizard_Frame_72
     originalName: 
-    pivot: {x: 0.4705883, y: -1.9047619}
+    pivot: {x: 0.21212119, y: -1.9047619}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 186
-      y: 425
-      width: 17
+      x: 223
+      y: 125
+      width: 33
       height: 21
     spriteID: 4eab55bbd4ce5ea4796664a7af5972a3
     spriteBone: []
@@ -1078,17 +1078,17 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 186, y: 425}
+    uvTransform: {x: 223, y: 125}
   - name: Wizard_Frame_73
     originalName: 
-    pivot: {x: 0.4705883, y: -1.9047619}
+    pivot: {x: 0.20588233, y: -1.9047619}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 186
-      y: 454
-      width: 17
+      x: 140
+      y: 125
+      width: 34
       height: 21
     spriteID: 833a5689dc86fe64aac45fcfb2abb050
     spriteBone: []
@@ -1098,17 +1098,17 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 186, y: 454}
+    uvTransform: {x: 140, y: 125}
   - name: Wizard_Frame_74
     originalName: 
-    pivot: {x: 0.4705883, y: -1.9047619}
+    pivot: {x: 0.24137928, y: -1.9047619}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 186
-      y: 483
-      width: 17
+      x: 379
+      y: 125
+      width: 29
       height: 21
     spriteID: b9533e62bc02e0f45ba5778cc68f818b
     spriteBone: []
@@ -1118,18 +1118,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 186, y: 483}
+    uvTransform: {x: 379, y: 125}
   - name: Wizard_Frame_75
     originalName: 
-    pivot: {x: 0.4705883, y: -2}
+    pivot: {x: 0.4705883, y: -1.9047619}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 226
-      y: 120
+      x: 34
+      y: 172
       width: 17
-      height: 20
+      height: 21
     spriteID: 16de060ddbee5e34f833ee3b86773e6d
     spriteBone: []
     spriteOutline: []
@@ -1138,18 +1138,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 226, y: 120}
+    uvTransform: {x: 34, y: 172}
   - name: Wizard_Frame_76
     originalName: 
-    pivot: {x: 0.33333328, y: -2.222222}
+    pivot: {x: 0.4705883, y: -1.9047619}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 154
-      y: 487
-      width: 21
-      height: 18
+      x: 59
+      y: 172
+      width: 17
+      height: 21
     spriteID: 30be654ce13f37846b9b3d3028e76dd3
     spriteBone: []
     spriteOutline: []
@@ -1158,18 +1158,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 154, y: 487}
+    uvTransform: {x: 59, y: 172}
   - name: Wizard_Frame_77
     originalName: 
-    pivot: {x: 0.21874997, y: -3.0769231}
+    pivot: {x: 0.4705883, y: -1.9047619}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 186
-      y: 4
-      width: 32
-      height: 13
+      x: 84
+      y: 172
+      width: 17
+      height: 21
     spriteID: 4a3e5060f560ec04a9a1c208b57ad4cd
     spriteBone: []
     spriteOutline: []
@@ -1178,16 +1178,16 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 186, y: 4}
+    uvTransform: {x: 84, y: 172}
   - name: Wizard_Frame_6
     originalName: 
-    pivot: {x: 0.41176465, y: -1.9047619}
+    pivot: {x: 0.4705883, y: -1.9047619}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 226
-      y: 4
+      x: 109
+      y: 172
       width: 17
       height: 21
     spriteID: 673add5a9437eec4191d6780b9fc9476
@@ -1198,18 +1198,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 226, y: 4}
+    uvTransform: {x: 109, y: 172}
   - name: Wizard_Frame_7
     originalName: 
-    pivot: {x: 0.41176465, y: -1.8181819}
+    pivot: {x: 0.4705883, y: -1.9047619}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 186
-      y: 25
+      x: 134
+      y: 172
       width: 17
-      height: 22
+      height: 21
     spriteID: a2833e60d67d1104ab31a98133dd94a9
     spriteBone: []
     spriteOutline: []
@@ -1218,18 +1218,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 186, y: 25}
+    uvTransform: {x: 134, y: 172}
   - name: Wizard_Frame_8
     originalName: 
-    pivot: {x: 0.41176465, y: -1.9047619}
+    pivot: {x: 0.4705883, y: -2}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 226
-      y: 33
+      x: 295
+      y: 232
       width: 17
-      height: 21
+      height: 20
     spriteID: 29ad513360cb4e74fa81e0ba687610cc
     spriteBone: []
     spriteOutline: []
@@ -1238,18 +1238,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 226, y: 33}
+    uvTransform: {x: 295, y: 232}
   - name: Wizard_Frame_9
     originalName: 
-    pivot: {x: 0.41176465, y: -2}
+    pivot: {x: 0.33333328, y: -2.222222}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 226
-      y: 148
-      width: 17
-      height: 20
+      x: 138
+      y: 58
+      width: 21
+      height: 18
     spriteID: 202ee1d43c1dbc84080551d42acbdf48
     spriteBone: []
     spriteOutline: []
@@ -1258,18 +1258,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 226, y: 148}
+    uvTransform: {x: 138, y: 58}
   - name: Wizard_Frame_10
     originalName: 
-    pivot: {x: 0.41176465, y: -1.9047619}
+    pivot: {x: 0.21874997, y: -3.0769231}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 226
-      y: 62
-      width: 17
-      height: 21
+      x: 200
+      y: 58
+      width: 32
+      height: 13
     spriteID: d10746199d8691049b80564d826f1e17
     spriteBone: []
     spriteOutline: []
@@ -1278,18 +1278,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 226, y: 62}
+    uvTransform: {x: 200, y: 58}
   - name: Wizard_Frame_11
     originalName: 
-    pivot: {x: 0.41176465, y: -1.8181819}
+    pivot: {x: 0.41176465, y: -1.9047619}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 186
-      y: 55
+      x: 159
+      y: 172
       width: 17
-      height: 22
+      height: 21
     spriteID: 53643d8bd1569174989e3526a3680d8b
     spriteBone: []
     spriteOutline: []
@@ -1298,18 +1298,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 186, y: 55}
+    uvTransform: {x: 159, y: 172}
   - name: Wizard_Frame_12
     originalName: 
-    pivot: {x: 0.41176465, y: -1.9047619}
+    pivot: {x: 0.41176465, y: -1.8181819}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 226
-      y: 91
+      x: 345
+      y: 202
       width: 17
-      height: 21
+      height: 22
     spriteID: 144299a77e296d14a8cdc425ebd0f423
     spriteBone: []
     spriteOutline: []
@@ -1318,18 +1318,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 226, y: 91}
+    uvTransform: {x: 345, y: 202}
   - name: Wizard_Frame_13
     originalName: 
-    pivot: {x: 0.41176465, y: -2}
+    pivot: {x: 0.41176465, y: -1.9047619}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 226
-      y: 176
+      x: 184
+      y: 172
       width: 17
-      height: 20
+      height: 21
     spriteID: 16d037c316d9ee745a5f09e80d394785
     spriteBone: []
     spriteOutline: []
@@ -1338,18 +1338,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 226, y: 176}
+    uvTransform: {x: 184, y: 172}
   - name: Wizard_Frame_35
     originalName: 
-    pivot: {x: 0.40983605, y: -0.17808218}
+    pivot: {x: 0.41176465, y: -2}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 4
-      y: 4
-      width: 61
-      height: 73
+      x: 320
+      y: 232
+      width: 17
+      height: 20
     spriteID: def8c90c8e7b5f749a5163a2d859c171
     spriteBone: []
     spriteOutline: []
@@ -1358,18 +1358,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 4}
+    uvTransform: {x: 320, y: 232}
   - name: Wizard_Frame_36
     originalName: 
-    pivot: {x: 0.375, y: -0.5652174}
+    pivot: {x: 0.41176465, y: -1.9047619}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 4
-      y: 220
-      width: 40
-      height: 46
+      x: 209
+      y: 172
+      width: 17
+      height: 21
     spriteID: ec671a8fe47e2104ab3da901c003f472
     spriteBone: []
     spriteOutline: []
@@ -1378,18 +1378,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 220}
+    uvTransform: {x: 209, y: 172}
   - name: Wizard_Frame_37
     originalName: 
-    pivot: {x: 0.38461536, y: -1.0625}
+    pivot: {x: 0.41176465, y: -1.8181819}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 73
-      y: 395
-      width: 26
-      height: 32
+      x: 370
+      y: 202
+      width: 17
+      height: 22
     spriteID: 5ccb5ddf34502a246ba8e90db0cefaf3
     spriteBone: []
     spriteOutline: []
@@ -1398,18 +1398,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 73, y: 395}
+    uvTransform: {x: 370, y: 202}
   - name: Wizard_Frame_38
     originalName: 
-    pivot: {x: 0.38461536, y: -1.03125}
+    pivot: {x: 0.41176465, y: -1.9047619}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 73
-      y: 435
-      width: 26
-      height: 32
+      x: 234
+      y: 172
+      width: 17
+      height: 21
     spriteID: aef6a2116ac25104eabb72d1e8e443e9
     spriteBone: []
     spriteOutline: []
@@ -1418,18 +1418,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 73, y: 435}
+    uvTransform: {x: 234, y: 172}
   - name: Wizard_Frame_39
     originalName: 
-    pivot: {x: 0.4642857, y: -1.0625}
+    pivot: {x: 0.41176465, y: -2}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 73
-      y: 200
-      width: 28
-      height: 32
+      x: 345
+      y: 232
+      width: 17
+      height: 20
     spriteID: 2d5abe3dc44d3c74cbee8c93d1119004
     spriteBone: []
     spriteOutline: []
@@ -1438,17 +1438,17 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 73, y: 200}
+    uvTransform: {x: 345, y: 232}
   - name: Wizard_Frame_40
     originalName: 
-    pivot: {x: 0.33333334, y: -1.03125}
+    pivot: {x: 0.38461536, y: -1.0625}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 73
-      y: 326
-      width: 27
+      x: 415
+      y: 85
+      width: 26
       height: 32
     spriteID: e3f5d1e7996dc774cb03ee81dc72b4c5
     spriteBone: []
@@ -1458,16 +1458,16 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 73, y: 326}
+    uvTransform: {x: 415, y: 85}
   - name: Wizard_Frame_41
     originalName: 
-    pivot: {x: 0.38461536, y: -1.0625}
+    pivot: {x: 0.38461536, y: -1.03125}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 73
-      y: 475
+      x: 449
+      y: 85
       width: 26
       height: 32
     spriteID: 9f4034314a3be0a41a66c8ea70ff56d9
@@ -1478,18 +1478,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 73, y: 475}
+    uvTransform: {x: 449, y: 85}
   - name: Wizard_Frame_42
     originalName: 
-    pivot: {x: 0.44000006, y: -1}
+    pivot: {x: 0.4642857, y: -1.0625}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 73
-      y: 240
-      width: 25
-      height: 35
+      x: 344
+      y: 85
+      width: 28
+      height: 32
     spriteID: ae4b79e789031774eb725e4ebab1501d
     spriteBone: []
     spriteOutline: []
@@ -1498,18 +1498,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 73, y: 240}
+    uvTransform: {x: 344, y: 85}
   - name: Wizard_Frame_43
     originalName: 
-    pivot: {x: 0.44000006, y: -1}
+    pivot: {x: 0.33333334, y: -1.03125}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 73
-      y: 283
-      width: 25
-      height: 35
+      x: 380
+      y: 85
+      width: 27
+      height: 32
     spriteID: 6b00b358cfcd7494190415c6aac9c89f
     spriteBone: []
     spriteOutline: []
@@ -1518,18 +1518,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 73, y: 283}
+    uvTransform: {x: 380, y: 85}
   - name: Wizard_Frame_44
     originalName: 
-    pivot: {x: 0.4642857, y: -0.8461539}
+    pivot: {x: 0.40983605, y: -0.17808218}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 73
-      y: 124
-      width: 28
-      height: 39
+      x: 4
+      y: 4
+      width: 61
+      height: 73
     spriteID: 316ee77e54125244e9c2a20cacdccb5e
     spriteBone: []
     spriteOutline: []
@@ -1538,18 +1538,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 73, y: 124}
+    uvTransform: {x: 4, y: 4}
   - name: Wizard_Frame_63
     originalName: 
-    pivot: {x: 0.4545454, y: -3.230769}
+    pivot: {x: 0.375, y: -0.5652174}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 226
-      y: 227
-      width: 22
-      height: 13
+      x: 200
+      y: 4
+      width: 40
+      height: 46
     spriteID: 1f62feca32fd4a4429a6eb803ac93e4b
     spriteBone: []
     spriteOutline: []
@@ -1558,18 +1558,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 226, y: 227}
+    uvTransform: {x: 200, y: 4}
   - name: Wizard_Frame_64
     originalName: 
-    pivot: {x: 0.40000007, y: -3.230769}
+    pivot: {x: 0.38461536, y: -1.0625}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 126
-      y: 495
-      width: 20
-      height: 13
+      x: 106
+      y: 125
+      width: 26
+      height: 32
     spriteID: 35a0ec2821c07964fa1058dcf4b824c8
     spriteBone: []
     spriteOutline: []
@@ -1578,18 +1578,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 126, y: 495}
+    uvTransform: {x: 106, y: 125}
   - name: Wizard_Frame_65
     originalName: 
-    pivot: {x: 0.5, y: -2.7333333}
+    pivot: {x: 0.44000006, y: -1}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 186
-      y: 112
-      width: 24
-      height: 15
+      x: 40
+      y: 125
+      width: 25
+      height: 35
     spriteID: 99654760fc864f44484d3bcb2379a46f
     spriteBone: []
     spriteOutline: []
@@ -1598,18 +1598,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 186, y: 112}
+    uvTransform: {x: 40, y: 125}
   - name: Wizard_Frame_66
     originalName: 
-    pivot: {x: 0.42857143, y: -2.7333333}
+    pivot: {x: 0.44000006, y: -1}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 226
-      y: 204
-      width: 21
-      height: 15
+      x: 73
+      y: 125
+      width: 25
+      height: 35
     spriteID: edfd3226ebbb5ee459a43f53e815d70e
     spriteBone: []
     spriteOutline: []
@@ -1618,18 +1618,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 226, y: 204}
+    uvTransform: {x: 73, y: 125}
   - name: Wizard_Frame_67
     originalName: 
-    pivot: {x: 0.14285722, y: -2.9999998}
+    pivot: {x: 0.4642857, y: -0.8461539}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 163
-      y: 124
-      width: 14
-      height: 14
+      x: 4
+      y: 125
+      width: 28
+      height: 39
     spriteID: b6709c1fedcff1a45a967a21caf3b300
     spriteBone: []
     spriteOutline: []
@@ -1638,18 +1638,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 163, y: 124}
+    uvTransform: {x: 4, y: 125}
   - name: Wizard_Frame_68
     originalName: 
-    pivot: {x: 0.26315796, y: -2.0526314}
+    pivot: {x: 0.4545454, y: -3.230769}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 186
-      y: 85
-      width: 19
-      height: 19
+      x: 288
+      y: 172
+      width: 22
+      height: 13
     spriteID: 4a0b6d1dc7cbc114aa318782f6749228
     spriteBone: []
     spriteOutline: []
@@ -1658,18 +1658,18 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 186, y: 85}
+    uvTransform: {x: 288, y: 172}
   - name: Wizard_Frame_69
     originalName: 
-    pivot: {x: 0.31818178, y: -1.6818182}
+    pivot: {x: 0.40000007, y: -3.230769}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 154
-      y: 275
-      width: 22
-      height: 22
+      x: 32
+      y: 233
+      width: 20
+      height: 13
     spriteID: 811744d075a3fd0468ed4fc454580033
     spriteBone: []
     spriteOutline: []
@@ -1678,7 +1678,107 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 154, y: 275}
+    uvTransform: {x: 32, y: 233}
+  - name: Wizard_Frame_70
+    originalName: 
+    pivot: {x: 0.5, y: -2.7333333}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 167
+      y: 58
+      width: 24
+      height: 15
+    spriteID: ee1baf5d91dd11d45a06822a053be03c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 167, y: 58}
+  - name: Wizard_Frame_71
+    originalName: 
+    pivot: {x: 0.42857143, y: -2.7333333}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 259
+      y: 172
+      width: 21
+      height: 15
+    spriteID: 4c055bae9dcf13648b8c6db71c78faaf
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 259, y: 172}
+  - name: Wizard_Frame_72
+    originalName: 
+    pivot: {x: 0.14285722, y: -2.9999998}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 245
+      y: 233
+      width: 14
+      height: 14
+    spriteID: 642bdfa79ddfbd5499dac37570f7a7f5
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 245, y: 233}
+  - name: Wizard_Frame_73
+    originalName: 
+    pivot: {x: 0.26315796, y: -2.0526314}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 233
+      width: 19
+      height: 19
+    spriteID: 336bd44bdf43d89438d412c3f693f7c9
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 233}
+  - name: Wizard_Frame_74
+    originalName: 
+    pivot: {x: 0.31818178, y: -1.6818182}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 172
+      width: 22
+      height: 22
+    spriteID: 81925cc85ca9efc4b8607f61b17cfab7
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 172}
   spriteSheetImportData: []
   asepriteLayers:
   - layerIndex: 0
@@ -1941,7 +2041,7 @@ ScriptedImporter:
       cellRect:
         x: 43
         y: 40
-        width: 29
+        width: 31
         height: 21
       spriteId: 1c309072e2dc7d64aa1c1635725c96b0
     - name: Wizard_Frame_50
@@ -1949,7 +2049,7 @@ ScriptedImporter:
       cellRect:
         x: 43
         y: 40
-        width: 41
+        width: 33
         height: 21
       spriteId: f97cec194cafb7845a41195ca0d61b23
     - name: Wizard_Frame_51
@@ -1957,7 +2057,7 @@ ScriptedImporter:
       cellRect:
         x: 43
         y: 40
-        width: 45
+        width: 34
         height: 21
       spriteId: c9d212aab743c6248ad0fd4c5439b042
     - name: Wizard_Frame_52
@@ -1965,7 +2065,7 @@ ScriptedImporter:
       cellRect:
         x: 43
         y: 40
-        width: 47
+        width: 41
         height: 21
       spriteId: 935d8042f05fd4043992ef75d6fa2b83
     - name: Wizard_Frame_53
@@ -1973,7 +2073,7 @@ ScriptedImporter:
       cellRect:
         x: 43
         y: 40
-        width: 49
+        width: 45
         height: 21
       spriteId: 3008a54ed56a7974b96354ee5306a0fd
     - name: Wizard_Frame_54
@@ -1981,40 +2081,40 @@ ScriptedImporter:
       cellRect:
         x: 43
         y: 40
-        width: 49
+        width: 47
         height: 21
       spriteId: 668503e58bfacde4aaba2cd1f7617d93
     - name: Wizard_Frame_55
       frameIndex: 55
       cellRect:
         x: 43
-        y: 39
-        width: 51
-        height: 22
+        y: 40
+        width: 49
+        height: 21
       spriteId: 35d4fa5d21368274e96f9df09fa5dc3a
     - name: Wizard_Frame_56
       frameIndex: 56
       cellRect:
         x: 43
-        y: 37
-        width: 52
-        height: 24
+        y: 40
+        width: 49
+        height: 21
       spriteId: 40174b5bdfaafb64cad04de09c83f797
     - name: Wizard_Frame_57
       frameIndex: 57
       cellRect:
         x: 43
-        y: 40
-        width: 17
-        height: 21
+        y: 39
+        width: 51
+        height: 22
       spriteId: 3c1aea0c97c90f84cab6ec21ca602065
     - name: Wizard_Frame_58
       frameIndex: 58
       cellRect:
         x: 43
-        y: 40
-        width: 18
-        height: 22
+        y: 37
+        width: 52
+        height: 24
       spriteId: 09dc46f8ba0e822489d0bcad4d73f427
     - name: Wizard_Frame_59
       frameIndex: 59
@@ -2022,70 +2122,70 @@ ScriptedImporter:
         x: 43
         y: 40
         width: 17
-        height: 23
+        height: 21
       spriteId: ce4fdad01cff7524ebea682a43a8f054
     - name: Wizard_Frame_60
       frameIndex: 60
       cellRect:
-        x: 38
+        x: 43
         y: 40
-        width: 20
-        height: 28
+        width: 18
+        height: 22
       spriteId: 1e7cf963adcb6ca40bb218df8c0f224b
     - name: Wizard_Frame_61
       frameIndex: 61
       cellRect:
         x: 43
         y: 40
-        width: 29
-        height: 21
+        width: 17
+        height: 23
       spriteId: bed31764a7bfa6e4397f2dd1c68d90be
     - name: Wizard_Frame_62
       frameIndex: 62
+      cellRect:
+        x: 38
+        y: 40
+        width: 20
+        height: 28
+      spriteId: c0e923e38350a764094b641edfabbf5a
+    - name: Wizard_Frame_63
+      frameIndex: 63
       cellRect:
         x: 43
         y: 40
         width: 29
         height: 21
-      spriteId: c0e923e38350a764094b641edfabbf5a
-    - name: Wizard_Frame_70
-      frameIndex: 70
-      cellRect:
-        x: 42
-        y: 40
-        width: 17
-        height: 21
       spriteId: 397d8ae07bac1a2498600c3eb4d03cc4
-    - name: Wizard_Frame_71
-      frameIndex: 71
+    - name: Wizard_Frame_64
+      frameIndex: 64
       cellRect:
-        x: 42
+        x: 43
         y: 40
-        width: 17
+        width: 31
         height: 21
       spriteId: 2be5208d2a6b95949a783cdbd4c4d902
-    - name: Wizard_Frame_72
-      frameIndex: 72
+    - name: Wizard_Frame_65
+      frameIndex: 65
       cellRect:
-        x: 42
+        x: 43
         y: 40
-        width: 17
+        width: 33
         height: 21
       spriteId: 4eab55bbd4ce5ea4796664a7af5972a3
-    - name: Wizard_Frame_73
-      frameIndex: 73
+    - name: Wizard_Frame_66
+      frameIndex: 66
       cellRect:
-        x: 42
+        x: 43
         y: 40
-        width: 17
+        width: 34
         height: 21
       spriteId: 833a5689dc86fe64aac45fcfb2abb050
-    - name: Wizard_Frame_74
-      frameIndex: 74
+    - name: Wizard_Frame_67
+      frameIndex: 67
       cellRect:
-        x: 42
+        x: 43
         y: 40
-        width: 17
+        width: 29
         height: 21
       spriteId: b9533e62bc02e0f45ba5778cc68f818b
     - name: Wizard_Frame_75
@@ -2094,24 +2194,64 @@ ScriptedImporter:
         x: 42
         y: 40
         width: 17
-        height: 20
+        height: 21
       spriteId: 16de060ddbee5e34f833ee3b86773e6d
     - name: Wizard_Frame_76
       frameIndex: 76
+      cellRect:
+        x: 42
+        y: 40
+        width: 17
+        height: 21
+      spriteId: 30be654ce13f37846b9b3d3028e76dd3
+    - name: Wizard_Frame_77
+      frameIndex: 77
+      cellRect:
+        x: 42
+        y: 40
+        width: 17
+        height: 21
+      spriteId: 4a3e5060f560ec04a9a1c208b57ad4cd
+    - name: Wizard_Frame_78
+      frameIndex: 78
+      cellRect:
+        x: 42
+        y: 40
+        width: 17
+        height: 21
+      spriteId: 673add5a9437eec4191d6780b9fc9476
+    - name: Wizard_Frame_79
+      frameIndex: 79
+      cellRect:
+        x: 42
+        y: 40
+        width: 17
+        height: 21
+      spriteId: a2833e60d67d1104ab31a98133dd94a9
+    - name: Wizard_Frame_80
+      frameIndex: 80
+      cellRect:
+        x: 42
+        y: 40
+        width: 17
+        height: 20
+      spriteId: 29ad513360cb4e74fa81e0ba687610cc
+    - name: Wizard_Frame_81
+      frameIndex: 81
       cellRect:
         x: 43
         y: 40
         width: 21
         height: 18
-      spriteId: 30be654ce13f37846b9b3d3028e76dd3
-    - name: Wizard_Frame_77
-      frameIndex: 77
+      spriteId: 202ee1d43c1dbc84080551d42acbdf48
+    - name: Wizard_Frame_82
+      frameIndex: 82
       cellRect:
         x: 43
         y: 40
         width: 32
         height: 13
-      spriteId: 4a3e5060f560ec04a9a1c208b57ad4cd
+      spriteId: d10746199d8691049b80564d826f1e17
     - name: Wizard_Frame_6
       frameIndex: 6
       cellRect:
@@ -2119,7 +2259,7 @@ ScriptedImporter:
         y: 40
         width: 17
         height: 21
-      spriteId: 673add5a9437eec4191d6780b9fc9476
+      spriteId: 53643d8bd1569174989e3526a3680d8b
     - name: Wizard_Frame_7
       frameIndex: 7
       cellRect:
@@ -2127,7 +2267,7 @@ ScriptedImporter:
         y: 40
         width: 17
         height: 22
-      spriteId: a2833e60d67d1104ab31a98133dd94a9
+      spriteId: 144299a77e296d14a8cdc425ebd0f423
     - name: Wizard_Frame_8
       frameIndex: 8
       cellRect:
@@ -2135,7 +2275,7 @@ ScriptedImporter:
         y: 40
         width: 17
         height: 21
-      spriteId: 29ad513360cb4e74fa81e0ba687610cc
+      spriteId: 16d037c316d9ee745a5f09e80d394785
     - name: Wizard_Frame_9
       frameIndex: 9
       cellRect:
@@ -2143,7 +2283,7 @@ ScriptedImporter:
         y: 40
         width: 17
         height: 20
-      spriteId: 202ee1d43c1dbc84080551d42acbdf48
+      spriteId: def8c90c8e7b5f749a5163a2d859c171
     - name: Wizard_Frame_10
       frameIndex: 10
       cellRect:
@@ -2151,7 +2291,7 @@ ScriptedImporter:
         y: 40
         width: 17
         height: 21
-      spriteId: d10746199d8691049b80564d826f1e17
+      spriteId: ec671a8fe47e2104ab3da901c003f472
     - name: Wizard_Frame_11
       frameIndex: 11
       cellRect:
@@ -2159,7 +2299,7 @@ ScriptedImporter:
         y: 40
         width: 17
         height: 22
-      spriteId: 53643d8bd1569174989e3526a3680d8b
+      spriteId: 5ccb5ddf34502a246ba8e90db0cefaf3
     - name: Wizard_Frame_12
       frameIndex: 12
       cellRect:
@@ -2167,7 +2307,7 @@ ScriptedImporter:
         y: 40
         width: 17
         height: 21
-      spriteId: 144299a77e296d14a8cdc425ebd0f423
+      spriteId: aef6a2116ac25104eabb72d1e8e443e9
     - name: Wizard_Frame_13
       frameIndex: 13
       cellRect:
@@ -2175,23 +2315,7 @@ ScriptedImporter:
         y: 40
         width: 17
         height: 20
-      spriteId: 16d037c316d9ee745a5f09e80d394785
-    - name: Wizard_Frame_35
-      frameIndex: 35
-      cellRect:
-        x: 25
-        y: 13
-        width: 61
-        height: 73
-      spriteId: def8c90c8e7b5f749a5163a2d859c171
-    - name: Wizard_Frame_36
-      frameIndex: 36
-      cellRect:
-        x: 35
-        y: 26
-        width: 40
-        height: 46
-      spriteId: ec671a8fe47e2104ab3da901c003f472
+      spriteId: 2d5abe3dc44d3c74cbee8c93d1119004
     - name: Wizard_Frame_37
       frameIndex: 37
       cellRect:
@@ -2199,7 +2323,7 @@ ScriptedImporter:
         y: 34
         width: 26
         height: 32
-      spriteId: 5ccb5ddf34502a246ba8e90db0cefaf3
+      spriteId: e3f5d1e7996dc774cb03ee81dc72b4c5
     - name: Wizard_Frame_38
       frameIndex: 38
       cellRect:
@@ -2207,7 +2331,7 @@ ScriptedImporter:
         y: 33
         width: 26
         height: 32
-      spriteId: aef6a2116ac25104eabb72d1e8e443e9
+      spriteId: 9f4034314a3be0a41a66c8ea70ff56d9
     - name: Wizard_Frame_39
       frameIndex: 39
       cellRect:
@@ -2215,7 +2339,7 @@ ScriptedImporter:
         y: 34
         width: 28
         height: 32
-      spriteId: 2d5abe3dc44d3c74cbee8c93d1119004
+      spriteId: ae4b79e789031774eb725e4ebab1501d
     - name: Wizard_Frame_40
       frameIndex: 40
       cellRect:
@@ -2223,7 +2347,23 @@ ScriptedImporter:
         y: 33
         width: 27
         height: 32
-      spriteId: e3f5d1e7996dc774cb03ee81dc72b4c5
+      spriteId: 6b00b358cfcd7494190415c6aac9c89f
+    - name: Wizard_Frame_35
+      frameIndex: 35
+      cellRect:
+        x: 25
+        y: 13
+        width: 61
+        height: 73
+      spriteId: 316ee77e54125244e9c2a20cacdccb5e
+    - name: Wizard_Frame_36
+      frameIndex: 36
+      cellRect:
+        x: 35
+        y: 26
+        width: 40
+        height: 46
+      spriteId: 1f62feca32fd4a4429a6eb803ac93e4b
     - name: Wizard_Frame_41
       frameIndex: 41
       cellRect:
@@ -2231,7 +2371,7 @@ ScriptedImporter:
         y: 34
         width: 26
         height: 32
-      spriteId: 9f4034314a3be0a41a66c8ea70ff56d9
+      spriteId: 35a0ec2821c07964fa1058dcf4b824c8
     - name: Wizard_Frame_42
       frameIndex: 42
       cellRect:
@@ -2239,7 +2379,7 @@ ScriptedImporter:
         y: 35
         width: 25
         height: 35
-      spriteId: ae4b79e789031774eb725e4ebab1501d
+      spriteId: 99654760fc864f44484d3bcb2379a46f
     - name: Wizard_Frame_43
       frameIndex: 43
       cellRect:
@@ -2247,7 +2387,7 @@ ScriptedImporter:
         y: 35
         width: 25
         height: 35
-      spriteId: 6b00b358cfcd7494190415c6aac9c89f
+      spriteId: edfd3226ebbb5ee459a43f53e815d70e
     - name: Wizard_Frame_44
       frameIndex: 44
       cellRect:
@@ -2255,63 +2395,63 @@ ScriptedImporter:
         y: 33
         width: 28
         height: 39
-      spriteId: 316ee77e54125244e9c2a20cacdccb5e
-    - name: Wizard_Frame_63
-      frameIndex: 63
+      spriteId: b6709c1fedcff1a45a967a21caf3b300
+    - name: Wizard_Frame_68
+      frameIndex: 68
       cellRect:
         x: 40
         y: 42
         width: 22
         height: 13
-      spriteId: 1f62feca32fd4a4429a6eb803ac93e4b
-    - name: Wizard_Frame_64
-      frameIndex: 64
+      spriteId: 4a0b6d1dc7cbc114aa318782f6749228
+    - name: Wizard_Frame_69
+      frameIndex: 69
       cellRect:
         x: 42
         y: 42
         width: 20
         height: 13
-      spriteId: 35a0ec2821c07964fa1058dcf4b824c8
-    - name: Wizard_Frame_65
-      frameIndex: 65
+      spriteId: 811744d075a3fd0468ed4fc454580033
+    - name: Wizard_Frame_70
+      frameIndex: 70
       cellRect:
         x: 38
         y: 41
         width: 24
         height: 15
-      spriteId: 99654760fc864f44484d3bcb2379a46f
-    - name: Wizard_Frame_66
-      frameIndex: 66
+      spriteId: ee1baf5d91dd11d45a06822a053be03c
+    - name: Wizard_Frame_71
+      frameIndex: 71
       cellRect:
         x: 41
         y: 41
         width: 21
         height: 15
-      spriteId: edfd3226ebbb5ee459a43f53e815d70e
-    - name: Wizard_Frame_67
-      frameIndex: 67
+      spriteId: 4c055bae9dcf13648b8c6db71c78faaf
+    - name: Wizard_Frame_72
+      frameIndex: 72
       cellRect:
         x: 48
         y: 42
         width: 14
         height: 14
-      spriteId: b6709c1fedcff1a45a967a21caf3b300
-    - name: Wizard_Frame_68
-      frameIndex: 68
+      spriteId: 642bdfa79ddfbd5499dac37570f7a7f5
+    - name: Wizard_Frame_73
+      frameIndex: 73
       cellRect:
         x: 45
         y: 39
         width: 19
         height: 19
-      spriteId: 4a0b6d1dc7cbc114aa318782f6749228
-    - name: Wizard_Frame_69
-      frameIndex: 69
+      spriteId: 336bd44bdf43d89438d412c3f693f7c9
+    - name: Wizard_Frame_74
+      frameIndex: 74
       cellRect:
         x: 43
         y: 37
         width: 22
         height: 22
-      spriteId: 811744d075a3fd0468ed4fc454580033
+      spriteId: 81925cc85ca9efc4b8607f61b17cfab7
     linkedCells: []
     parentIndex: -1
   platformSettings: []

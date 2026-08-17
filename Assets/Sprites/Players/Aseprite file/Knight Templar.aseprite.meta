@@ -127,7 +127,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 85
-      y: 116
+      y: 146
       width: 27
       height: 20
     spriteID: 2c5caba8d9232574daab788c9d862cc7
@@ -138,7 +138,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 85, y: 116}
+    uvTransform: {x: 85, y: 146}
   - name: Knight Templar_Frame_48
     originalName: 
     pivot: {x: 0.25925922, y: -2}
@@ -147,7 +147,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 85
-      y: 144
+      y: 174
       width: 27
       height: 20
     spriteID: b641c86d78927754c98b2ad1ed3078f0
@@ -158,7 +158,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 85, y: 144}
+    uvTransform: {x: 85, y: 174}
   - name: Knight Templar_Frame_52
     originalName: 
     pivot: {x: 0.35714284, y: -2}
@@ -187,7 +187,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 85
-      y: 172
+      y: 202
       width: 27
       height: 20
     spriteID: 1a33062c0d660bc4b96a36a54c5a1db1
@@ -198,7 +198,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 85, y: 172}
+    uvTransform: {x: 85, y: 202}
   - name: Knight Templar_Frame_1
     originalName: 
     pivot: {x: 0.25925922, y: -2}
@@ -207,7 +207,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 85
-      y: 200
+      y: 230
       width: 27
       height: 20
     spriteID: b3d5db32378179f42a04c05f6561015b
@@ -218,7 +218,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 85, y: 200}
+    uvTransform: {x: 85, y: 230}
   - name: Knight Templar_Frame_2
     originalName: 
     pivot: {x: 0.25925922, y: -1.9047619}
@@ -227,7 +227,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 4
-      y: 406
+      y: 376
       width: 27
       height: 21
     spriteID: d9acb224dfaebdb4b88173e1681e30e2
@@ -238,7 +238,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 406}
+    uvTransform: {x: 4, y: 376}
   - name: Knight Templar_Frame_3
     originalName: 
     pivot: {x: 0.25925922, y: -1.9047619}
@@ -247,7 +247,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 4
-      y: 435
+      y: 405
       width: 27
       height: 21
     spriteID: 01bc8a43da4796540a46c7fe3ea59521
@@ -258,7 +258,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 435}
+    uvTransform: {x: 4, y: 405}
   - name: Knight Templar_Frame_4
     originalName: 
     pivot: {x: 0.25925922, y: -2}
@@ -267,7 +267,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 85
-      y: 228
+      y: 258
       width: 27
       height: 20
     spriteID: 68a9097254cfcb54089df96c30896374
@@ -278,7 +278,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 85, y: 228}
+    uvTransform: {x: 85, y: 258}
   - name: Knight Templar_Frame_5
     originalName: 
     pivot: {x: 0.25925922, y: -2}
@@ -287,7 +287,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 85
-      y: 256
+      y: 286
       width: 27
       height: 20
     spriteID: 5e41cf850b228a341a55d5944cff6314
@@ -298,7 +298,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 85, y: 256}
+    uvTransform: {x: 85, y: 286}
   - name: Knight Templar_Frame_6
     originalName: 
     pivot: {x: 0.25925922, y: -2}
@@ -307,7 +307,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 85
-      y: 284
+      y: 314
       width: 27
       height: 20
     spriteID: 0d524825f6129dc4d8c2d98e2de391ee
@@ -318,7 +318,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 85, y: 284}
+    uvTransform: {x: 85, y: 314}
   - name: Knight Templar_Frame_7
     originalName: 
     pivot: {x: 0.25925922, y: -1.9047619}
@@ -327,7 +327,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 4
-      y: 464
+      y: 434
       width: 27
       height: 21
     spriteID: fc87ecad549521e4d8e15b058176a5c2
@@ -338,7 +338,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 464}
+    uvTransform: {x: 4, y: 434}
   - name: Knight Templar_Frame_8
     originalName: 
     pivot: {x: 0.25925922, y: -2}
@@ -347,7 +347,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 85
-      y: 312
+      y: 342
       width: 27
       height: 20
     spriteID: 07f26c56a17b3724db0359474b3657b7
@@ -358,7 +358,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 85, y: 312}
+    uvTransform: {x: 85, y: 342}
   - name: Knight Templar_Frame_9
     originalName: 
     pivot: {x: 0.25925922, y: -2.1052632}
@@ -367,7 +367,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 50
-      y: 203
+      y: 202
       width: 27
       height: 19
     spriteID: e98a99d7360f2cc43865e5db86c556ce
@@ -378,7 +378,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 50, y: 203}
+    uvTransform: {x: 50, y: 202}
   - name: Knight Templar_Frame_10
     originalName: 
     pivot: {x: 0.25925922, y: -2}
@@ -387,7 +387,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 85
-      y: 340
+      y: 370
       width: 27
       height: 20
     spriteID: 86f1a38ce38d251469423b4d7231df72
@@ -398,7 +398,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 85, y: 340}
+    uvTransform: {x: 85, y: 370}
   - name: Knight Templar_Frame_11
     originalName: 
     pivot: {x: 0.25925922, y: -1.9047619}
@@ -406,8 +406,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 50
-      y: 4
+      x: 4
+      y: 463
       width: 27
       height: 21
     spriteID: def99c96c0fdfe14c8ea88309314bd07
@@ -418,7 +418,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 50, y: 4}
+    uvTransform: {x: 4, y: 463}
   - name: Knight Templar_Frame_12
     originalName: 
     pivot: {x: 0.25925922, y: -2}
@@ -427,7 +427,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 85
-      y: 368
+      y: 398
       width: 27
       height: 20
     spriteID: 48554f772f64fba468acf240e5a7b1f1
@@ -438,7 +438,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 85, y: 368}
+    uvTransform: {x: 85, y: 398}
   - name: Knight Templar_Frame_13
     originalName: 
     pivot: {x: 0.25925922, y: -2.1052632}
@@ -447,7 +447,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 50
-      y: 230
+      y: 229
       width: 27
       height: 19
     spriteID: b12a3d8737f88564d8f0e078d93e9a45
@@ -458,7 +458,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 50, y: 230}
+    uvTransform: {x: 50, y: 229}
   - name: Knight Templar_Frame_14
     originalName: 
     pivot: {x: 0.25925922, y: -2}
@@ -467,7 +467,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 85
-      y: 396
+      y: 426
       width: 27
       height: 20
     spriteID: 9e8dd8192cc4e89458291cc83b2568a8
@@ -478,7 +478,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 85, y: 396}
+    uvTransform: {x: 85, y: 426}
   - name: Knight Templar_Frame_15
     originalName: 
     pivot: {x: 0.25925922, y: -1.9047619}
@@ -487,7 +487,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 50
-      y: 33
+      y: 4
       width: 27
       height: 21
     spriteID: d122727a0871b5f4b8a0b8e0d0f24018
@@ -498,7 +498,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 50, y: 33}
+    uvTransform: {x: 50, y: 4}
   - name: Knight Templar_Frame_16
     originalName: 
     pivot: {x: 0.25925922, y: -2}
@@ -507,7 +507,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 85
-      y: 424
+      y: 454
       width: 27
       height: 20
     spriteID: ae993f1c3b3fc3b4780306a1ab65efe0
@@ -518,7 +518,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 85, y: 424}
+    uvTransform: {x: 85, y: 454}
   - name: Knight Templar_Frame_17
     originalName: 
     pivot: {x: 0.25925922, y: -2.1052632}
@@ -527,7 +527,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 50
-      y: 257
+      y: 256
       width: 27
       height: 19
     spriteID: 0f21cfcae5b6f7b40835616d651e5295
@@ -538,7 +538,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 50, y: 257}
+    uvTransform: {x: 50, y: 256}
   - name: Knight Templar_Frame_18
     originalName: 
     pivot: {x: 0.25925922, y: -2}
@@ -547,7 +547,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 85
-      y: 452
+      y: 482
       width: 27
       height: 20
     spriteID: 811fa504d638a85428c17c33efd14209
@@ -558,7 +558,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 85, y: 452}
+    uvTransform: {x: 85, y: 482}
   - name: Knight Templar_Frame_19
     originalName: 
     pivot: {x: 0.28571433, y: -1.9047619}
@@ -567,7 +567,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 4
-      y: 377
+      y: 347
       width: 28
       height: 21
     spriteID: b63f1383685dcef45b745072ace7e0e6
@@ -578,7 +578,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 377}
+    uvTransform: {x: 4, y: 347}
   - name: Knight Templar_Frame_20
     originalName: 
     pivot: {x: 0.25925922, y: -2}
@@ -586,8 +586,8 @@ ScriptedImporter:
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 85
-      y: 480
+      x: 50
+      y: 62
       width: 27
       height: 20
     spriteID: d89058fb2fdbaec49839be1ba46dfcf7
@@ -598,7 +598,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 85, y: 480}
+    uvTransform: {x: 50, y: 62}
   - name: Knight Templar_Frame_21
     originalName: 
     pivot: {x: 0.25925922, y: -2.1052632}
@@ -607,7 +607,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 50
-      y: 284
+      y: 283
       width: 27
       height: 19
     spriteID: 2e6ecaf5f9ed5a6428cc76a326fa67c1
@@ -618,7 +618,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 50, y: 284}
+    uvTransform: {x: 50, y: 283}
   - name: Knight Templar_Frame_22
     originalName: 
     pivot: {x: 0.25925922, y: -2}
@@ -627,7 +627,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 50
-      y: 91
+      y: 90
       width: 27
       height: 20
     spriteID: 64edb1486a3f2bc488c6477dab104b94
@@ -638,7 +638,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 50, y: 91}
+    uvTransform: {x: 50, y: 90}
   - name: Knight Templar_Frame_23
     originalName: 
     pivot: {x: 0.26923072, y: -2}
@@ -647,7 +647,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 50
-      y: 175
+      y: 174
       width: 26
       height: 20
     spriteID: 0642e88fc5288914ea6630bb2b051cd0
@@ -658,7 +658,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 50, y: 175}
+    uvTransform: {x: 50, y: 174}
   - name: Knight Templar_Frame_24
     originalName: 
     pivot: {x: 0.30434778, y: -2}
@@ -767,7 +767,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 50
-      y: 119
+      y: 118
       width: 27
       height: 20
     spriteID: 035d71988dc3be345a7ca52ce94408e5
@@ -778,7 +778,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 50, y: 119}
+    uvTransform: {x: 50, y: 118}
   - name: Knight Templar_Frame_30
     originalName: 
     pivot: {x: 0.25925922, y: -1.9047619}
@@ -787,7 +787,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 50
-      y: 62
+      y: 33
       width: 27
       height: 21
     spriteID: 27f6f6897eba89c48b9f323b6fab0aa9
@@ -798,7 +798,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 50, y: 62}
+    uvTransform: {x: 50, y: 33}
   - name: Knight Templar_Frame_31
     originalName: 
     pivot: {x: 0.30434778, y: -1.8181819}
@@ -807,7 +807,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 50
-      y: 311
+      y: 310
       width: 23
       height: 22
     spriteID: 75e4f9f5b2fc37b459839371abeffdfc
@@ -818,7 +818,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 50, y: 311}
+    uvTransform: {x: 50, y: 310}
   - name: Knight Templar_Frame_32
     originalName: 
     pivot: {x: 0.41176465, y: -1.4285715}
@@ -847,7 +847,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 50
-      y: 341
+      y: 340
       width: 18
       height: 27
     spriteID: bcd8d950456a89b498c3e35aa818a4f5
@@ -858,7 +858,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 50, y: 341}
+    uvTransform: {x: 50, y: 340}
   - name: Knight Templar_Frame_34
     originalName: 
     pivot: {x: 0.30555558, y: -1.3703704}
@@ -927,7 +927,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 50
-      y: 147
+      y: 146
       width: 27
       height: 20
     spriteID: 9e5816fe7fecade45a1bd6725070f94f
@@ -938,7 +938,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 50, y: 147}
+    uvTransform: {x: 50, y: 146}
   - name: Knight Templar_Frame_38
     originalName: 
     pivot: {x: 0.6, y: -2}
@@ -1027,7 +1027,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 50
-      y: 376
+      y: 375
       width: 18
       height: 27
     spriteID: 0ad911b170154f04d98b0a062d57b60e
@@ -1038,7 +1038,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 50, y: 376}
+    uvTransform: {x: 50, y: 375}
   - name: Knight Templar_Frame_43
     originalName: 
     pivot: {x: 0.41176465, y: -1.6}
@@ -1121,14 +1121,14 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 317}
   - name: Knight Templar_Frame_47
     originalName: 
-    pivot: {x: 0.33333334, y: -1.6818182}
+    pivot: {x: 0.27999997, y: -1.6818182}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
-      x: 4
-      y: 347
-      width: 27
+      x: 85
+      y: 116
+      width: 25
       height: 22
     spriteID: c20537b2bc12b874ea40202412fc01b7
     spriteBone: []
@@ -1138,7 +1138,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 347}
+    uvTransform: {x: 85, y: 116}
   - name: Knight Templar_Frame_49
     originalName: 
     pivot: {x: 0.29166663, y: -2}
@@ -1147,7 +1147,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 50
-      y: 440
+      y: 439
       width: 24
       height: 20
     spriteID: 6775315b5333794418edaf99e37a1e5b
@@ -1158,7 +1158,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 50, y: 440}
+    uvTransform: {x: 50, y: 439}
   - name: Knight Templar_Frame_50
     originalName: 
     pivot: {x: 0.29166663, y: -2}
@@ -1167,7 +1167,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 50
-      y: 468
+      y: 467
       width: 24
       height: 20
     spriteID: 97aa219543d49944abbbe319deeb91b7
@@ -1178,7 +1178,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 50, y: 468}
+    uvTransform: {x: 50, y: 467}
   - name: Knight Templar_Frame_51
     originalName: 
     pivot: {x: 0.29166663, y: -2}
@@ -1267,7 +1267,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 50
-      y: 411
+      y: 410
       width: 23
       height: 21
     spriteID: 779869fab8654554a81155d541752faa
@@ -1278,7 +1278,7 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 50, y: 411}
+    uvTransform: {x: 50, y: 410}
   - name: Knight Templar_Frame_58
     originalName: 
     pivot: {x: 0.40000007, y: -2.222222}
@@ -1731,9 +1731,9 @@ ScriptedImporter:
     - name: Knight Templar_Frame_47
       frameIndex: 47
       cellRect:
-        x: 41
+        x: 43
         y: 37
-        width: 27
+        width: 25
         height: 22
       spriteId: c20537b2bc12b874ea40202412fc01b7
     - name: Knight Templar_Frame_49
