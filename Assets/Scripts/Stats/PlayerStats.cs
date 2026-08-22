@@ -85,8 +85,7 @@ public class PlayerStats : CharacterStats
     {
         if (IsLocalPlayer)
             CinemachineShake.Instance.Shake(0.5f, 0.1f);
-            base.TakeDamageClientRPC(damage, knockback, damagerID, stagger,type);
-        }
+        base.TakeDamageClientRPC(damage, knockback, damagerID, stagger,type);
     }
 
     protected override void Die(ulong damagerID)

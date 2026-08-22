@@ -17,6 +17,7 @@ public class BuildEditor : EditorWindow
     }
 
     private BuildGameMode gameMode;
+    private int clientAmount = 1;
     private bool isDevelopmentBuild;
 
     [MenuItem("Build/Build")]
@@ -56,7 +57,8 @@ public class BuildEditor : EditorWindow
         }
 
         EditorGUILayout.Space(30);
-        if (GUILayout.Button("Build & Run All (Server + 2 Clients)"))
+        clientAmount = EditorGUILayout.IntField("# of Clients", clientAmount);
+        if (GUILayout.Button($"Build & Run All (Server + {clientAmount} Clients)"))
         {
             BuildAndRunAll();
         }
@@ -68,8 +70,10 @@ public class BuildEditor : EditorWindow
         StartServer();
 
         BuildClient();
-        StartClient();
-        StartClient();
+        for (int i = 0; i < clientAmount; i++)
+        {
+            StartClient();
+        }
     }
 
     private void StartServer()

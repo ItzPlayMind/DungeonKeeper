@@ -74,9 +74,9 @@ public class PlayerMeeleAttack : PlayerAttack
     protected override void OnAttackHeldTimerChange()
     {
         const float attackHoldTimerShow = 0.15f;
+        attackHoldBar.UpdateBar(Mathf.Clamp01((attackHoldTimer - attackHoldTimerShow) / (PLAYER_HEAVY_TIME - attackHoldTimerShow)));
         if (!attackHoldBar.gameObject.activeSelf && attackHoldTimer > attackHoldTimerShow)
             attackHoldBar.gameObject.SetActive(true);
-        attackHoldBar.UpdateBar(Mathf.Clamp01((attackHoldTimer - attackHoldTimerShow) / (PLAYER_HEAVY_TIME - attackHoldTimerShow)));
     }
 
     public override void OnTeamAssigned()

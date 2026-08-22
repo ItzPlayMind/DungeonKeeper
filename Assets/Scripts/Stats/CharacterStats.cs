@@ -54,7 +54,6 @@ public class CharacterStats : NetworkBehaviour
     {
         movement = GetComponent<PlayerMovement>();
         stats.Setup(GetComponent<NetworkStatContainer>());
-        rb = GetComponent<Rigidbody2D>();
         
         healthBar?.gameObject.SetActive(alwayShowHealthbar);
         OnHealthChange += (int _, int value) =>
@@ -131,7 +130,7 @@ public class CharacterStats : NetworkBehaviour
             return;
         if(IsServer)
         {
-            TakeDamageServer(damage, knockback, damager == null ? ulong.MaxValue : damager.NetworkObjectId, stagger);
+            TakeDamageServer(damage, knockback, damager == null ? ulong.MaxValue : damager.NetworkObjectId, stagger,type);
             return;
         }
         if(damager != null)
@@ -155,7 +154,7 @@ public class CharacterStats : NetworkBehaviour
     [ServerRpc(RequireOwnership = false)]
     protected virtual void TakeDamageServerRPC(int damage, Vector2 knockback, ulong damagerID, float stagger, DamageType type)
     {
-        TakeDamageServer(damage, knockback, damagerID, stagger);
+        TakeDamageServer(damage, knockback, damagerID, stagger,type);
     }
 
     [ClientRpc]
