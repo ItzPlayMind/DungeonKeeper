@@ -13,6 +13,8 @@ public class EffectManager : NetworkBehaviour
 
     private CharacterStats stats;
 
+    public System.Action<Effect> OnEffectApplied;
+
     public override void OnNetworkSpawn()
     {
         stats = GetComponent<CharacterStats>();
@@ -47,6 +49,7 @@ public class EffectManager : NetworkBehaviour
             effect.activeIcon = icon;
         }
         effect.Start(stats);
+        OnEffectApplied?.Invoke(effect);
     }
 
     public void AddEffect(string id, int duration, int amount, CharacterStats applier)

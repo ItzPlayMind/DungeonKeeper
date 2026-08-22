@@ -11,7 +11,7 @@
         "damageReduction": 0,
         "resource": 0
     },
-    "description": "On Attack applies Broken Armor to the target for {Duration} seconds reducing damage reduction by {Amount}. If the target already has Broken Armor increases by {Amount} up to {MaxAmount}",
+    "description": "On attack applies Broken Armor to the target for {Duration} seconds reducing damage reduction by {Amount}. If the target already has Broken Armor increases by {Amount} up to {MaxAmount}",
     "cost": 2000,
     "cooldown": 0
 }

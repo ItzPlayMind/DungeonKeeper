@@ -46,7 +46,7 @@ public class Skeleton : NetworkBehaviour
         switch (state)
         {
             case State.Running:
-                if (Vector3.Distance(transform.position,agent.destination) <= agent.stoppingDistance+0.1)
+                if (Vector3.Distance(transform.position,agent.destination) <= agent.stoppingDistance+0.3)
                 {
                     animator.SetBool("Attacking", true);
                     state = State.Attacking;

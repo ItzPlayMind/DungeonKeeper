@@ -1283,7 +1283,7 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: ba3e1545c2d21c447996f5c252c287a4, type: 3}
   hoverEvent: {fileID: 4208824033739888274}
   description: Become invisible for {ActiveTime} seconds. Taking Damage or attacking
-    removes invisibility. The next attack becomes empowered.
+    removes invisibility. After becoming invisible the next attack becomes empowered.
   upgrades:
   - name: Strong Legs
     description: Increase speed by {SpeedIncrease} while {Name} is active
@@ -1298,7 +1298,7 @@ MonoBehaviour:
   damage: 0
   damageMultiplier: 0
   MaxCooldown: 30
-  activeTime: 10
+  activeTime: 0
   specialIcon: {fileID: 497109895112014078}
   specialInUseIcon: {fileID: 7496354343262759140}
   speedIncrease: 20

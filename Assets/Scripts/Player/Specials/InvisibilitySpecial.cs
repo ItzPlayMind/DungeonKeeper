@@ -14,13 +14,11 @@ public class InvisibilitySpecial : AbstractSpecial
     [DescriptionCreator.DescriptionVariable("white")] private int crippleTime = 1;
     public override bool CanMoveWhileUsing() => true;
 
-    private SpriteRenderer gfx;
     private PlayerMeeleAttack attack;
     private PlayerController playerController;
     private EffectManager effectManager;
     protected override void _Start()
     {
-        gfx = transform.Find("GFX").GetComponent<SpriteRenderer>();
         effectManager = GetComponent<EffectManager>();
         attack = controller.Attack as PlayerMeeleAttack;
         if (!IsLocalPlayer) return;
@@ -30,28 +28,22 @@ public class InvisibilitySpecial : AbstractSpecial
             if (HasUpgradeUnlocked(2))
                 SetCooldown(0);
         };
-        attack.OnAttackPress += () =>
-        {
-            if (IsActive)
-                Visible();
-        };
-        characterStats.OnClientTakeDamage += (ulong damager, int damage, CharacterStats.DamageType type) =>
-        {
-            if (IsActive)
-                Visible();
-        };
         characterStats.stats.speed.ChangeValueAdd += InvisSpeed;
+        effectManager.OnEffectApplied += (Effect effect) =>
+        {
+            if(effect.ID == "invisible")
+            {
+                this.attack.SetCurrentAttackIndex(1);
+                if (HasUpgradeUnlocked(1))
+                    this.attack.OnAttack += CrippleTarget;
+            }
+        };
     }
-    private int alpha = 255;
 
     protected override void _OnSpecialFinish(PlayerController controller)
     {
-        this.attack.SetCurrentAttackIndex(1);
-        if(HasUpgradeUnlocked(1))
-            this.attack.OnAttack += CrippleTarget;
-        if (!IsLocalPlayer) return;
-        StartActive();
-        InvisibleServerRPC(25, 0);
+        effectManager.AddEffect("invisible", 10, 1, characterStats);
+        StartCooldown();
     }
 
     private void CrippleTarget(ulong target, ulong damager, ref int amount)
@@ -64,49 +56,9 @@ public class InvisibilitySpecial : AbstractSpecial
 
     private void InvisSpeed(ref int speed, int oldSpeed)
     {
-        if (IsActive && HasUpgradeUnlocked(0))
+        if (effectManager.HasEffect("invisibile") && HasUpgradeUnlocked(0))
         {
             speed += speedIncrease;
-        }
-    }
-
-    protected override void OnActiveOver()
-    {
-        if (!IsLocalPlayer) return;
-        Visible();
-    }
-
-    private void Visible()
-    {
-        StartCooldown();
-        InvisibleServerRPC(255, 255);
-    }
-
-    [ServerRpc]
-    private void InvisibleServerRPC(int local, int others)
-    {
-        InvisibleClientRPC(local,others);
-    }
-
-    [ClientRpc]
-    private void InvisibleClientRPC(int local, int others)
-    {
-        if (controller.TeamController.HasSameTeam(PlayerController.LocalPlayer.gameObject))
-        {
-            alpha = local;
-        }
-        else
-            alpha = others;
-    }
-
-    protected override void _UpdateAll()
-    {
-        if (effectManager.HasEffect("invisible")) return;
-        if(gfx.color.a != alpha)
-        {
-            var color = gfx.color;
-            color.a = Mathf.Lerp(gfx.color.a, alpha / 255f, 0.1f);
-            gfx.color = color;
         }
     }
 

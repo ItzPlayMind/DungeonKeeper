@@ -200,12 +200,7 @@ public class GameManager : NetworkBehaviour
 
     public void Win(Lobby.Team team)
     {
-        WinServerRPC(team);
-    }
-
-    [ServerRpc(RequireOwnership = false)]
-    private void WinServerRPC(Lobby.Team team)
-    {
+        if (!IsServer) return;
         WinClientRPC(team);
     }
 

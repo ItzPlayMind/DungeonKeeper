@@ -234,29 +234,11 @@ public class ItemRegistry : Registry<Item>
 
             });
 
-        AddItemWithVariables("jesters_dagger", new Dictionary<string, Variable>() { { "InvisibleDuration", new Variable() { value = 3, color = "white" } } },
+        AddItemWithVariables("jesters_dagger", new Dictionary<string, Variable>() { { "InvisibleDuration", new Variable() { value = 3, color = "white" } }, { "MSDuration", new Variable() { value = 3, color = "white" } }, { "MSAmount", new Variable() { value = 30, color = "white" } } },
            null, (item, stats, _) =>
            {
-               var mouseWorldPos = Camera.main.ScreenToWorldPoint(InputManager.Instance.MousePosition);
-               var dir = (mouseWorldPos - stats.transform.position);
-               float distance = dir.magnitude;
-               dir = dir.normalized;
-               RaycastHit2D[] hits = Physics2D.RaycastAll(stats.transform.position, dir, Math.Min(distance, Mathf.Sqrt(5)));
-               bool hitEnvironment = false;
-               Vector2 point = Vector2.zero;
-               foreach (var hit in hits)
-               {
-                   if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Environment"))
-                   {
-                       hitEnvironment = true;
-                       point = hit.point;
-                   }
-               }
-               if (hitEnvironment)
-                   stats.transform.position = point;
-               else
-                   stats.transform.position = stats.transform.position + dir * 5f;
                stats.GetComponent<EffectManager>()?.AddEffect("invisible", (int)item.variables["InvisibleDuration"].value, 1, stats);
+               stats.GetComponent<EffectManager>()?.AddEffect("windy", (int)item.variables["MSDuration"].value, (int)item.variables["MSAmount"].value, stats);
                item.StartCooldown();
            });
 
@@ -594,7 +576,13 @@ public class ItemRegistry : Registry<Item>
         AddItemWithVariables("cursed_lantern", new Dictionary<string, Variable>() { { "Duration", new Variable() { value = 3 } }, { "Amount", new Variable() { value = 30, color = "purple" } } }, (item, stats, _) =>
             {
                 PlayerAttack controller = stats.GetComponent<PlayerAttack>();
+                AbstractSpecial special = stats.GetComponent<AbstractSpecial>();
                 AddToAction(item, () => controller.OnAttack, (value) => controller.OnAttack = value, (ulong target, ulong _, ref int damage) =>
+                {
+                    var targetObject = NetworkManager.Singleton.SpawnManager.SpawnedObjects[target];
+                    targetObject.GetComponent<EffectManager>()?.AddEffect("curse", (int)item.variables["Duration"].value, (int)item.variables["Amount"].value, stats);
+                });
+                AddToAction(item, () => special.OnTargetHit, (value) => special.OnTargetHit = value, (ulong target, ulong _, ref int damage) =>
                 {
                     var targetObject = NetworkManager.Singleton.SpawnManager.SpawnedObjects[target];
                     targetObject.GetComponent<EffectManager>()?.AddEffect("curse", (int)item.variables["Duration"].value, (int)item.variables["Amount"].value, stats);

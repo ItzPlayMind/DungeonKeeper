@@ -11,7 +11,7 @@
         "damageReduction": 0,
         "resource": 0
     },
-    "description": "On use blink to the targeted position. Afterwards become invisible for {InvisibleDuration} seconds",
+    "description": "On use become invisible for {InvisibleDuration} seconds and gain {MSAmount}% Movement Speed for {MSDuration}",
     "cost": 2100,
-    "cooldown": 40.0
+    "cooldown": 20.0
 }

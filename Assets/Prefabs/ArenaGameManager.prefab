@@ -144,6 +144,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6498090730769342236}
   - component: {fileID: 5679870993714017266}
+  - component: {fileID: 167383304320067090}
   m_Layer: 0
   m_Name: BlueTeamHealth
   m_TagString: Untagged
@@ -200,6 +201,18 @@ MonoBehaviour:
       baseValue: 0
     resource:
       baseValue: 0
+--- !u!114 &167383304320067090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 527635929423221409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64be5f4a1293e97468e3e047a189ed05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &559422261767477225
 GameObject:
   m_ObjectHideFlags: 0
@@ -6096,6 +6109,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2268449207801283760}
   - component: {fileID: 4948339717562896329}
+  - component: {fileID: 6771017513096309994}
   m_Layer: 0
   m_Name: RedTeamHealth
   m_TagString: Untagged
@@ -6152,6 +6166,18 @@ MonoBehaviour:
       baseValue: 0
     resource:
       baseValue: 0
+--- !u!114 &6771017513096309994
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6527357423428217955}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64be5f4a1293e97468e3e047a189ed05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6631343052335006737
 GameObject:
   m_ObjectHideFlags: 0
