@@ -76,11 +76,6 @@ public class GameManager : NetworkBehaviour
         InputManager.Instance.PlayerControls.UI.Close.performed += CloseShopOrExit;
     }
 
-    public void SetTorch(Vector2 pos)
-    {
-        SetTorchServerRpc(pos);
-    }
-
     public override void OnNetworkDespawn()
     {
         InputManager.Instance.PlayerControls.UI.Close.performed -= CloseShopOrExit;
@@ -92,13 +87,6 @@ public class GameManager : NetworkBehaviour
             shopPanel.Toggle();
         else
             pausePanel.SetActive(!pausePanel.activeSelf);
-    }
-
-
-    [ServerRpc(RequireOwnership = false)]
-    private void SetTorchServerRpc(Vector2 pos)
-    {
-        PrefabSystem.SetTorch(pos);
     }
 
     protected virtual void Update()
@@ -118,9 +106,9 @@ public class GameManager : NetworkBehaviour
         if (IsServer) return;
         var virtualCamera = GameObject.FindGameObjectWithTag("PlayerCamera").GetComponent<Cinemachine.CinemachineVirtualCamera>();
         Transform followTarget = null;
-        if (Lobby.Instance.CurrentTeam == Lobby.Team.Red)
+        if (Lobby.Instance.CurrentTeam == Lobby.Team.Red && redTeamSpawns.Length > 0)
             followTarget = redTeamSpawns[0];
-        if (Lobby.Instance.CurrentTeam == Lobby.Team.Blue)
+        if (Lobby.Instance.CurrentTeam == Lobby.Team.Blue && blueTeamSpawns.Length > 0)
             followTarget = blueTeamSpawns[0];
         virtualCamera.Follow = followTarget;
             SetReadyForSpawnServerRPC(Lobby.Instance.CharacterIndex, NetworkManager.Singleton.LocalClientId);
@@ -145,16 +133,16 @@ public class GameManager : NetworkBehaviour
     {
         if (!IsServer) return;
         var spawnIndex = clientSetupCount / 2;
-        var spawn = redTeamSpawns[spawnIndex];
+        var spawn = redTeamSpawns[spawnIndex%redTeamSpawns.Length];
         Lobby.Team team = Lobby.Team.None;
         if (Lobby.Instance.GetTeam(Lobby.Team.Red).Contains(id))
         {
-            spawn = redTeamSpawns[spawnIndex];
+            spawn = redTeamSpawns[spawnIndex % redTeamSpawns.Length];
             team = Lobby.Team.Red;
         }
         if (Lobby.Instance.GetTeam(Lobby.Team.Blue).Contains(id))
         {
-            spawn = blueTeamSpawns[spawnIndex];
+            spawn = blueTeamSpawns[spawnIndex % blueTeamSpawns.Length];
             team = Lobby.Team.Blue;
         }
         var character = Instantiate(Lobby.Instance.GetCharacterByIndex(index), spawn.transform.position, Quaternion.identity);
@@ -175,14 +163,17 @@ public class GameManager : NetworkBehaviour
             AllClientsSetupClientRPC(ids.ToArray());
             OnSetupFinished();
             lights.AddRange(FindObjectsOfType<Light2D>());
+            OnServerSetupFinished();
         }
     }
+
     protected virtual void OnPlayerSpawned(NetworkObject player)
     {
 
     }
 
     protected virtual void OnSetupFinished() { }
+    protected virtual void OnServerSetupFinished() { }
 
     public Light2D[] GetLights() => lights.ToArray();
 

@@ -6505,7 +6505,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   damageNumberPrefab: {fileID: 4162335479124564733, guid: 44d1529fe5db3c448b5fdaa1508415ad, type: 3}
-  torchPrefab: {fileID: 1278160770414832271, guid: 713d3691a5445fa4b8a71eff4ec30029, type: 3}
 --- !u!1 &3390832357822774207
 GameObject:
   m_ObjectHideFlags: 0
@@ -6758,7 +6757,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9660b28ff35f264e85a5c9619299066, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  prefab: {fileID: 2584460122205688096, guid: 4320727618862304582915d38ccf781e, type: 3}
+  prefab: {fileID: 6558974699759198574, guid: 2ddf10c12727d6648a0dc22025c2ec46, type: 3}
 --- !u!1 &3498287405264274824
 GameObject:
   m_ObjectHideFlags: 0
@@ -10753,6 +10752,7 @@ GameObject:
   - component: {fileID: 6416384196595623524}
   - component: {fileID: 6069133022057827450}
   - component: {fileID: 8632522785514146087}
+  - component: {fileID: 314889084731321697}
   m_Layer: 5
   m_Name: ShopPanel
   m_TagString: Untagged
@@ -10819,6 +10819,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 0.25
+--- !u!114 &314889084731321697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5795321188794692618}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c1b33b0c66fc98479c4c1496a3ae0c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rectTransform: {fileID: 583764691571182020}
 --- !u!1 &5809410391937266108
 GameObject:
   m_ObjectHideFlags: 0

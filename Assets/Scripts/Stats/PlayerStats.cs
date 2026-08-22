@@ -73,19 +73,20 @@ public class PlayerStats : CharacterStats
     }
 
     [ServerRpc(RequireOwnership = false)]
-    protected override void TakeDamageServerRPC(int damage, Vector2 knockback, ulong damagerID, float stagger)
+    protected override void TakeDamageServerRPC(int damage, Vector2 knockback, ulong damagerID, float stagger, DamageType type)
     {
         healthTimer = GameManager.OUT_OF_COMBAT_TIME;
         movement.Stagger(stagger);
-        base.TakeDamageServerRPC(damage, knockback, damagerID,stagger);
+        base.TakeDamageServerRPC(damage, knockback, damagerID,stagger,type);
     }
 
     [ClientRpc]
-    protected override void TakeDamageClientRPC(int damage, Vector2 knockback, ulong damagerID, float stagger)
+    protected override void TakeDamageClientRPC(int damage, Vector2 knockback, ulong damagerID, float stagger, DamageType type)
     {
         if (IsLocalPlayer)
             CinemachineShake.Instance.Shake(0.5f, 0.1f);
-        base.TakeDamageClientRPC(damage, knockback, damagerID, stagger);
+            base.TakeDamageClientRPC(damage, knockback, damagerID, stagger,type);
+        }
     }
 
     protected override void Die(ulong damagerID)

@@ -86,4 +86,6 @@ public class CollisionSender : NetworkBehaviour
         }
         isEnabled = coll.enabled;
     }
+
+    public void ResetHits() => hits.Clear();
 }

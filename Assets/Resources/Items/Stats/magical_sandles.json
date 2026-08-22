@@ -1,7 +1,7 @@
 {
     "name": "Magical Sandles",
     "id": "magical_sandles",
-    "type": 1,
+    "type": 3,
     "stats": {
         "damage": 0,
         "specialDamage": 15,

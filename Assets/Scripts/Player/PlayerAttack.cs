@@ -18,6 +18,11 @@ public abstract class PlayerAttack : NetworkBehaviour
     public System.Action OnAttackPress;
     protected PlayerController controller;
     private NetworkVariable<float> animationSpeed = new NetworkVariable<float>(1,NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+    protected float attackHoldTimer = 0f;
+
+    public bool HasHeldAttack { get => attackHoldTimer > 0; }
+
+    public virtual bool CanHoldAttack { get => false; }
 
     public void SetAttacking()
     {
@@ -68,6 +73,13 @@ public abstract class PlayerAttack : NetworkBehaviour
     protected virtual void OnSpawnAttack() { }
 
     public virtual void OnTeamAssigned() {}
+    
+    protected virtual void OnAttackHeldTimerChange(){ }
+
+    public void AddToAttackHoldTimer() {
+        attackHoldTimer += Time.deltaTime;
+        OnAttackHeldTimerChange();
+    }
 
     public void Attack()
     {
@@ -80,6 +92,7 @@ public abstract class PlayerAttack : NetworkBehaviour
         rb.velocity = Vector2.zero;
         OnAttackPress?.Invoke();
         isAttacking = true;
+        attackHoldTimer = 0;
     }
 
     protected abstract void OnAttackTriggered();

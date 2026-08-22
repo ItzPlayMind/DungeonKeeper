@@ -4,7 +4,7 @@ using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 using UnityEngine.InputSystem.XR;
 
-public class HealHitSpecial : AbstractSpecial
+public class HealHitSpecial : AbstractResourceSpecial
 {
     [SerializeField] CollisionSender hitbox;
     [SerializeField] private float healRadius = 5;
@@ -37,7 +37,6 @@ public class HealHitSpecial : AbstractSpecial
             if (target.gameObject == gameObject) return;
             if (controller.TeamController.HasSameTeam(target.gameObject))
             {
-                Debug.Log("SAME TEAM");
                 controller.Heal(target, HealAmount);
                 if (HasUpgradeUnlocked(2))
                     target.GetComponent<EffectManager>()?.AddEffect("slimy", slimyDuration, slimyAmount, characterStats);
@@ -69,6 +68,7 @@ public class HealHitSpecial : AbstractSpecial
 
     protected override void _OnSpecialPress(PlayerController controller)
     {
+        base._OnSpecialPress(controller);
         Use();
     }
 }

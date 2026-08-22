@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 
-public class HealSpecial : AbstractSpecial
+public class HealSpecial : AbstractResourceSpecial
 {
     [SerializeField] private NetworkObject healFieldPrefab;
     [SerializeField] private float healRange;
@@ -86,26 +86,8 @@ public class HealSpecial : AbstractSpecial
 
     protected override void _OnSpecialPress(PlayerController controller)
     {
+        base._OnSpecialPress(controller);
         Use();
         this.mouseWorldPos = Camera.main.ScreenToWorldPoint(InputManager.Instance.MousePosition);
-    }
-
-    private float timer = 0f;
-
-    protected override void _Update()
-    {
-        if (IsLocalPlayer)
-        {
-            if (timer <= 0f)
-            {
-                if (Resource < characterStats.stats.resource.Value)
-                {
-                    Resource += 2;
-                }
-                timer = 1f;
-            }
-            else
-                timer -= Time.deltaTime;
-        }
     }
 }

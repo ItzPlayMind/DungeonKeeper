@@ -274,7 +274,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3107465351032906959, guid: d3cde68862fde5d4088cd1cacfbd278a, type: 3}
       propertyPath: attackSettings.Array.data[1].selfKnockBack
-      value: -16
+      value: -40
       objectReference: {fileID: 0}
     - target: {fileID: 3107465351032906959, guid: d3cde68862fde5d4088cd1cacfbd278a, type: 3}
       propertyPath: attackSettings.Array.data[1].damageMultiplier
@@ -975,7 +975,8 @@ MonoBehaviour:
     enemies and push them back.
   upgrades:
   - name: Riding Skills
-    description: Reduces Cooldown of {Name} by {CDReduce} seconds
+    description: Reduces Cooldown of {Name} by {CDReduce} seconds for every target
+      hit during {Name}
     hoverEvent: {fileID: 5436846633136942040}
   - name: Steady Horse
     description: Increase Damage Reduction by {DRIncrease}% of speed
@@ -985,15 +986,14 @@ MonoBehaviour:
     hoverEvent: {fileID: 5751726680934172823}
   damage: 10
   damageMultiplier: 1
-  MaxCooldown: 35
+  MaxCooldown: 25
   activeTime: 0
   specialIcon: {fileID: 8779248641101101650}
   specialInUseIcon: {fileID: 1673184301848521288}
-  resourceBar: {fileID: 5835170745920136333}
   movementSpeedMultiplier: {x: 0.01, y: 0.01}
   chargeSpeed: 15
   knockBackForce: 15
-  cDReduce: 10
+  cDReduce: 3
   dRIncrease: 10
   healAmount: 5
 --- !u!70 &9109581861135770620
@@ -1086,17 +1086,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 802d85b607cd81949a5e9e0a454fc1de, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &5835170745920136333 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4976039802904779606, guid: d3cde68862fde5d4088cd1cacfbd278a, type: 3}
-  m_PrefabInstance: {fileID: 1582101809773297627}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2ee50788519ad864882ca23d4a9c42b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!114 &8779248641101101650 stripped

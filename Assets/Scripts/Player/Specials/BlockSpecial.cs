@@ -26,7 +26,7 @@ public class BlockSpecial : AbstractSpecial
     {
         if (!IsLocalPlayer) return;
         characterStats.stats.damageReduction.ConstraintValue += ChangeDamageReduction;
-        characterStats.OnClientTakeDamage += (ulong damager, int damage) =>
+        characterStats.OnClientTakeDamage += (ulong damager, int damage, CharacterStats.DamageType type) =>
         {
             if (isBlocking)
             {
@@ -62,6 +62,7 @@ public class BlockSpecial : AbstractSpecial
             }
         };
     }
+
     protected override void _OnSpecialFinish(PlayerController controller)
     {
         isBlocking = false; 

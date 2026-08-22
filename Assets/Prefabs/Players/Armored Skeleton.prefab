@@ -481,17 +481,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 5822621665793513245}
   m_SourcePrefab: {fileID: 100100000, guid: d3cde68862fde5d4088cd1cacfbd278a, type: 3}
---- !u!114 &398380323086976245 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4976039802904779606, guid: d3cde68862fde5d4088cd1cacfbd278a, type: 3}
-  m_PrefabInstance: {fileID: 4650288897312612259}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2ee50788519ad864882ca23d4a9c42b3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &1163448007265055814 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5813092486509865957, guid: d3cde68862fde5d4088cd1cacfbd278a, type: 3}
@@ -575,7 +564,7 @@ MonoBehaviour:
     description: Increases Command Range to {NewCommandRange}
     hoverEvent: {fileID: 2165786250008529824}
   - name: Underworld Lord
-    description: Curses all targets hit by the explosion, reducing healing by {CurseAmount}%
+    description: Curses all targets hit by {Name}, reducing healing by {CurseAmount}%
       for {CurseDuration} seconds
     hoverEvent: {fileID: 7498344140690134263}
   - name: Army Commander
@@ -587,7 +576,6 @@ MonoBehaviour:
   activeTime: 0
   specialIcon: {fileID: 3218890884391213610}
   specialInUseIcon: {fileID: 4775430144996674096}
-  resourceBar: {fileID: 398380323086976245}
   commandRange: 2
   skullPrefab: {fileID: 7493297399804552110, guid: 0ad5f5a5b96ceae4c8e168b8cf6a78a3, type: 3}
   knockBackForce: 10

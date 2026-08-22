@@ -4,9 +4,9 @@ using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 using static DescriptionCreator;
 
-public class KnockBackSpecial : AbstractSpecial
+public class KnockBackSpecial : AbstractResourceSpecial
 {
-    [SerializeField] private float knockBackForce = 55;
+    [SerializeField] protected float knockBackForce = 55;
     [SerializeField] CollisionSender hitbox;
     [SerializeField] private string effectName = "slow";
     [DescriptionVariable("white")]
@@ -41,6 +41,7 @@ public class KnockBackSpecial : AbstractSpecial
 
     protected override void _OnSpecialPress(PlayerController controller)
     {
+        base._OnSpecialPress(controller);
         Use();
     }
 }

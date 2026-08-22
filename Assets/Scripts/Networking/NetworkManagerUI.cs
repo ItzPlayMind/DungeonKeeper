@@ -142,8 +142,8 @@ public class NetworkManagerUI : MonoBehaviour
         isFetching = true;
         try
         {
-            Lobby.Instance.SetGameModeIndex(0);
-            Lobby.Instance.SetLobbyCode(await Lobby.Instance.Matchmaking.CreateMatch());
+            var currentGameMode = Lobby.Instance.CurrentGameMode;
+            Lobby.Instance.SetLobbyCode(await Lobby.Instance.Matchmaking.CreateMatch(currentGameMode.name != "TRAINING"));
             if (networkManager.StartHost())
             {
                 isFetching = false;
@@ -165,35 +165,9 @@ public class NetworkManagerUI : MonoBehaviour
         }
     }
 
-    public async void StartTraining()
+    public void SetLobbyGameMode(int index)
     {
-        if (isFetching) return;
-        StartRotatingText("Creating");
-        isFetching = true;
-        try
-        {
-            Lobby.Instance.SetGameModeIndex(1);
-            Lobby.Instance.SetLobbyCode(await Lobby.Instance.Matchmaking.CreateMatch(false));
-            if (networkManager.StartHost())
-            {
-                isFetching = false;
-                gameObject.SetActive(false);
-                LobbyPanel.Instance.gameObject.SetActive(true);
-            }
-            else
-            {
-                isFetching = false;
-                Lobby.Instance.Matchmaking.RemoveMatch(Lobby.Instance.LobbyCode);
-                Lobby.Instance.SetLobbyCode("");
-            }
-            StopRotatingText();
-        }
-        catch (Matchmaking.MatchmakingException e)
-        {
-            StopCoroutine(coroutine);
-            statusText.text = e.Message;
-            isFetching = false;
-        }
+        Lobby.Instance.SetGameModeIndex(index);
     }
 
     public async void StartServer()

@@ -1,7 +1,7 @@
 {
     "name": "Giant Boots",
     "id": "giant_boots",
-    "type": 0,
+    "type": 3,
     "stats": {
         "damage": 0,
         "specialDamage": 0,

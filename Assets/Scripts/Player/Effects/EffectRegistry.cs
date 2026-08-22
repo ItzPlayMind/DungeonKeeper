@@ -4,6 +4,7 @@ using System.Linq;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
+using static CharacterStats;
 
 public class EffectRegistry : Registry<Effect>
 {
@@ -23,7 +24,7 @@ public class EffectRegistry : Registry<Effect>
         {if (!stats.IsOwner) return;
             if ((float)effect.variables["Timer"] <= 0f)
             {
-                stats.TakeDamage((int)effect.amount, Vector2.zero, effect.applier);
+                stats.TakeDamage((int)effect.amount, Vector2.zero, effect.applier, CharacterStats.DamageType.Effect);
                 effect.variables["Timer"] = 1f;
             }
             else
@@ -34,7 +35,7 @@ public class EffectRegistry : Registry<Effect>
             if (!stats.IsOwner) return;
             if ((float)effect.variables["Timer"] <= 0f)
             {
-                stats.Heal((int)(effect.amount/effect.duration),effect.applier);
+                stats.Heal(Mathf.Max(1,(int)(effect.amount/effect.duration)),effect.applier);
                 effect.variables["Timer"] = 1f;
             }
             else
@@ -94,7 +95,7 @@ public class EffectRegistry : Registry<Effect>
             var attack = stats.GetComponent<PlayerAttack>();
             var effectManager = stats.GetComponent<EffectManager>();
             controller.GFX.color = new Color(1f, 1f, 1f, stats.IsLocalPlayer ? 25/255f : 0f);
-            AddToAction(effect, () => stats.OnClientTakeDamage, (value) => stats.OnClientTakeDamage = value, (ulong damager, int damage) =>
+            AddToAction(effect, () => stats.OnClientTakeDamage, (value) => stats.OnClientTakeDamage = value, (ulong damager, int damage, CharacterStats.DamageType type) =>
             {
                 effectManager.EndEffect(effect.ID);
             });
@@ -128,7 +129,7 @@ public class EffectRegistry : Registry<Effect>
             if (!stats.IsOwner) return;
             if ((float)effect.variables["Timer"] <= 0f)
             {
-                stats.TakeDamage((int)effect.amount, Vector2.zero, effect.applier);
+                stats.TakeDamage((int)effect.amount, Vector2.zero, effect.applier, CharacterStats.DamageType.Effect);
                 effect.variables["Timer"] = 1f;
             }
             else
@@ -168,12 +169,20 @@ public class EffectRegistry : Registry<Effect>
         AddEffect("Stunned", "stunned", Effect.EffectType.Debuff, (Effect effect, CharacterStats stats) =>
         {
             if (!stats.IsOwner) return;
-            stats.GetComponent<PlayerMovement>().enabled = false;
-            stats.GetComponent<PlayerAttack>().enabled = false;
+            var movement = stats.GetComponent<PlayerMovement>();
+            if(movement)
+                movement.enabled = false;
+            var attack = stats.GetComponent<PlayerAttack>();
+            if(attack)
+                attack.enabled = false;
             effect.onEnd += (Effect effect, CharacterStats stats2) =>
             {
-                stats.GetComponent<PlayerAttack>().enabled = true;
-                stats2.GetComponent<PlayerMovement>().enabled = true;
+                var movement = stats.GetComponent<PlayerMovement>();
+                if (movement)
+                    movement.enabled = true;
+                var attack = stats.GetComponent<PlayerAttack>();
+                if (attack)
+                    attack.enabled = true;
             };
         });
         AddEffect("Dazzing Strike", "dazzing_strike", Effect.EffectType.Buff, (Effect effect, CharacterStats stats) =>
@@ -235,7 +244,7 @@ public class EffectRegistry : Registry<Effect>
         AddEffect("Wanted", "wanted", Effect.EffectType.Debuff, (Effect effect, CharacterStats stats) =>
         {
             if (!stats.IsServer) return;
-            AddToAction(effect, () => stats.OnServerTakeDamage, (value) => stats.OnServerTakeDamage = value, (ulong damager, ref int damage) =>
+            AddToAction(effect, () => stats.OnServerTakeDamage, (value) => stats.OnServerTakeDamage = value, (ulong damager, ref int damage, CharacterStats.DamageType type) =>
             {
                 damage = damage + (int)(damage*(effect.amount/100f));
             });
@@ -257,6 +266,37 @@ public class EffectRegistry : Registry<Effect>
             {
                 stats.GetComponent<AbstractSpecial>().enabled = true;
             };
+        });
+        AddEffect("Holy Spirit", "holy_spirit", Effect.EffectType.Special, (Effect effect, CharacterStats stats) =>
+        {
+            if (!stats.IsOwner) return;
+            effect.onEnd += (Effect effect, CharacterStats stats) => {
+                stats.TakeDamage(1000000, Vector2.zero, stats, CharacterStats.DamageType.Effect);
+            };
+        }, (Effect effect, CharacterStats stats) =>
+        {
+            if (!stats.IsOwner) return;
+            var special = stats.GetComponent<AbstractResourceSpecial>();
+            if (special)
+                special.Resource = stats.stats.resource.Value;
+        });
+        AddEffect("Broken Armor", "broken_armor", Effect.EffectType.Debuff, (Effect effect, CharacterStats stats) =>
+        {
+            if (!stats.IsOwner) return;
+            AddToAction(effect, () => stats.stats.damageReduction.ChangeValueMult, (value) => stats.stats.damageReduction.ChangeValueMult = value, (ref int dr, int oldDR) =>
+            {
+                dr = dr - (int)effect.amount;
+            });
+        });
+        AddEffect("Kneel", "kneel", Effect.EffectType.Debuff, (Effect effect, CharacterStats stats) =>
+        {
+            if (!stats.IsServer) return;
+            AddToAction(effect, () => stats.OnServerTakeDamage, (value) => stats.OnServerTakeDamage = value, (ulong damager, ref int damage, DamageType type) =>
+            {
+                var player = NetworkManager.Singleton.SpawnManager.SpawnedObjects[damager].GetComponent<CharacterStats>();
+                if (player)
+                    effect.applier.GetComponent<PlayerController>()?.Heal(player, (int)(damage * (effect.amount / 100f)));
+            });
         });
     }
 

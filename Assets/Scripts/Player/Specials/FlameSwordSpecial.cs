@@ -12,6 +12,9 @@ public class FlameSwordSpecial : KnockBackSpecial
     [SerializeField]
     [DescriptionCreator.DescriptionVariable("white")] private int cooldownReduce = 2;
 
+    [DescriptionCreator.DescriptionVariable]
+    public int FlameDamage { get => (int)(Damage * 0.1f); }
+
     public override float Cooldown => HasUpgradeUnlocked(0) ? base.Cooldown - cooldownReduce : base.Cooldown;
     private Rigidbody2D rb;
 
@@ -28,6 +31,7 @@ public class FlameSwordSpecial : KnockBackSpecial
     protected override void _OnSpecialPress(PlayerController controller)
     {
         base._OnSpecialPress(controller);
+        amount = FlameDamage;
         mouseWorldPos = Camera.main.ScreenToWorldPoint(InputManager.Instance.MousePosition);
     }
 
@@ -36,7 +40,6 @@ public class FlameSwordSpecial : KnockBackSpecial
         base._OnSpecialFinish(controller);
         rb.velocity = Vector2.zero;
         var dir = (mouseWorldPos - (Vector2)transform.position).normalized;
-        dir.y = 0;
         controller.Movement.AddExternalForce(dir * dashForce);
     }
 

@@ -25,7 +25,7 @@ public class Lobby : NetworkBehaviour
 
     public enum Team
     {
-        None, Red, Blue
+        None, Solo, Red, Blue
     }
 
     [System.Serializable]
@@ -133,7 +133,7 @@ public class Lobby : NetworkBehaviour
 
     private void ResetTeams()
     {
-        for (int i = 1; i < TeamCount; i++)
+        for (int i = 2; i < TeamCount; i++)
             teams[(Team)i] = new List<ulong>();
     }
 
@@ -141,7 +141,7 @@ public class Lobby : NetworkBehaviour
     {
         while (NetworkManager.Singleton.ShutdownInProgress)
             yield return new WaitForEndOfFrame();
-        for (int i = 1; i < Enum.GetValues(typeof(Team)).Length; i++)
+        for (int i = 2; i < TeamCount; i++)
             teams[(Team)i] = new List<ulong>();
         ResetTeams();
         teamAssign = Team.Blue;
@@ -216,7 +216,7 @@ public class Lobby : NetworkBehaviour
         int i = 0;
         foreach (var keyValuePair in selectedCharacters)
         {
-            for (int j = 1; j < TeamCount; j++)
+            for (int j = 2; j < TeamCount; j++)
             {
                 if (teams[(Team)j].Contains(keyValuePair.Key))
                 {
@@ -237,7 +237,7 @@ public class Lobby : NetworkBehaviour
         }
 
         UpdateCharacterSelectionForNewClientRPC(lockedCharacters.ToArray(),team, teamIndices, selectedCharacterIndices, new ClientRpcParams() { Send = new ClientRpcSendParams() { TargetClientIds = new ulong[] { id } } });
-        int newTeamIndex = (int)teamAssign % (TeamCount-1)+1;
+        int newTeamIndex = (int)(teamAssign+1) % (TeamCount-2)+2;
         teamAssign = (Team)newTeamIndex;
 
         readyState.Add(id, false);
@@ -267,7 +267,7 @@ public class Lobby : NetworkBehaviour
     private void OnClientDisconnected(ulong id)
     {
         Debug.Log("CLIENT DISCONNECTED");
-        for (int j = 1; j < TeamCount; j++)
+        for (int j = 2; j < TeamCount; j++)
         {
             if (teams[(Team)j].Contains(id))
             {
@@ -301,7 +301,7 @@ public class Lobby : NetworkBehaviour
     [ServerRpc(RequireOwnership = false)]
     private void ChangeDisplayedCharacterServerRpc(ulong client, int characterIndex)
     {
-        for (int j = 1; j < TeamCount; j++)
+        for (int j = 2; j < TeamCount; j++)
         {
             if (teams[(Team)j].Contains(client))
             {

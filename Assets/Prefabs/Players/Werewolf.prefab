@@ -635,7 +635,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3107465351032906959, guid: d3cde68862fde5d4088cd1cacfbd278a, type: 3}
       propertyPath: attackSettings.Array.data[1].selfKnockBack
-      value: -16
+      value: -40
       objectReference: {fileID: 0}
     - target: {fileID: 3107465351032906959, guid: d3cde68862fde5d4088cd1cacfbd278a, type: 3}
       propertyPath: attackSettings.Array.data[1].damageMultiplier
@@ -1218,17 +1218,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7232061464970721204, guid: d3cde68862fde5d4088cd1cacfbd278a, type: 3}
   m_PrefabInstance: {fileID: 7693555510747397495}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &3443721200369460769 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4976039802904779606, guid: d3cde68862fde5d4088cd1cacfbd278a, type: 3}
-  m_PrefabInstance: {fileID: 7693555510747397495}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2ee50788519ad864882ca23d4a9c42b3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &3522380323900164667 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6496158546021709644, guid: d3cde68862fde5d4088cd1cacfbd278a, type: 3}
@@ -1312,7 +1301,6 @@ MonoBehaviour:
   activeTime: 10
   specialIcon: {fileID: 497109895112014078}
   specialInUseIcon: {fileID: 7496354343262759140}
-  resourceBar: {fileID: 3443721200369460769}
   speedIncrease: 20
   cripple: 80
   crippleTime: 1

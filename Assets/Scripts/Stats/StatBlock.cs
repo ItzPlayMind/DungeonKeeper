@@ -58,7 +58,7 @@ public class StatBlock
             this.baseValue = baseValue;
         }
 
-        public T Value
+        public virtual T Value
         {
             get
             {

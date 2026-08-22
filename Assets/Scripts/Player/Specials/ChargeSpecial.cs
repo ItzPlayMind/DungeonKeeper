@@ -9,7 +9,7 @@ public class ChargeSpecial : AbstractSpecial
     [SerializeField] private float chargeSpeed = 25;
     [SerializeField] private float knockBackForce = 15;
 
-    [SerializeField][DescriptionCreator.DescriptionVariable("white")] private int cDReduce = 10;
+    [SerializeField][DescriptionCreator.DescriptionVariable("white")] private int cDReduce = 3;
 
     [SerializeField][DescriptionCreator.DescriptionVariable("white")] private int dRIncrease = 10;
 
@@ -25,7 +25,7 @@ public class ChargeSpecial : AbstractSpecial
     Rigidbody2D rb;
     CollisionSender sender;
 
-    public override float Cooldown => HasUpgradeUnlocked(0) ? base.Cooldown - cDReduce : base.Cooldown;
+    int hits = 0;
 
     protected override void _Start()
     {
@@ -42,6 +42,8 @@ public class ChargeSpecial : AbstractSpecial
     {
         isCharging = false;
         StartCooldown();
+        ReduceCooldown(hits * cDReduce);
+        hits = 0;
         sender.onCollisionEnter = null;
     }
 
@@ -76,6 +78,10 @@ public class ChargeSpecial : AbstractSpecial
         if(stats != null)
         {
             DealDamage(stats, ChargeDamage, stats.GenerateKnockBack(stats.transform, transform, knockBackForce));
+            if (HasUpgradeUnlocked(0))
+            {
+                hits++;
+            }
             if (HasUpgradeUnlocked(2))
             {
                 characterStats.Heal((int)(characterStats.stats.health.Value * (healAmount / 100f)),characterStats);

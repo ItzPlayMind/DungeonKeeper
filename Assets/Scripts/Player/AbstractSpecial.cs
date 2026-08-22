@@ -42,6 +42,7 @@ public abstract class AbstractSpecial : NetworkBehaviour
         }
     }
 
+    [Header("Base")]
     [DescriptionVariable("white")]
     public string Name;
     [SerializeField] private Sprite icon;
@@ -55,7 +56,6 @@ public abstract class AbstractSpecial : NetworkBehaviour
     [SerializeField] private float activeTime;
     [SerializeField] private UIBar specialIcon;
     [SerializeField] private UIBar specialInUseIcon;
-    [SerializeField] private TextUIBar resourceBar;
 
     public delegate void ActionDelegate(ulong target, ulong user, ref int amount);
     public ActionDelegate OnTargetHit;
@@ -76,41 +76,18 @@ public abstract class AbstractSpecial : NetworkBehaviour
 
     private bool used = false;
     private float cooldown;
-    private NetworkVariable<int> resource = new NetworkVariable<int>(0,NetworkVariableReadPermission.Everyone,NetworkVariableWritePermission.Owner);
 
     [DescriptionVariable("white")]
     public virtual float ActiveTime { get => activeTime; }
 
     public bool IsActive { get => activeTimer > 0 && !OnCooldown; }
 
-    [DescriptionVariable("white")]
-    public int MaxResource
-    {
-        get => characterStats.stats.resource.Value;
-    }
-
-    public int Resource
-    {
-        get => Mathf.Clamp(resource.Value,0, characterStats.stats.resource.Value); set
-        {
-            resource.Value = Mathf.Clamp(value, 0, characterStats.stats.resource.Value);
-        }
-    }
-
     protected void DealDamage(CharacterStats target, int amount, Vector2 knockback, CharacterStats dealer = null)
     {
         var user = dealer ?? characterStats;
         int damageAmount = amount;
         OnTargetHit?.Invoke(target.NetworkObjectId, user.NetworkObjectId, ref damageAmount);
-        target.TakeDamage(damageAmount, knockback,user);
-    }
-
-    protected void UpdateResourceBar()
-    {
-        if(characterStats.stats.resource.Value != 0)
-            resourceBar.UpdateBar(Resource / (float)characterStats.stats.resource.Value);
-        if (resource.Value == 0 && characterStats.stats.resource.Value == 0) return;
-        resourceBar.Text = Resource + "/" + characterStats.stats.resource.Value;
+        target.TakeDamage(damageAmount, knockback,user, CharacterStats.DamageType.Special);
     }
 
     public virtual bool CanMoveWhileUsing() => false;
@@ -144,8 +121,6 @@ public abstract class AbstractSpecial : NetworkBehaviour
                     UnlockUpgrade(int.Parse(command.args[1]));
                 Debug.Log("Special upgrade unlocked: " + command.args[1]);
             }, "special", "upgrade");
-            resource.Value = characterStats.stats.resource.Value;
-            UpdateResourceBar();
             characterStats.OnClientRespawn += () =>
             {
                 used = false;
@@ -186,12 +161,9 @@ public abstract class AbstractSpecial : NetworkBehaviour
     protected virtual void _Start() { }
 
     public bool OnCooldown { get => cooldown > 0; }
-    public virtual bool canUse() { return !OnCooldown && !used && HasResource() && enabled; }
+    public virtual bool canUse() { return !OnCooldown && !used && enabled; }
 
     public bool UseRotation { get; protected set; }
-
-    protected virtual bool HasResource() { return true; }
-    protected virtual void RemoveResource() { }
 
     public void Use()
     {
@@ -273,7 +245,6 @@ public abstract class AbstractSpecial : NetworkBehaviour
             }
         }
         _Update();
-        UpdateResourceBar();
     }
 
     protected virtual void OnActiveOver()
@@ -296,7 +267,6 @@ public abstract class AbstractSpecial : NetworkBehaviour
     public void OnSpecialPress(PlayerController controller)
     {
         isUsing = true;
-        RemoveResource();
         _OnSpecialPress(controller);
     }
 

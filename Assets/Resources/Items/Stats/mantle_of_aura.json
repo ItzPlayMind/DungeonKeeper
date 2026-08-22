@@ -5,13 +5,13 @@
     "stats": {
         "damage": 5,
         "specialDamage": 5,
-        "attackSpeed": 5,
+        "attackSpeed": 0,
         "speed": 5,
-        "health": 5,
-        "damageReduction": 5,
+        "health": 150,
+        "damageReduction": 0,
         "resource": 0
     },
-    "description": "On use swap between 3 different auras (Speed, Damage, Survivability). \nAura of Speed: Gain {Amount}% Attack Speed and Movement Speed.",
+    "description": "On death, regain 100% HP and gain Holy Spirit for {Duration} seconds. During Holy Spirit Resource is always full. When Holy Spirit ends die.",
     "cost": 2000,
-    "cooldown": 5.0
+    "cooldown": 90.0
 }

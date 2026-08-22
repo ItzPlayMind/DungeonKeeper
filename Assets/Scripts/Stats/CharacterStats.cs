@@ -4,8 +4,14 @@ using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 
+[RequireComponent(typeof(NetworkStatContainer))]
 public class CharacterStats : NetworkBehaviour
 {
+    public enum DamageType
+    {
+        Attack, Special, Effect, Item
+    }
+
     [SerializeField] private bool alwayShowHealthbar = false;
     [SerializeField] private UIBar healthBar;
     [SerializeField] protected float respawnTime = 0;
@@ -15,11 +21,11 @@ public class CharacterStats : NetworkBehaviour
     [SerializeField] private Color healColor = new Color(134 / 255f, 255 / 255f, 119 / 255f, 1f);
     private Coroutine hitCoroutine;
     private Coroutine healCoroutine;
-    public StatBlock stats;
+    public NetworkStatBlock stats;
     protected NetworkVariable<int> currentHealth = new NetworkVariable<int>(0);
 
-    public delegate void DamageDelegate(ulong damager, int damage);
-    public delegate void ServerDamageDelegate(ulong damager, ref int damage);
+    public delegate void DamageDelegate(ulong damager, int damage, DamageType type);
+    public delegate void ServerDamageDelegate(ulong damager, ref int damage, DamageType type);
     public delegate void HealDelegate(ref int amount);
     public delegate void DeathDelegate(ulong killer);
 
@@ -47,6 +53,9 @@ public class CharacterStats : NetworkBehaviour
     protected virtual void Start()
     {
         movement = GetComponent<PlayerMovement>();
+        stats.Setup(GetComponent<NetworkStatContainer>());
+        rb = GetComponent<Rigidbody2D>();
+        
         healthBar?.gameObject.SetActive(alwayShowHealthbar);
         OnHealthChange += (int _, int value) =>
         {
@@ -63,15 +72,17 @@ public class CharacterStats : NetworkBehaviour
                 (healthBar as TextUIBar).Text = Health + "/" + stats.health.Value;
             healthBar?.UpdateBar(1f);
         }
-        stats.OnValuesChange += () =>
+        stats.health.OnChangeValue += UpdateHealthBar;
+    }
+
+    private void UpdateHealthBar()
+    {
+        if (healthBar != null)
         {
-            if (healthBar != null)
-            {
-                healthBar.UpdateBar(Health / (float)stats.health.Value); 
-                if (healthBar is TextUIBar)
-                    (healthBar as TextUIBar).Text = Health + "/" + stats.health.Value;
-            }
-        };
+            healthBar.UpdateBar(Health / (float)stats.health.Value);
+            if (healthBar is TextUIBar)
+                (healthBar as TextUIBar).Text = Health + "/" + stats.health.Value;
+        }
     }
 
     public void Hover(bool value)
@@ -97,8 +108,11 @@ public class CharacterStats : NetworkBehaviour
         }
 
 
-        teamController.OnTeamChanged += (team) => SetOutlineForTeam();
-        SetOutlineForTeam();
+        if (teamController != null)
+        {
+            teamController.OnTeamChanged += (team) => SetOutlineForTeam();
+            SetOutlineForTeam();
+        }
     }
 
     private void SetOutlineForTeam()
@@ -110,7 +124,7 @@ public class CharacterStats : NetworkBehaviour
         }
     }
 
-    public void TakeDamage(int damage, Vector2 knockback, CharacterStats damager, float stagger = 0f)
+    public void TakeDamage(int damage, Vector2 knockback, CharacterStats damager, DamageType type = DamageType.Attack, float stagger = 0f)
     {
         if (!enabled) return;
         if (IsDead)
@@ -125,26 +139,27 @@ public class CharacterStats : NetworkBehaviour
             {
                 ShowHealtBar();
             }
-        TakeDamageServerRPC(damage, knockback, damager == null ? ulong.MaxValue : damager.NetworkObjectId, stagger);
+        TakeDamageServerRPC(damage, knockback, damager == null ? ulong.MaxValue : damager.NetworkObjectId, stagger,type);
     }
 
-    private void TakeDamageServer(int damage, Vector2 knockback, ulong damagerID, float stagger)
+    private void TakeDamageServer(int damage, Vector2 knockback, ulong damagerID, float stagger, DamageType type)
     {
-        OnServerTakeDamage?.Invoke(damagerID, ref damage);
-        currentHealth.Value -= Mathf.Max((int)(damage * (1 - (stats.damageReduction.Value / 100f))), 0);
-        TakeDamageClientRPC(damage, knockback, damagerID, stagger);
+        OnServerTakeDamage?.Invoke(damagerID, ref damage, type);
+        var postMitigationDamage = Mathf.Max((int)(damage * (1 - (stats.damageReduction.Value / 100f))), 0);
+        currentHealth.Value -= postMitigationDamage;
+        TakeDamageClientRPC(postMitigationDamage, knockback, damagerID, stagger,type);
         if (currentHealth.Value <= 0)
             Die(damagerID);
     }
 
     [ServerRpc(RequireOwnership = false)]
-    protected virtual void TakeDamageServerRPC(int damage, Vector2 knockback, ulong damagerID, float stagger)
+    protected virtual void TakeDamageServerRPC(int damage, Vector2 knockback, ulong damagerID, float stagger, DamageType type)
     {
         TakeDamageServer(damage, knockback, damagerID, stagger);
     }
 
     [ClientRpc]
-    protected virtual void TakeDamageClientRPC(int damage, Vector2 knockback, ulong damagerID, float stagger)
+    protected virtual void TakeDamageClientRPC(int damage, Vector2 knockback, ulong damagerID, float stagger, DamageType type)
     {
         if (damagerID == PlayerController.LocalPlayer.NetworkObjectId)
             GameManager.instance.PrefabSystem.SpawnDamageNumber(transform.position,damage,Color.red);
@@ -155,7 +170,7 @@ public class CharacterStats : NetworkBehaviour
                 movement.Stop();
                 movement.AddExternalForce(knockback);
             }
-            OnClientTakeDamage?.Invoke(damagerID, damage);
+            OnClientTakeDamage?.Invoke(damagerID, damage, type);
         }
         if (hitCoroutine != null)
             StopCoroutine(hitCoroutine);
@@ -185,6 +200,8 @@ public class CharacterStats : NetworkBehaviour
 
     private float healthBarTimer = 0f;
 
+    private float statUpdateTimer = 1 / 20f;
+
     protected virtual void Update()
     {
         if (!alwayShowHealthbar)
@@ -201,6 +218,16 @@ public class CharacterStats : NetworkBehaviour
                         healthBar.gameObject.SetActive(false);
                     }
                 }
+            }
+        }
+        if (IsOwner)
+        {
+            if (statUpdateTimer > 0)
+                statUpdateTimer -= Time.deltaTime;
+            else
+            {
+                stats.Recalculate();
+                statUpdateTimer = 1 / 20f;
             }
         }
         if (!IsServer) return;

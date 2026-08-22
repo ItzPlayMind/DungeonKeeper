@@ -115,7 +115,7 @@ public class PlayerController : NetworkBehaviour
             if (hit.transform != null)
             {
                 if (hit.transform.gameObject == stats.gameObject) return;
-                var targetStats = hit.transform.GetComponent<CharacterStats>();
+                var targetStats = hit.transform.GetComponentInParent<CharacterStats>();
                 if (targetStats != null)
                     if(!targetStats.IsDead)
                         targetStats.Hover(true);
@@ -140,23 +140,29 @@ public class PlayerController : NetworkBehaviour
                 isFlipped.Value = false;
         }
         if (attack.isAttacking)
-            return; 
-        if (inputManager.PlayerAttackTrigger || inputManager.PlayerAttackHold)
+            return;
+        if (attack.CanHoldAttack)
         {
-            attack.Attack();
+            if (inputManager.PlayerAttackHold)
+                attack.AddToAttackHoldTimer();
+            else if (attack.HasHeldAttack)
+                attack.Attack();
         }
+        else if (inputManager.PlayerAttackHold || inputManager.PlayerAttackTrigger)
+            attack.Attack();
         if (inputManager.PlayerSpecialTrigger)
-        {
-            if (special != null)
             {
-                if(special.canUse()) {
-                    movement.Stop();
-                    special.OnSpecialPress(this);
-                    animator.SetTrigger("special");
-                    attack.SetAttacking();
+                if (special != null)
+                {
+                    if (special.canUse())
+                    {
+                        movement.Stop();
+                        special.OnSpecialPress(this);
+                        animator.SetTrigger("special");
+                        attack.SetAttacking();
+                    }
                 }
             }
-        }
         for (int i = 0; i < 6; i++)
             if(InputManager.Instance.PlayerInventoryActiveItemTriggered(i+1))
                 inventory.UseItem(i);
